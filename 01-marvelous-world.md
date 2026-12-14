@@ -109,6 +109,8 @@
 
 宝可梦训练广泛地存在于这个世界上的每个地区，而宝可梦联盟负责规范和维持这项运动的秩序。
 
+<figure class="rule-art"><img src="assets/img/scene-autumn.webp" alt="秋日林道全景，皮卡丘、伊布和伙伴们分布在三棵树下"></figure>
+
 ## 主要地区
 
 地区相当于我们世界的国家，每个地区由不同的宝可梦联盟管辖。
@@ -222,6 +224,7 @@
 >
 > 宝可梦中心是训练家休憩社交的场所，设施内**禁止**对战。
 
+<figure class="rule-art"><img src="assets/img/scene-market.webp" alt="友好商店、宝可梦中心与街边的住宅"></figure>
 
 ### 宝可梦道馆
 
@@ -270,6 +273,8 @@
 > 前往<a href="#/冠军之路">“冠军之路”</a> 章节获取关于设计四天王与冠军遭遇战的技巧与灵感。<br>
 > 这样才能构筑真正的史诗之战！
 
+
+<figure class="rule-art"><img src="assets/img/scene-gym.webp" alt="宝可梦道馆的正门与两侧的路灯"></figure>
 
 ## 宝可梦联盟<br>训练家规则集
 <details class="collapsible-insert" id="league-rules" open>
@@ -380,6 +385,8 @@
 
 最令人不安的是，无人知晓他们的终极目标或下次行动地点。他们或许正酝酿着一整个宇宙级别的麻烦。
 
+<figure class="rule-art"><img src="assets/img/scene-rocket.webp" alt="风速狗与警车拦截火箭队的飞行器"></figure>
+
 ### <img class="world-icon" src="assets/img/team-plasma.webp" alt="">等离子队
 
 他们举着扩音器和愤怒的标语，在合众地区的公园与街角宣扬宝可梦联盟的暴行，控诉人类将宝可梦奴役，呼吁解放它们。
@@ -423,6 +430,8 @@
 封锁体育馆通道、在竞技场动手脚、现场大声喧哗、对战时故意令宝可梦分心、甚至绑架裁判，这些通通都是他们标榜的“文明”举止。输了比赛就煽动城市骚乱，赢了比赛就肆无忌惮胡作非为。
 
 见到他们请绕道。别担心，隔着几里地你就能听见他们的动静。
+
+<figure class="rule-art"><img src="assets/img/scene-street.webp" alt="喵喵热气球飞过街道，果然翁站在长椅旁"></figure>
 
 ### <img class="world-icon" src="assets/img/team-star.webp" alt="">天星队
 

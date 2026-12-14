@@ -59,6 +59,42 @@ async function checkReader(page, base) {
             index.filter(i => i.path === route).map(i => i.id));
         assert.deepEqual(lost, [], route + ' 标题与搜索索引不一致');
         assert.equal(await page.locator('#breadcrumb').count(), 1);
+        if (route === '00-introduction') {
+            assert.match(await page.getAttribute('.chapter-scene img', 'src'), /scene-lab\.webp$/);
+        }
+        if (route === '01-marvelous-world') {
+            assert.equal(await page.locator('.rule-art img[src$="scene-market.webp"]').count(), 1);
+            assert.match(await page.getAttribute('.chapter-scene img', 'src'), /scene-journey\.webp$/);
+        }
+        if (route === '02-system-explained') {
+            assert.equal(await page.locator('img[src$="scene-forest.webp"]').count(), 0);
+        }
+        if (route === '03-character-creation') {
+            assert.equal(await page.locator('img[src$="scene-forest.webp"]').count(), 1);
+            const card = page.locator('img[src$="pokemon-quickref.webp"]');
+            assert(Number(await card.getAttribute('height')) / Number(await card.getAttribute('width')) > 0.75,
+                '第 45 页快速参考图须包含第 13 栏');
+        }
+        if (route === '04-pokemon-battles') {
+            const steps = await page.locator('.step-panel img.sp-duo').evaluateAll(imgs =>
+                imgs.map(i => i.src.split('/').pop()));
+            assert.deepEqual(steps, ['battle-initiative.webp', 'battle-duo.webp']);
+        }
+        if (/^0[0-6]-/.test(route)) {
+            const art = page.locator('.markdown-section img.book-art');
+            assert(await art.count() > 0, route + ' 正文缺图');
+            if (route === '05-catching' || route === '06-training') {
+                assert.equal(await art.count(), route === '05-catching' ? 12 : 19);
+            }
+            const loaded = await art.evaluateAll(images => Promise.all(images.map(async img => {
+                const lazy = img.loading === 'lazy';
+                img.loading = 'eager';
+                await img.decode();
+                return lazy && !!img.alt && img.naturalWidth === Number(img.getAttribute('width')) &&
+                    img.naturalHeight === Number(img.getAttribute('height'));
+            })));
+            assert(loaded.every(Boolean), route + ' 插图尺寸、描述或加载方式有误');
+        }
         for (const width of [1440, 1280, 1024, 769, 768, 390, 320]) {
             await page.setViewportSize({width, height: 844});
             await page.waitForFunction(() => document.querySelector('.sidebar').inert === (innerWidth <= 768));
@@ -200,12 +236,20 @@ async function checkOffline(page, base) {
     assert.equal(count, files.size);
     await page.context().setOffline(true);
     await page.reload();
-    await page.goto(base + '#/04-pokemon-battles');
-    await page.waitForSelector('.sp-duo');
-    await page.waitForSelector('button.book-term');
-    // 模拟读者滚到所有懒加载插图，逐一验证首次离线下载与解码。
-    await page.evaluate(() => { for (const img of document.images) img.loading = 'eager'; });
-    await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth));
+    // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
+    for (const route of ['00-introduction', '01-marvelous-world', '02-system-explained',
+        '03-character-creation', '04-pokemon-battles', '05-catching', '06-training']) {
+        await page.goto(base + '#/' + route);
+        await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
+        if (route === '04-pokemon-battles') {
+            await page.waitForSelector('.sp-duo');
+            await page.waitForSelector('button.book-term');
+        }
+        await page.evaluate(() => Promise.all(Array.from(document.images, img => {
+            img.loading = 'eager';
+            return img.decode();
+        })));
+    }
     await page.goto(base + 'sheets.html');
     await page.waitForSelector('#sheet-tf');
     console.log('通过离线包检查', count, '个文件');

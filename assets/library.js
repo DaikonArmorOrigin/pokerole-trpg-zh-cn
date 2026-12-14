@@ -65,7 +65,8 @@ window.Book.library = (function () {
             row.append(label.textContent, node('small', '', '待上线'));
             list.append(row);
         }
-        list.prepend(node('summary', '', '其中 ' + art + ' 章待补图 · 另有 ' + pending.length + ' 章待上线'));
+        const detail = art ? '其中 ' + art + ' 章待补图' : '查看章节明细';
+        list.prepend(node('summary', '', detail + (pending.length ? ' · 另有 ' + pending.length + ' 章待上线' : '')));
         section.append(title, track, list);
         const news = $$('li', about).map(li => li.textContent.trim()).filter(t => /^\d{4}\.\d\d\.\d\d/.test(t)).sort().pop();
         if (news) section.append(node('p', 'latest-news', '最近公告　' + news.replace(/·\s*/, '　')));

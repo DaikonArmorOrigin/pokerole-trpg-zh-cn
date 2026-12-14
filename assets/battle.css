@@ -581,30 +581,6 @@
     color: var(--ch-text);
 }
 
-/* ---------- 40. 原书插图 ----------
-   从 PDF 抠出来的矢量插画。图自己带底色（原书那种灰面板），
-   所以只给圆角，不另加边框，免得两层边。 */
-.art-panel {
-    margin: 1.5rem 0;
-}
-
-.art-panel img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    border-radius: 10px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
-}
-
-.art-panel figcaption {
-    margin-top: 0.55rem;
-    font-size: 0.8rem;
-    line-height: 1.6;
-    color: var(--ink-soft);
-    text-align: center;
-}
-
 @media (max-width: 640px) {
     .link-card { gap: 0.6rem; padding: 0.65rem 0.8rem; }
     .link-card .lc-ico { font-size: 1.3rem; }
@@ -743,7 +719,7 @@
     color: var(--ink-soft);
 }
 
-/* 对峙插图：原书 p.54 那张皮卡丘冲向伊布 */
+/* 原书 p.54 的先攻对峙和伊布撞击 */
 .step-panel .sp-duo {
     display: block;
     width: 100%;

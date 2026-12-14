@@ -58,9 +58,9 @@
 
 探索这类地带时务必小心谨慎，离你最近的宝可梦中心，可能远在数百公里之外。
 
-<!-- 可在此插入：原书第96页底部的高草丛插图 -->
-
 以上区域里想放入哪些宝可梦，完全由你决定。
+
+<figure class="rule-art"><img src="assets/img/catch-cave.webp" alt="洞口的两只可可多拉、飞过的超音蝠与岩石旁的波士可多拉"></figure>
 
 ## 野生宝可梦
 
@@ -146,6 +146,8 @@
 >
 > 是否允许宝可梦拥有常规之外的招式与特性，由叙事者自行裁定。
 
+<figure class="rule-art"><img src="assets/img/catch-variants.webp" alt="异色风速狗与岩石间不同形态的卡蒂狗"></figure>
+
 ## 精灵球
 
 想收服野生宝可梦，就离不开精灵球。任何一家友好商店都能买到它。
@@ -194,7 +196,7 @@
 > 世上现有的精灵球种类繁多，但本书仅收录了此处与<a href="#/itemprice">“道具与精灵球价格”</a>（原书第122页，第七章尚未上线）中列出的款式，其余球种的性能与效果未予收录。<br>
 > 若决定在故事中加入它们，请将其视作剧情装置（Plot Device）。
 
-<!-- 可在此插入：原书第98页底部的宝可梦群插图 -->
+<figure class="rule-art"><img src="assets/img/catch-balls.webp" alt="树下的精灵球与外形酷似精灵球的宝可梦"></figure>
 
 ## 收服野生宝可梦
 
@@ -255,9 +257,11 @@
 
 与宝可梦建立深厚羁绊，正是这款游戏的核心所在。好了，该讲的都讲完了——现在轮到你把学到的知识付诸实践，出发去把它们统统收服吧！
 
+<figure class="rule-art"><img src="assets/img/catch-river.webp" alt="河边的泳圈鼬和咚咚鼠追逐飞起的洗翠霹雳电球"></figure>
+
 ## 宝可梦收服指南
 
-<!-- 可在此插入：原书第100页的「Pokémon Catching Guide」标题横幅 -->
+<figure class="rule-art"><img src="assets/img/catch-guide.webp" alt="原书收服指南横幅，精灵球上方闪着三颗星"></figure>
 
 > [!tip] 野生的姆克儿出现了！
 >
@@ -269,6 +273,8 @@
 
 正式级需要 **6 个成功**。
 
+<figure class="rule-art art-step"><img src="assets/img/catch-step1.webp" alt="皮卡丘与野生姆克儿在草地上对峙"></figure>
+
 ### ② 步骤二：削弱目标！
 
 挨了几记攻击后，姆克儿的HP掉到了一半，同时陷入了麻痹状态。
@@ -276,6 +282,8 @@
 对照削弱加值表：剩余一半HP给1个额外成功，陷入异常状态每项给1个额外成功。
 
 看吧！收服掷骰获得了 **2 个额外成功**。是时候掏出精灵球了！
+
+<figure class="rule-art art-step"><img src="assets/img/catch-step2.webp" alt="姆克儿的HP降到一半，陷入麻痹状态"></figure>
 
 ### ③ 步骤三：投出精灵球！
 
@@ -286,6 +294,8 @@
 > 掷 **敏捷／力量 + 投掷**。
 
 务必当心，有些野生宝可梦会试图闪避、寻找掩护、使出保护类招式，甚至直接冲抵撞碎精灵球！
+
+<figure class="rule-art art-step"><img src="assets/img/catch-step3.webp" alt="精灵球击中野生姆克儿"></figure>
 
 ### ④ 步骤四：结算封印强度
 
@@ -300,6 +310,8 @@
 合计 **6 个成功**！
 
 成功收服野生姆克儿！
+
+<figure class="rule-art art-step"><img src="assets/img/catch-step4.webp" alt="精灵球停止晃动，三颗星闪起，收服成功"></figure>
 
 ## 收服的替代方案
 
@@ -358,7 +370,11 @@
 
 只放生那些真心愿意离开的宝可梦。
 
+<figure class="rule-art"><img src="assets/img/catch-trade.webp" alt="两颗精灵球放在交换装置上，洛托姆飘在一旁"></figure>
+
 ## 本章回顾
+
+<figure class="rule-art"><img src="assets/img/catch-recap.webp" alt="戴着护目镜的皮卡丘和展翅飞翔的喷火龙"></figure>
 
 在《宝可梦：角色扮演游戏》中，你将携宝可梦游历一个乃至数个地区，一路上都可以用精灵球将新伙伴收入队伍。但在扩充队伍之前，有几项要点需牢记于心。
 
@@ -381,3 +397,5 @@
 身为一名宝可梦训练家，你必须维系一支强大的队伍，彼此学习、共同成长。
 
 就像那句耳熟能详的歌词所唱——“你教我，我教你”！
+
+<figure class="rule-art art-finale"><img src="assets/img/catch-finale.webp" alt="穿山王的爪子与大嘴娃的巨颚"></figure>

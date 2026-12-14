@@ -202,10 +202,8 @@ window.Book.components = (function () {
      * 没有章号，清掉属性即可回落到默认的灰色。
      * ========================================================== */
     var CHAPTER_SCENES = {
-        '00': 'scene-market',   // 引言：友好商店与宝可梦中心
-        '01': 'scene-autumn',   // 世界：秋日林道
-        '02': 'scene-forest',   // 系统：双大树下的宝可梦
-        '03': 'scene-town'      // 角色创建：大木研究所
+        '00': { name: 'scene-lab', alt: '小镇街道尽头的大木研究所，皮卡丘站在红屋顶上' },
+        '01': { name: 'scene-journey', alt: '街边的宝可梦和商店，路牌指向城市和下一座道馆' }
     };
 
     function applyChapterTheme(path) {
@@ -227,12 +225,11 @@ window.Book.components = (function () {
 
         var box = document.createElement('div');
         box.className = 'chapter-scene';
-        box.setAttribute('aria-hidden', 'true');
 
         var img = document.createElement('img');
-        img.src = 'assets/img/' + scene + '.webp';
-        img.alt = '';
-        setSize(img, scene);
+        img.src = 'assets/img/' + scene.name + '.webp';
+        img.alt = scene.alt;
+        setSize(img, scene.name);
         img.loading = 'lazy';
         img.decoding = 'async';
 

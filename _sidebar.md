@@ -17,10 +17,10 @@
 - **[<img class="side-icon" src="assets/img/ball-dusk.webp" width="16" height="16" alt="">宝可梦对战](04-pokemon-battles.md)**
 
 <!-- 5. 收服宝可梦 -->
-- **[<img class="side-icon" src="assets/img/ball-fast.webp" width="16" height="16" alt="" data-status="待补图">收服宝可梦](05-catching.md)**
+- **[<img class="side-icon" src="assets/img/ball-fast.webp" width="16" height="16" alt="">收服宝可梦](05-catching.md)**
 
 <!-- 6. 训练宝可梦 -->
-- **[<img class="side-icon" src="assets/img/ball-quick.webp" width="16" height="16" alt="" data-status="待补图">训练宝可梦](06-training.md)**
+- **[<img class="side-icon" src="assets/img/ball-quick.webp" width="16" height="16" alt="">训练宝可梦](06-training.md)**
 
 <details class="pending-chapters">
 <summary>待上线章节（7）</summary>

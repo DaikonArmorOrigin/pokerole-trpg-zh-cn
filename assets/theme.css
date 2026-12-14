@@ -1042,15 +1042,12 @@ html.no-docsify .file-notice {
    原书几乎每页底部都压着一条横向场景插画，翻页时像在翻一本画册。
    网页上是每章结尾放一张：正文读到底，正好收在一幅小景上。
 
-   图是 `_dev/extract_scene_art.py` 从 PDF 抠出来的透明底 webp，
-   所以不需要再垫底色，直接"印"在纸面上。
-   app.js 的 applyChapterTheme() 按章号挑图并挂到正文末尾。
+   components.js 的 applyChapterTheme() 按章号选择页脚插画。
    ============================================================ */
 .markdown-section > .chapter-scene {
     /* 左右同样吃负 margin 出血；顶部收一点，免得正文和画之间空太远 */
     margin: 1.6rem calc(-1 * var(--pad-x)) 0;
     line-height: 0;
-    pointer-events: none;   /* 纯装饰，别让它抢走点击 */
 }
 
 .markdown-section > .chapter-scene img {
@@ -1062,13 +1059,47 @@ html.no-docsify .file-notice {
     box-shadow: none;
 }
 
-@media (max-width: 640px) {
-    /* 手机上插画会缩得很矮，裁掉两侧一点、放大主体 */
-    .markdown-section > .chapter-scene {
-        overflow: hidden;
-    }
-    .markdown-section > .chapter-scene img {
-        width: 128%;
-        margin-left: -14%;
-    }
+/* 原书跨栏插画与教学示例。保留透明边缘，按原始比例预留空间。 */
+.markdown-section .rule-art,
+.markdown-section .evolution-example,
+.markdown-section .retraining-example {
+    margin: 1.5rem auto;
+    break-inside: avoid;
+}
+.markdown-section :is(.rule-art, .evolution-example, .retraining-example) img {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+}
+.markdown-section .art-step { max-width: 300px; }
+.markdown-section .art-portrait { max-width: 155px; }
+.markdown-section .art-finale { max-width: 460px; }
+.markdown-section .art-compact { max-width: 340px; }
+.markdown-section .evolution-example { max-width: 430px; }
+.markdown-section .retraining-example {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 252px), 1fr));
+    gap: 1rem;
+}
+.markdown-section :is(.evolution-example, .retraining-example) figure {
+    margin: 0;
+    text-align: center;
+}
+.markdown-section .evolution-example figure + figure {
+    border-top: 1px dashed var(--ink-soft);
+    margin-top: .75rem;
+    padding-top: .75rem;
+}
+.markdown-section :is(.evolution-example, .retraining-example) figcaption {
+    margin-top: .35rem;
+    color: var(--ink-soft);
+    font-size: .9rem;
+}
+/* 原卡的黑色英文标签在夜间也需要浅底。 */
+.markdown-section .retraining-example img {
+    background: #e9e5d9;
+    border-radius: 10px;
+    padding: .55rem;
+    box-sizing: border-box;
 }

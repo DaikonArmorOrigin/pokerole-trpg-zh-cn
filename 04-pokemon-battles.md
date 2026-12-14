@@ -96,11 +96,13 @@
 
 <a class="link-card" href="#/typechart?id=属性组合相克"><span class="lc-text"><b>计算属性相克</b><span>选择两种或三种属性，查看弱点、抗性与免疫，或检查整支队伍。</span></span><span class="lc-go" aria-hidden="true">→</span></a>
 
+<figure class="rule-art"><img src="assets/img/battle-matchup.webp" alt="左侧是野生幼基拉斯，右侧依次是钳尾蝎、绵绵泡芙、皮卡丘和莲叶童子"></figure>
+
 > [!tip] 野生的幼基拉斯出现了！
 >
-> 哪只宝可梦最适合对抗幼基拉斯<span class="type-chip type-rock">岩石</span>？
+> 哪只宝可梦最适合对抗幼基拉斯<span class="type-chip type-rock">岩石</span><span class="type-chip type-ground">地面</span>？
 >
-> - 紫天蝎（<span class="type-chip type-bug">虫</span><span class="type-chip type-poison">毒</span>）：在攻防两端都处于弱势。
+> - 钳尾蝎（<span class="type-chip type-bug">虫</span><span class="type-chip type-poison">毒</span>）：在攻防两端都处于弱势。
 > - 绵绵泡芙（<span class="type-chip type-fairy">妖精</span>）：属性在攻防上均表现一般。
 > - 皮卡丘（<span class="type-chip type-electric">电</span>）：不仅防御上是弱点，且幼基拉斯对它的电系招式完全免疫。
 > - **莲叶童子（<span class="type-chip type-water">水</span><span class="type-chip type-grass">草</span>）：最佳选择。** 其草属性可抵抗幼基拉斯的地面系招式，而莲叶童子的攻击将对幼基拉斯造成效果无比绝佳的伤害。
@@ -131,7 +133,7 @@
 <div class="roll-card"><b>皮卡丘</b><span class="rc-line">6 + <span class="die" data-n="3"></span> = <strong>9</strong></span></div>
 <div class="roll-card"><b>伊布</b><span class="rc-line">5 + <span class="die" data-n="5"></span> = <strong>10</strong></span></div>
 </div>
-<img class="sp-duo" src="assets/img/battle-duo.webp" alt="皮卡丘冲向伊布，比赛开始">
+<img class="sp-duo" src="assets/img/battle-initiative.webp" alt="皮卡丘与伊布在各自的半场对峙，等待先攻结果">
 </div>
 
 ### ② 步骤二：下达指令 & 骰命中
@@ -144,6 +146,7 @@
 
 <div class="step-panel">
 <span class="sp-title">伊布使用「撞击」</span>
+<img class="sp-duo" src="assets/img/battle-duo.webp" alt="伊布率先冲向皮卡丘，使用撞击">
 <div class="move-card">
 <div class="mc-head"><b>撞击</b><span class="mc-pw"><em>威力</em>2</span></div>
 <dl class="mc-body">
@@ -478,11 +481,6 @@
 
 当宝可梦使用反应时，只要你的反应招式上的数字大于对方，就能进行反制。
 
-<figure class="art-panel">
-<img src="assets/img/battle-cyndaquil.webp" alt="火球鼠朝飞在空中的波克基斯吐出星星">
-<figcaption>原书 p.60 页脚的插图：火球鼠一记电光一闪，波克基斯俯冲躲开。</figcaption>
-</figure>
-
 > [!tip] 例：火球鼠对波克基斯
 >
 > 火球鼠与波克基斯正在对战。现在是波克基斯的回合，它使用了非反应类技能“空气斩”并掷骰成功。至此一切正常。
@@ -502,11 +500,6 @@
 > 火球鼠赌在波克基斯使出空气斩前击败它。虽未成功，但迫使波克基斯消耗了两次行动。
 
 延迟反应看似不如快速反应实用，却能诱使敌人放松警惕，使其无法在回合中途作出反应——因为延迟反应只能用更高数值的延迟反应来反制。
-
-<figure class="art-panel">
-<img src="assets/img/battle-charizard.webp" alt="喷火龙喷出火焰，水箭龟用水炮迎击">
-<figcaption>原书 p.61 页脚的插图：喷火龙的劈开撞上水箭龟的雪崩，两边同时开火。</figcaption>
-</figure>
 
 > [!tip] 例：喷火龙对水箭龟
 >
@@ -603,6 +596,8 @@
 
 特定情况下招式可能削弱，导致骰池中骰子减少。务必仔细阅读追加效果说明。
 
+<figure class="rule-art"><img src="assets/img/battle-cyndaquil.webp" alt="火球鼠射出星星，空中的波克基斯挥出蓝色气刃"></figure>
+
 #### 击中要害
 
 还记得多重行动难度表吗？每次行动都需达成特定成功数。
@@ -652,6 +647,8 @@
 即便受到伤害，也无需绝望。人类和宝可梦每经过8小时游戏内时间可自然恢复1点伤害。
 
 每场战斗后充分休息并随身携带药品。宝可梦中心也能免费帮你恢复健康！
+
+<figure class="rule-art"><img src="assets/img/battle-charizard.webp" alt="水箭龟的水柱击中喷火龙，喷火龙仰头喷出火焰"></figure>
 
 ### 伤痛惩罚
 
@@ -1108,10 +1105,7 @@
 
 <div class="mn-end"></div>
 
-<figure class="art-panel">
-<img src="assets/img/battle-heatwave.webp" alt="风速狗站在热浪中央，火焰向两侧铺开">
-<figcaption>原书 p.71 的插图：风速狗一发热风扫向全队，四只宝可梦各想各的办法。</figcaption>
-</figure>
+<figure class="rule-art art-compact"><img src="assets/img/battle-heatwave.webp" alt="风速狗使出热风，火焰向两侧铺开"></figure>
 
 **同一发热风，四种应对。** 敌方风速狗正用热风攻击全队！它在命中掷骰时掷出了4个成功数。每位队员要如何应对？
 
@@ -2324,6 +2318,8 @@
 
 ## 本章回顾
 
+<figure class="rule-art"><img src="assets/img/battle-recap.webp" alt="戴帽子的皮卡丘与飞在半空中的天蝎王"></figure>
+
 《宝可梦角色扮演游戏》的对战系统易上手难精通。看似复杂实则简单，由于战斗极具策略性，理解以下核心概念至关重要：
 
 |概念|一句话回顾|
@@ -2347,3 +2343,5 @@
 掌握这些概念对体验游戏战术要素至关重要，需要针对对手制定策略并随机应变。
 
 单靠一只宝可梦可不够！让我们进入下一章——毕竟收集全部宝可梦也是乐趣所在！
+
+<figure class="rule-art art-compact"><img src="assets/img/battle-finale.webp" alt="路卡利欧与阿罗拉拉达摆出对战架势"></figure>

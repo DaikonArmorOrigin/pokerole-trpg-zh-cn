@@ -835,7 +835,7 @@
 
 > [!tip] 示例
 > 了解招式的分类与威力，是快速判定其伤害骰池的关键。例如：<br><br>
-> <poke-icon class="cat physical"></poke-icon> + <icon-frame class="power"><b>威力</b><span>2</span></icon-frame> = **洞察 + 生存** <br><br>
+> <poke-icon class="cat physical"></poke-icon> + <icon-frame class="power"><b>威力</b><span>2</span></icon-frame> = **力量 + 2** <br><br>
 > **力量** {{2/5}} + <span class="dice-pool" data-n="2"></span> → <span class="dice-pool" data-n="4"></span> <br><br>
 > 但别忘了减去对手的**物防**（物理招式）或**特防**（特殊招式）——它们会削减你的伤害骰池！<br><br>
 > 记住：物防抵御物理招式，特防抵御特殊招式。延续前例：<br>
@@ -1001,6 +1001,8 @@
 
 ## 本章回顾
 
+<figure class="rule-art"><img src="assets/img/system-recap.webp" alt="皮卡丘抬头望向飞来的快龙"></figure>
+
 《宝可梦：角色扮演游戏》是设定在宝可梦世界的叙事游戏系统，采用六面骰（D6）组成的骰池机制，每颗骰子拥有50%的成功概率。其规则设计既为叙事者和玩家提供保持游戏条理清晰的结构框架，又赋予他们运用创造性思维突破常规解决叙事情境的灵活性。系统核心设定包括：
 
 | 概念 | 一句话回顾 |
@@ -1020,3 +1022,5 @@
 | **掷骰** | 构筑你的骰池，掷出骰子后，每个显示4、5或6点的骰子记为成功。 |
 
 掌握基础规则对冒险至关重要，但无需死记硬背。本游戏的核心是享受乐趣——若某条规则不适合你的团队或过于复杂，随时可以按喜好调整。在这个神奇的宝可梦世界里，灵活创造属于你们的冒险才是真谛。准备就绪？是时候出发展开精彩冒险了！
+
+<figure class="rule-art"><img src="assets/img/system-finale.webp" alt="玛狃拉与晕头转向的流氓熊猫"></figure>

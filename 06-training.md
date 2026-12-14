@@ -11,8 +11,6 @@
 > - **训练课程**
 > - **叙事**
 
-<!-- 可在此插入：原书第104页的「Training Pokémon」章节标题横幅 -->
-
 我们此前已经讲过宝可梦对战。你大可以钻进高草丛里四处寻找野生宝可梦打上几个小时，但身为训练家，永远应当优先安排**训练课程**。
 
 一次训练课程约占用游戏内2小时，它能够让你：
@@ -54,6 +52,8 @@
 >
 > 宝可梦必须参与对战至少**一整轮**，才能获得训练点。
 
+<figure class="rule-art"><img src="assets/img/train-park.webp" alt="公园秋千旁，正电拍拍和负电拍拍一起训练"></figure>
+
 ## 训练课程
 
 开展训练时，请为宝可梦布置简单却具挑战性的任务——体能与脑力皆可，例如游戏、解谜、赛跑、收集道具、举重等，任你发挥创意。
@@ -88,7 +88,7 @@
 
 冰伊布正在进行它的训练课程。
 
-<!-- 可在此插入：原书第105页的冰伊布插图 -->
+<figure class="rule-art art-portrait"><img src="assets/img/train-glaceon.webp" alt="准备开始训练的冰伊布"></figure>
 
 这只冰伊布处于资深级，训练家想磨炼它的耐力——绕公园跑道跑完十圈。此时正值正午，暑气渐盛。这对冰伊布而言**极难**，但训练家会在场边为它鼓劲，并指点它该如何撑下来。
 
@@ -111,6 +111,8 @@
 训练掷骰共计 **8 个成功**，冰伊布由此获得 **8 点训练点**！
 
 别忘了每次课后都要好好休息。一场收获颇丰的训练之后适当放松，能大大提振士气。
+
+<figure class="rule-art"><img src="assets/img/train-race.webp" alt="冰伊布带着冰冻之风跑向方格旗"></figure>
 
 ### 训练的频率
 
@@ -161,7 +163,7 @@
 >
 > 训练家最艰难的试炼之一，便是赢得不听话的宝可梦的尊重——因为这场战斗的对手并非怪兽，而是训练家自己，以及自身的不足。
 
-<!-- 可在此插入：原书第106页的风速狗与小卡比兽插图 -->
+<figure class="rule-art"><img src="assets/img/train-rest.webp" alt="喷火龙倒头大睡，皮卡丘在树旁生闷气"></figure>
 
 ## 训练点
 
@@ -216,6 +218,8 @@
 
 提升训练家等级须靠完成成就，宝可梦则要通过训练赚取升级所需的训练点。因此，坚持不懈地训练宝可梦始终是明智之举。
 
+<figure class="rule-art"><img src="assets/img/train-weights.webp" alt="两只宝可梦在树下举哑铃锻炼"></figure>
+
 ### 进化
 
 前文曾提到，宝可梦会经历一场剧烈的蜕变，借此改变体态并大幅提升能力。
@@ -262,6 +266,14 @@
 > 几天训练下来，它们各攒了10点训练点——绿毛虫率先进化为铁甲蛹！<br>
 > 又过了一阵，铁甲蛹再攒20点，另外两只则攒够了30点。铁甲蛹顺利进化成巴大蝶还富余10点，小箭雀也进化成了火箭雀！至于圆陆鲨……嗯，慢慢来吧，伙计！
 
+<div class="evolution-example">
+<figure><img src="assets/img/train-stages1.webp" alt="绿毛虫、小箭雀、圆陆鲨"><figcaption>同一天开始训练</figcaption></figure>
+<figure><img src="assets/img/train-stages2.webp" alt="铁甲蛹、小箭雀、圆陆鲨"><figcaption>各攒到 10 点</figcaption></figure>
+<figure><img src="assets/img/train-stages3.webp" alt="巴大蝶、火箭雀、圆陆鲨"><figcaption>各累计获得 30 点</figcaption></figure>
+</div>
+
+<figure class="rule-art"><img src="assets/img/train-evolve.webp" alt="巴大蝶飞过烈箭鹰身边，宝可梦被进化的光芒包围"></figure>
+
 进化是急不来的自然现象，时机成熟自会发生。甚至有些宝可梦终其一生都不愿进化。
 
 > [!rule] 攒够点数 ≠ 立刻进化
@@ -280,6 +292,8 @@
 | 图鉴编号 | 进化阶段 | 进化条件 |
 |:---:|:---|:---|
 | #025 皮卡丘 | 二阶 | 使用雷之石 |
+
+<figure class="rule-art art-step"><img src="assets/img/train-thunderstone.webp" alt="原书图鉴示例，皮丘、皮卡丘和雷丘的进化链"></figure>
 
 以此为例，皮卡丘需要一块雷之石才能进化为雷丘。
 
@@ -331,6 +345,8 @@
 
 此外切记：通过招式学习器或招式记录学会的招式一旦遗忘，无法通过上述方式回忆。
 
+<figure class="rule-art"><img src="assets/img/train-moves.webp" alt="伊布想象着各种进化的可能，旁边的宝可梦在练习招式"></figure>
+
 ### 招式学习器与招式记录
 
 纵观历史，无数杰出训练家都曾慷慨分享自己的招式心得与训练秘诀。古时候，这些知识记录在图文并茂的卷轴上；而如今，只需一张轻便的光盘，便能在电视或电脑上轻松查阅。
@@ -351,6 +367,8 @@
 招式学习器与招式记录的种类仍在不断扩充，但大多覆盖较为常见的招式。某个招式是否存在对应光盘、某只宝可梦能否借此学会，均由叙事者裁定。
 
 当然也存在例外：有时单靠光盘不足以让宝可梦掌握某一招式。遇上这种情况，就该去寻访招式传授者了。
+
+<figure class="rule-art"><img src="assets/img/train-practice.webp" alt="宝可梦分别练习跳箱和击打沙袋"></figure>
 
 ### 越级
 
@@ -409,6 +427,8 @@
 > 借助叙事手法，你完全掌握着故事的走向。<br>
 > 请善用一切工具，为玩家们讲出最精彩的故事。
 
+<figure class="rule-art"><img src="assets/img/train-beam.webp" alt="樱花宝在树旁发射光束"></figure>
+
 ### 重训
 
 或许你当初点错了方向，挑了一项后来几乎派不上用场的技能，又或者某个招式实战起来远不如预期顺手。别担心，绝大多数训练家第一次都会走点弯路。
@@ -434,7 +454,10 @@
 > 花费20点训练点后，小伊把升级所获的全部点数重新分配了一遍。<br>
 > 重训完成，现在的小伊比从前更侧重对战了！
 
-<!-- 可在此插入：原书第112页的「小伊重训前／后」角色卡对照图 -->
+<div class="retraining-example">
+<figure><img src="assets/img/train-evie-before.webp" alt="重训前的小伊，意志值为6，力量为2，灵巧为3"><figcaption>小伊 · 重训前</figcaption></figure>
+<figure><img src="assets/img/train-evie-after.webp" alt="重训后的小伊，意志值为5，力量提高到3，灵巧仍为3"><figcaption>小伊 · 重训后</figcaption></figure>
+</div>
 
 你想重训多少次都可以。面对硬仗前调整战术往往必不可少——毕竟在荒野中跋涉旅行，与站上道馆赛场挑战馆主，全然是两码事。保持思路开阔，多尝试不同流派，找出最契合你伙伴的路线吧。
 
@@ -443,6 +466,8 @@
 > 人类也能重训吗？<br>
 > 当然可以！人类可通过完成成就来重训自己，但需要一位老师、教练或导师从旁指点。<br>
 > 宝可梦道馆、学院与研究所里，到处都是能助你一臂之力的博学之人！
+
+<figure class="rule-art"><img src="assets/img/train-fence.webp" alt="木栅栏旁的熊宝宝和两只皮丘"></figure>
 
 ## 培育屋
 
@@ -467,7 +492,7 @@
 > 培育屋是让刚收服的宝可梦放松心情、适应环境的理想去处，<br>
 > 也是让伙伴度个小假、同时又不耽误训练的绝佳选择。
 
-<!-- 可在此插入：原书第113页的培育屋场景插图 -->
+<figure class="rule-art"><img src="assets/img/train-daycare.webp" alt="培育屋旁，一只向尾喵朝水中的吼鲸王送出爱心"></figure>
 
 ### 宝可梦培育
 
@@ -486,6 +511,8 @@
 幼年宝可梦需要悉心的照料与满满的爱，方能健康茁壮地成长。准备好换尿布、冲奶粉，迎接这位新家庭成员吧！
 
 ## 本章回顾
+
+<figure class="rule-art"><img src="assets/img/train-recap.webp" alt="戴着船长帽的皮卡丘和伸展双臂的人造细胞卵"></figure>
 
 在《宝可梦：角色扮演游戏》中，训练是整套系统的基石。对战固然是核心运动，而训练正是支撑这项运动的支柱。
 
@@ -506,3 +533,5 @@
 | **越级** | 与宝可梦羁绊深厚时，可令其提前学会超出当前等级的招式。 |
 | **重训** | 消耗训练点，重新分配宝可梦升级所获的全部基础能力、社交能力与技能点数。 |
 | **培育屋** | 付费寄养与训练机构。宝可梦不仅能在此成长，还能结识新朋友，甚至诞下宝可梦蛋。 |
+
+<figure class="rule-art art-finale"><img src="assets/img/train-finale.webp" alt="三只小伙伴并肩奔跑，踏上新的旅途"></figure>
