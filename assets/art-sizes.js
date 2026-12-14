@@ -1,0 +1,27 @@
+// 由 _dev/cache_manifest.py 生成，提前为正文插图预留版面。
+window.Book.artSizes = {
+    "battle-charizard": [1870, 767],
+    "battle-cyndaquil": [1870, 766],
+    "battle-duo": [794, 242],
+    "battle-field": [460, 342],
+    "battle-heatwave": [1712, 633],
+    "hw-rockruff": [344, 374],
+    "hw-sprigatito": [358, 255],
+    "hw-swablu": [488, 420],
+    "hw-zorua": [423, 288],
+    "league-licence": [674, 951],
+    "mv-clash": [537, 286],
+    "mv-evade": [693, 287],
+    "pokemon-dex": [416, 524],
+    "pokemon-quickref": [445, 174],
+    "pokemon-social": [419, 383],
+    "pokemon-stats": [420, 399],
+    "scene-autumn": [1870, 801],
+    "scene-forest": [1870, 676],
+    "scene-market": [1870, 852],
+    "scene-town": [1870, 737],
+    "trainer-bag": [621, 807],
+    "trainer-licence": [636, 848],
+    "trainer-stats": [617, 792],
+    "world-map": [4172, 1908]
+};

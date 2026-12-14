@@ -1,0 +1,77 @@
+/* 规则书打印专用，由 index.html 的 media="print" 加载。 */
+.custom-header,
+.sidebar,
+.sidebar-overlay,
+.custom-nav,
+.search-overlay,
+.skip-link,
+.search,
+.type-tooltip,
+.collapsible-insert .insert-header .arrow,
+.translator-note summary .hint {
+    display: none !important;
+}
+/* 屏幕上的纸色 / 桌面色都是装饰，打印时全部还原成白纸 */
+html { background: #fff !important; background-image: none !important; }
+body { padding-top: 0 !important; background: #fff !important; }
+main, .content {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background: #fff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.content .markdown-section { padding: 0 !important; background: white; }
+.markdown-section table { overflow: visible; display: table; }
+.markdown-section table td, .markdown-section table th { white-space: normal; overflow-wrap: anywhere; }
+.markdown-section {
+    max-width: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt;
+    color: #000;
+}
+.custom-footer { display: block !important; padding: 12px 0 0; }
+/* 打印时展开所有折叠块，否则内容会丢 */
+.collapsible-insert .insert-body { max-height: none !important; padding: 0 28px 12px !important; }
+details.translator-note[open] .note-body { display: block; }
+/* 章节色带是屏幕上的装饰，打印出来是一大块费墨的色块，
+   改成「黑字＋黑下划线」，和原来的打印稿一致 */
+.markdown-section h1 {
+    background: none !important;
+    color: #000 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    border-bottom: 2px solid #000;
+}
+.markdown-section h1 .anchor { color: #000 !important; }
+.markdown-section h2 { color: #000 !important; }
+.markdown-section h2::before { display: none; }
+.markdown-section h3::before { background: #000; }
+.markdown-section th { background: none !important; color: #000 !important; }
+/* 页脚插画纯装饰，别占纸 */
+.markdown-section > .chapter-scene { display: none !important; }
+.markdown-section a { color: #000 !important; text-decoration: underline; }
+.markdown-section table { page-break-inside: auto; }
+.markdown-section tr { page-break-inside: avoid; }
+.markdown-section h1, .markdown-section h2, .markdown-section h3 { page-break-after: avoid; }
+.type-item {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    box-shadow: none;
+}
+@page { margin: 16mm 14mm; }
+.markdown-section .item-icon,
+.markdown-section .ball-icon {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+}
+.img-zoom { display: none !important; }
+.page-toc { display: none !important; }
+#bookDialog, #bookNotice:not([hidden]), .item-filter, .custom-breadcrumb { display: none; }

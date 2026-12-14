@@ -1,0 +1,1651 @@
+/* ===== 提示卡系列 =====
+   原书里所有旁注都是「实心圆角块」：没有描边、没有左侧竖条、几乎没有投影，
+   靠底色深浅和一块小标签区分性质。这一组就按这个规则统一。
+   标签用 --ch-deep 打底：章节色里橙、金这类浅色配白字读不清，
+   压深一档以后白字才够对比度。 */
+.tip-card {
+    background: var(--ch-wash);
+    border-left: 0;
+    border-radius: 14px;
+    padding: 18px 22px 14px;
+    margin-top: 1.6rem;
+    margin-bottom: 1.8rem;
+}
+
+.tip-card .tip-title {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fff;
+    background: var(--ch-deep);
+    padding: 0.2em 0.85em;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+    line-height: 1.7;
+}
+
+/* 没有标题时不留空行 */
+.tip-card .tip-title:empty { display: none; }
+
+.tip-card p {
+    margin-bottom: 0.55rem;
+    color: var(--ink);
+    font-size: 0.97rem;
+    line-height: 1.8;
+    text-align: left;
+}
+
+.tip-card p:last-child { margin-bottom: 0; }
+
+.tip-card a {
+    color: var(--ch-text);
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid color-mix(in srgb, var(--ch) 45%, transparent);
+    transition: border-color 0.15s;
+}
+.tip-card a:hover { border-bottom-color: var(--ch); }
+
+/* ===== 重要规则卡 =====
+   暖色纸块：原书讲硬规则时会把整块底色换成米黄，正文转深褐。 */
+.rule-card {
+    background: var(--note);
+    border-left: 0;
+    border-radius: 14px;
+    padding: 16px 22px 14px;
+    margin-top: 1.5rem;
+    margin-bottom: 1.7rem;
+}
+
+.rule-card .rule-title {
+    display: inline-block;
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #fdf6e6;
+    background: #9a5a12;
+    padding: 0.2em 0.85em;
+    border-radius: 999px;
+    margin-bottom: 0.65rem;
+    line-height: 1.7;
+}
+.rule-card .rule-title:empty { display: none; }
+
+.rule-card p {
+    color: var(--ink);
+    margin-bottom: 0.45rem;
+    line-height: 1.8;
+    text-align: left;
+}
+.rule-card p:last-child { margin-bottom: 0; }
+.rule-card strong { color: var(--warm); }
+
+/* ===== 叙事者笔记（GM） =====
+   原书这块是整页里唯一的中性灰块，配一个圆形徽章。灰得越"闷"越像原书，
+   所以这里不用任何彩色，只靠纸灰 + 深灰标签。 */
+.storyteller-note {
+    position: relative;
+    background: var(--paper-tint);
+    border-left: 0;
+    border-radius: 16px;
+    padding: 20px 24px 18px;
+    margin-top: 1.8rem;
+    margin-bottom: 1.9rem;
+}
+
+.storyteller-note .note-label {
+    display: inline-block;
+    background: #6e6e66;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.22em 0.9em;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+    line-height: 1.7;
+}
+
+.storyteller-note p {
+    margin-bottom: 0.55rem;
+    color: var(--ink);
+    font-size: 0.97rem;
+    line-height: 1.8;
+    text-align: left;
+}
+.storyteller-note p:last-child { margin-bottom: 0; }
+
+.storyteller-note strong {
+    color: var(--ink-title);
+    font-weight: 700;
+}
+
+/* ===== 训练家提示 =====
+   偏绿的一块，和叙事者笔记的灰块拉开距离（两者经常前后脚出现）。 */
+.trainer-tip {
+    /* 原书的 Trainer Tips 是红色系（深红圆标 + 浅红块），不是绿色。
+       色值从《3.0介绍+世界观》p.14 采样：圆标 #cb4236、底色 #c98078。
+       网页上把底色掺进纸里，避免一整块红压过正文。 */
+    background: color-mix(in srgb, #cb4236 13%, var(--paper));
+    border-left: 0;
+    border-radius: 14px;
+    padding: 18px 22px 14px;
+    margin-top: 1.6rem;
+    margin-bottom: 1.8rem;
+}
+
+.trainer-tip .tip-label {
+    display: inline-block;
+    background: #cb4236;
+    color: #fff;
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    padding: 0.22em 0.9em;
+    border-radius: 999px;
+    margin-bottom: 0.7rem;
+    line-height: 1.7;
+}
+
+.trainer-tip p {
+    margin-bottom: 0.55rem;
+    color: var(--ink);
+    font-size: 0.97rem;
+    line-height: 1.8;
+    text-align: left;
+}
+.trainer-tip p:last-child { margin-bottom: 0; }
+
+.trainer-tip strong {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+/* ===== 可折叠插页面板（长内容专用） ===== */
+.collapsible-insert {
+    background: var(--paper-tint);
+    border-radius: 12px;
+    margin: 28px 0 32px 0;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.25s;
+    overflow: hidden;
+}
+.collapsible-insert:hover {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+/* 可点击的标题栏 */
+.collapsible-insert .insert-header {
+    padding: 18px 28px;
+    cursor: pointer;
+    user-select: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    transition: background 0.15s;
+    border-bottom: 1px solid transparent;
+}
+.collapsible-insert .insert-header:hover {
+    background: rgba(75, 85, 99, 0.04);
+}
+
+.collapsible-insert .insert-header .insert-badge {
+    display: inline-block;
+    background: var(--ch-deep);
+    color: #ffffff;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    padding: 2px 14px;
+    border-radius: 4px;
+    font-family: "Courier New", monospace;
+    flex-shrink: 0;
+}
+
+.collapsible-insert .insert-header .insert-title {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--ink-title);
+    flex: 1;
+}
+
+/* 展开/收起箭头（纯CSS画出来） */
+.collapsible-insert .insert-header .arrow {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    transition: transform 0.3s ease;
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.collapsible-insert .insert-header .arrow svg {
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ===== 插页内容区域（默认折叠） ===== */
+.collapsible-insert .insert-body {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.45s cubic-bezier(0.4, 0, 0.2, 1),
+                padding 0.3s ease;
+    padding: 0 28px;
+}
+
+/* 内容样式 */
+.collapsible-insert .insert-body p {
+    margin-bottom: 6px;
+    color: var(--ink);
+    font-size: 0.95rem;
+    line-height: 1.75;
+}
+.collapsible-insert .insert-body p:last-child {
+    margin-bottom: 0;
+}
+
+.collapsible-insert .insert-body strong {
+    color: var(--danger);
+    font-weight: 700;
+}
+
+.collapsible-insert .insert-body ul {
+    padding-left: 1.8rem;
+    margin: 6px 0 8px 0;
+}
+.collapsible-insert .insert-body li {
+    margin-bottom: 4px;
+    color: var(--ink);
+    font-size: 0.93rem;
+    line-height: 1.6;
+}
+
+.collapsible-insert .insert-body .sub-section {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--paper-line);
+}
+.collapsible-insert .insert-body .sub-section:first-of-type {
+    border-top: none;
+    margin-top: 0;
+    padding-top: 0;
+}
+.collapsible-insert .insert-body .sub-section-title {
+    font-weight: 700;
+    color: var(--ink-title);
+    font-size: 0.98rem;
+    margin-bottom: 4px;
+}
+
+/* 手机适配 */
+@media (max-width: 600px) {
+    .collapsible-insert .insert-header {
+        padding: 14px 16px;
+        flex-wrap: wrap;
+    }
+    .collapsible-insert .insert-header .insert-title {
+        font-size: 0.95rem;
+        order: 2;
+        flex-basis: 100%;
+    }
+    .collapsible-insert .insert-header .insert-badge {
+        order: 1;
+    }
+    .collapsible-insert .insert-header .arrow {
+        order: 3;
+        margin-left: auto;
+    }
+    .collapsible-insert .insert-body ul {
+        padding-left: 1.2rem;
+    }
+}
+/* ===== 插页底部的“官方小字脚注” ===== */
+.insert-footer {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--paper-line);   /* 淡灰色分割线，和正文区分开 */
+    font-size: 0.7rem;               /* 小字号：约为正文的 70% */
+    color: var(--ink-soft);                  /* 柔和灰，不抢眼 */
+    line-height: 1.6;
+    text-align: center;              /* 居中排列，像官方落款 */
+    font-style: italic;              /* 斜体，更显“附注”感 */
+    letter-spacing: 0.3px;
+}
+
+/* 如果脚注里需要特殊强调（比如电话号码） */
+.insert-footer strong {
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-style: normal;              /* 强调部分取消斜体，稍微突出一点 */
+}
+
+/* 手机端微调 */
+@media (max-width: 600px) {
+    .insert-footer {
+        font-size: 0.6rem;
+        padding-top: 12px;
+        margin-top: 16px;
+    }
+}
+/* ===== 属性圆点显示 ===== */
+.attribute-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 1.4em;
+    letter-spacing: 2px;
+    font-weight: 400;
+
+    /* ● 和 ○ 是「字符」不是图形，不同字体的画法差别很大：
+       Segoe UI / 微软雅黑的 ○ 会比 ● 大出将近一倍。
+       这里固定用 Arial 系（各平台度量一致），保证实心与空心一样大。 */
+    font-family: Arial, "Helvetica Neue", Helvetica, sans-serif;
+}
+.attr-filled {
+    color: var(--ink-title);
+}
+.attr-available {
+    color: #e3350d;
+}
+.attr-empty {
+    color: var(--paper-line);
+}
+/* ===== 可折叠译注（术语考证·默认收起） ===== */
+.translator-note {
+    background: var(--note);
+    border-radius: 12px;
+    margin: 20px 0 24px 0;
+    border: 1px solid color-mix(in srgb, var(--warm) 22%, transparent);
+    transition: box-shadow 0.2s;
+    overflow: hidden;
+}
+.translator-note:hover {
+    box-shadow: var(--shadow);
+}
+
+/* 折叠标题（点击区域） */
+.translator-note summary {
+    padding: 14px 22px 14px 22px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: var(--warm);
+    list-style: none;               /* 去掉默认的三角箭头 */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    user-select: none;
+    transition: background 0.15s;
+    border-radius: 0 12px 0 0;
+}
+.translator-note summary:hover {
+    background: rgba(249, 115, 22, 0.04);
+}
+/* 自定义折叠指示器（+ / - 号） */
+.translator-note summary::before {
+    content: "▶";
+    font-size: 0.7rem;
+    color: var(--warm);
+    transition: transform 0.2s ease;
+    display: inline-block;
+}
+.translator-note[open] summary::before {
+    transform: rotate(90deg);
+}
+
+/* 标签（“译注”徽章） */
+.translator-note summary .badge {
+    background: var(--surface);
+    border: 1px solid var(--paper-line);
+    color: var(--warm);
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 0.5px;
+    padding: 1px 12px;
+    border-radius: 12px;
+    white-space: nowrap;
+}
+
+/* 提示文字（译注标题）——紧跟在徽章后面，
+   原来用 margin-left:auto 靠右，会孤零零地飘在整条卡片的最右端，
+   和左边的"译注"徽章离得太远，看着像两个不相干的标签。 */
+.translator-note summary .hint {
+    font-weight: 400;
+    font-size: 0.7rem;
+    color: var(--warm);
+    margin-left: auto;
+}
+
+/* 展开后的内容区域 */
+.translator-note .note-body {
+    padding: 0 22px 16px 22px;
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.7;
+}
+.translator-note .note-body strong {
+    color: var(--warm);
+    font-weight: 700;
+}
+
+/* ---------- 10. 折叠块改用原生 <details> ----------
+   原来靠 onclick="toggleInsert(this)" + .open 类控制，
+   脚本一旦缺失就永远打不开。改成 <details>/<summary> 后
+   由浏览器原生负责开合，键盘可达、禁用 JS 也能用。 */
+.collapsible-insert > summary.insert-header {
+    list-style: none;
+}
+.collapsible-insert > summary.insert-header::-webkit-details-marker {
+    display: none;
+}
+.collapsible-insert > summary.insert-header::marker {
+    content: '';
+}
+.collapsible-insert > summary.insert-header:focus-visible {
+    outline: 3px solid var(--poke-blue);
+    outline-offset: -3px;
+}
+
+.collapsible-insert[open] > .insert-header {
+    border-bottom-color: var(--paper-line);
+}
+.collapsible-insert[open] > .insert-header .arrow {
+    transform: rotate(180deg);
+}
+.collapsible-insert[open] > .insert-body {
+    max-height: none;            /* 不再用 3000px 硬上限，内容再长也不会被截断 */
+    padding: 0 28px 28px 28px;
+}
+
+/* ============================================================
+   2026-10-29 · 还原层（v3）
+   ------------------------------------------------------------
+   这一批全部是「照着原书重做」的组件，色值一律从 PDF 上采，
+   不是凭感觉调的。顺序：
+     14  点数条（属性表）     15  等级卡
+     16  联盟规则集海报       17  双防方案卡
+     18  地区标题色           19  竖版插图限宽
+     20  骰池 / 骰面          21  圆标旁注（训练家贴士 / 叙事者笔记）
+     22  开篇导语与骰子陈列   23  章名侧标
+   ============================================================ */
+
+/* ---------- 14. 点数条（属性表） ----------
+   原书 p.22–24、p.27 的属性表不是「表格」，是**一排胶囊条**：
+   左边一格放 6 个圆点（实心=当前值，空心=上限），右边一格放说明；
+   相邻两行深浅交替，行与行之间留一道缝。
+
+   写法不变——正文里还是 `|点数|效果|` 的表格，`app.js` 的
+   `markSkillTables()` 会给首列表头是「点数」的表挂上 .is-pip，
+   这里只负责把它画成胶囊。改样式不会影响正文。 */
+.markdown-section table.is-pip {
+    display: block;
+    width: 100%;
+    margin: 1.1rem 0 1.6rem;
+    border: 0;
+    border-collapse: separate;
+    border-spacing: 0 5px;
+    background: none;
+    font-size: 0.95rem;
+    /* 默认（基础能力）用原书的冷灰 */
+    --pip-a: #c7c8ca;
+    --pip-b: #dcddde;
+    --txt-a: #dcddde;
+    --txt-b: #f1f1f2;
+}
+
+/* 社交能力五条各自的色：原书 p.24 每项一个色系，不是统一灰 */
+.markdown-section table.is-pip[data-tone="tough"]  { --pip-a:#f6ed4b; --pip-b:#faf4a3; --txt-a:#faf4a3; --txt-b:#fffbcc; }
+.markdown-section table.is-pip[data-tone="cool"]   { --pip-a:#f7945f; --pip-b:#fcc7a3; --txt-a:#fcc7a3; --txt-b:#fee1d0; }
+.markdown-section table.is-pip[data-tone="beauty"] { --pip-a:#7f8fc8; --pip-b:#bbc0e1; --txt-a:#bbc0e1; --txt-b:#cfd8ee; }
+.markdown-section table.is-pip[data-tone="cute"]   { --pip-a:#ee9ec5; --pip-b:#f6cee1; --txt-a:#f6cee1; --txt-b:#fce7f0; }
+.markdown-section table.is-pip[data-tone="clever"] { --pip-a:#73c16b; --pip-b:#b8ddb0; --txt-a:#b8ddb0; --txt-b:#d8ecd4; }
+
+.markdown-section table.is-pip thead { display: none; }
+.markdown-section table.is-pip tbody { display: block; }
+
+.markdown-section table.is-pip tr {
+    display: flex;
+    align-items: stretch;
+    border: 0 !important;
+    background: none !important;
+    border-radius: 9px;
+    overflow: hidden;
+    min-height: 44px;
+}
+
+/* 奇数行：点格用深一档、其余格用中档。
+   底色要写在 **所有 td** 上，不能只写 last-child ——
+   幸福度 / 忠诚度是「点格 + 状态名 + 说明」三列，
+   只写 last-child 的话中间那格是透明的，看着像被挖了一块。 */
+.markdown-section table.is-pip tr:nth-child(odd) td { background: color-mix(in srgb, var(--txt-a) var(--pip-weight, 100%), var(--paper)); }
+.markdown-section table.is-pip tr:nth-child(odd) td:first-child { background: color-mix(in srgb, var(--pip-a) var(--pip-weight, 100%), var(--paper)); }
+/* 偶数行：整体浅一档，形成原书那种「隔行错色」 */
+.markdown-section table.is-pip tr:nth-child(even) td { background: color-mix(in srgb, var(--txt-b) var(--pip-weight, 100%), var(--paper)); }
+.markdown-section table.is-pip tr:nth-child(even) td:first-child { background: color-mix(in srgb, var(--pip-b) var(--pip-weight, 100%), var(--paper)); }
+
+.markdown-section table.is-pip td {
+    border: 0 !important;
+    padding: 0.62rem 0.95rem;
+    color: var(--ink);
+    line-height: 1.62;
+    vertical-align: middle;
+}
+
+/* 点格：定宽、**左对齐**、右侧一道极淡的分隔。
+   原书里 6 个圆点是从同一条左基准线开始的；
+   居中排的话，只有 5 个点的行和 6 个点的行左右都错开，看着像没对齐。 */
+.markdown-section table.is-pip td:first-child {
+    flex: 0 0 132px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    box-shadow: inset -1px 0 0 rgba(64, 64, 66, .10);
+}
+
+/* 三列版（幸福度 / 忠诚度）：点格 + 状态名 + 说明。
+   必须写 :not(:last-child)：两列表里第 2 格就是说明格，
+   不排除的话它会被钉成定宽，手机上文字直接顶出纸外。 */
+.markdown-section table.is-pip td:nth-child(2):not(:last-child) {
+    flex: 0 0 108px;
+    font-weight: 700;
+}
+.markdown-section table.is-pip td:last-child { flex: 1 1 auto; min-width: 0; }
+
+/* 圆点本身：正文里 `{{1/5}}` 生成的是 ● / ○ 字符，
+   字符在不同字体里大小不一，这里把字涂透明、只用它的盒子画圆，
+   于是实心/空心在任何一个浏览器里都一样大。 */
+.attribute-dots {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.22em;
+    font-size: 1.12em;
+    letter-spacing: 0;
+}
+
+.attribute-dots > span {
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    color: transparent;      /* 盖掉 ● ○ 字符，只留形状 */
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+
+.attribute-dots > .attr-filled { background: #404042; }
+/* 骰池写法 {{成功/总数/总数}} 里，多出来的那几个是**没成功**的骰子。
+   原稿一直用红点标它们，别改成章节色 —— 换章以后会变成蓝点，意思就丢了。 */
+.attribute-dots > .attr-available { background: #e3350d; }
+.attribute-dots > .attr-empty {
+    background: #fff;
+    /* 描边必须画在**外面**。用 inset 的话，1.5px 的环会从白色圆盘里
+       啃掉一圈，白点看着比黑点小一号（实测直径小约 27%）。
+       改成外描边以后，白盘和黑盘一样大，只是多了一道 1px 的细线。 */
+    box-shadow: 0 0 0 1px rgba(64, 64, 66, .30);
+}
+
+/* 表格里的点比正文里的大一号，否则 6 个挤在 118px 里看不清 */
+.markdown-section table.is-pip .attribute-dots { font-size: 1.34em; }
+.markdown-section table.is-pip .attribute-dots > span { width: 0.54em; height: 0.54em; }
+
+@media (max-width: 640px) {
+    .markdown-section table.is-pip td:first-child { flex-basis: 110px; padding: 0.55rem 0.7rem; }
+    .markdown-section table.is-pip td:nth-child(2):not(:last-child) { flex-basis: 84px; }
+    .markdown-section table.is-pip td { padding: 0.55rem 0.7rem; font-size: 0.9rem; }
+}
+
+/* ---------- 15. 等级卡 ----------
+   原书 p.30–31 的八级是**八张卡片**：顶部一条章节色带，左边压着一枚等级球，
+   右上角一个数字方块；下面依次是说明、「建议成就」、「等级奖励」。
+   正文仍是 `### 新手级：2` 这样的三级标题，`app.js` 的 `wrapRankSections()`
+   把每个三级标题连同它后面的内容包进一张卡，标题本身留在里面，
+   所以右侧目录和锚点都不受影响。 */
+.rank-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 1.6rem 0 2rem;
+}
+
+@media (max-width: 860px) {
+    .rank-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+.rank-card {
+    --rk: var(--ch);
+    --rk-deep: color-mix(in srgb, var(--rk) 38%, var(--ink-title));
+    --rk-tint: color-mix(in srgb, var(--rk) 12%, var(--paper));
+    background: var(--rk-tint);
+    border-radius: 14px;
+    overflow: hidden;
+    padding: 0 0 4px;
+}
+
+/* 卡片头：色带 + 球 + 名字 + 编号 */
+.rank-card > h3 {
+    margin: 0 !important;
+    padding: 0.5rem 0.9rem 0.5rem 0.75rem !important;
+    background: var(--rk);
+    color: var(--rk-ink, #fff) !important;
+    font-size: 1.06rem !important;
+    line-height: 1.5;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 46px;
+    position: relative;
+    border: 0 !important;
+}
+
+/* 去掉 H3 默认的方块记号 */
+.rank-card > h3::before { display: none !important; }
+
+.rank-card > h3 .anchor,
+.rank-card > h3 .anchor span { color: var(--rk-ink, #fff) !important; }
+
+/* 等级球：白底圆牌，和原书一样压在色带左端 */
+.rank-card > h3 .rank-ball {
+    flex: 0 0 auto;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 3px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+    margin: 0 !important;
+    display: block;
+}
+
+/* 右上角的编号方块 */
+.rank-card > h3 .rank-no {
+    margin-left: auto;
+    background: rgba(255, 255, 255, .92);
+    color: #2d302a;
+    font-weight: 900;
+    font-size: 0.92rem;
+    line-height: 1;
+    padding: 0.28em 0.5em;
+    border-radius: 3px;
+    font-variant-numeric: tabular-nums;
+}
+
+.rank-card > p {
+    margin: 0.85rem 1rem 0.6rem;
+    color: var(--ink);
+    font-size: 0.94rem;
+    line-height: 1.75;
+}
+
+/* 正文里的粗体小标题（「达成此阶的建议成就」「等级奖励」）
+   跟本卡色带走，不跟章节色 */
+.rank-card > p strong { color: var(--rk-deep); }
+
+/* 「达成此阶的建议成就」这种小标题：原书用章节色粗体，无记号 */
+.rank-card > h4 {
+    margin: 0.9rem 1rem 0.35rem !important;
+    padding: 0 !important;
+    border: 0 !important;
+    font-size: 0.92rem !important;
+    font-weight: 800 !important;
+    color: var(--rk-deep) !important;
+    letter-spacing: 0.02em;
+}
+
+.rank-card > ul {
+    margin: 0 1rem 0.5rem !important;
+    padding-left: 1.05rem !important;
+    list-style: none;
+}
+
+.rank-card > ul > li {
+    position: relative;
+    margin: 0 0 0.22rem !important;
+    padding-left: 0.1rem;
+    font-size: 0.92rem;
+    line-height: 1.66;
+    color: var(--ink);
+}
+
+/* 项目符号改成原书那种实心小方块 */
+.rank-card > ul > li::before {
+    content: "";
+    position: absolute;
+    left: -0.85rem;
+    top: 0.66em;
+    width: 5px;
+    height: 5px;
+    border-radius: 1px;
+    background: var(--rk);
+}
+
+.rank-card > *:last-child { margin-bottom: 0.9rem !important; }
+
+/* 卡片里不该再套一层纸色背景的旁注，统一压平 */
+.rank-card .storyteller-note,
+.rank-card .tip-card { margin-left: 1rem; margin-right: 1rem; }
+
+/* ---------- 16. 宝可梦联盟 · 训练家规则集（原书 p.15 整页插页） ----------
+   原书这一页是**灰色纸的插页**：深色抬头 + 四条「缎带」小节标题
+   （灰 / 近黑 / 青 / 红，各配一条方格旗）+ 深色方块项目符号。
+   网页上做成整幅出血的灰块，读起来像夹在书里的一张纸。
+
+   结构没动，还是 `_sidebar` 之外那个 <details id="league-rules">，
+   只是把 .collapsible-insert 的那套「白底 + 左右竖条」换掉了。 */
+.markdown-section .collapsible-insert#league-rules {
+    --poster-bg: #a9aba6;
+    --poster-bar: #e8e8e4;
+    --poster-ink: #2b2b2c;
+    background: var(--poster-bg);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    margin: 2.2rem calc(-1 * var(--pad-x)) 2.6rem;
+}
+
+/* 抬头：深色带 + 联盟徽标 + 中文章名 */
+.markdown-section .collapsible-insert#league-rules .insert-header {
+    background: #3c3e41;
+    color: #fff;
+    padding: 18px calc(var(--pad-x) + 14px) 18px calc(var(--pad-x) + 92px);
+    min-height: 76px;
+    position: relative;
+    border-bottom: 0;
+    cursor: pointer;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-header::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--pad-x) + 16px);
+    top: 50%;
+    width: 60px;
+    height: 60px;
+    margin-top: -30px;
+    background: url(img/league-mark.webp) center / contain no-repeat;
+    opacity: .92;
+}
+
+/* 抬头右侧的方格旗 */
+.markdown-section .collapsible-insert#league-rules .insert-header::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 86px;
+    height: 100%;
+    background-image:
+        linear-gradient(45deg, #6d7073 25%, transparent 25%, transparent 75%, #6d7073 75%),
+        linear-gradient(45deg, #6d7073 25%, transparent 25%, transparent 75%, #6d7073 75%);
+    background-size: 22px 22px;
+    background-position: 0 0, 11px 11px;
+    opacity: .55;
+    mask-image: linear-gradient(to right, transparent, #000 40%);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 40%);
+}
+
+/* 「一定要遵守规则」小徽章：改成抬头下方的一行小字 */
+.markdown-section .collapsible-insert#league-rules .insert-badge {
+    background: none;
+    color: #b9bcb6;
+    font-family: inherit;
+    font-size: 0.68rem;
+    letter-spacing: 0.22em;
+    padding: 0;
+    border-radius: 0;
+    display: block;
+    margin-bottom: 3px;
+    text-transform: none;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-title {
+    font-size: 1.32rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    color: #fff;
+    line-height: 1.35;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-header .arrow { color: #b9bcb6; }
+.markdown-section .collapsible-insert#league-rules[open] .insert-header { border-bottom-color: transparent; }
+
+/* 正文区 */
+.markdown-section .collapsible-insert#league-rules .insert-body,
+.markdown-section .collapsible-insert#league-rules[open] .insert-body {
+    padding: 0 calc(var(--pad-x) + 10px) 26px;
+}
+
+/* 四条缎带 */
+.markdown-section .collapsible-insert#league-rules .sub-section {
+    --wedge: #404042;
+    margin: 22px 0 0;
+    padding: 0;
+    border: 0;
+}
+
+.markdown-section .collapsible-insert#league-rules .sub-section:nth-of-type(1) { --wedge: #404042; }
+.markdown-section .collapsible-insert#league-rules .sub-section:nth-of-type(2) { --wedge: #2b2d30; }
+.markdown-section .collapsible-insert#league-rules .sub-section:nth-of-type(3) { --wedge: #396873; }
+.markdown-section .collapsible-insert#league-rules .sub-section:nth-of-type(4) { --wedge: #af3f3a; }
+
+.markdown-section .collapsible-insert#league-rules .sub-section-title {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 42px;
+    background: var(--poster-bar);
+    color: var(--poster-ink);
+    font-size: 1.06rem;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    margin: 0 0 14px;
+    padding: 0 12px 0 14px;
+    position: relative;
+}
+
+/* 左端的深色燕尾（原书是「旗尾」形状，左侧挖一个 V 口） */
+.markdown-section .collapsible-insert#league-rules .sub-section-title::before {
+    content: "";
+    position: absolute;
+    left: -26px;
+    top: 0;
+    width: 26px;
+    height: 42px;
+    background: var(--wedge);
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 38% 50%);
+}
+
+/* 右端的方格旗收尾 */
+.markdown-section .collapsible-insert#league-rules .sub-section-title::after {
+    content: "";
+    position: absolute;
+    right: 8px;
+    top: 9px;
+    width: 46px;
+    height: 24px;
+    background-image:
+        linear-gradient(45deg, var(--wedge) 25%, transparent 25%, transparent 75%, var(--wedge) 75%),
+        linear-gradient(45deg, var(--wedge) 25%, transparent 25%, transparent 75%, var(--wedge) 75%);
+    background-size: 12px 12px;
+    background-position: 0 0, 6px 6px;
+    opacity: .55;
+}
+
+/* 条目：原书是深色小方块，方块颜色跟着缎带走 */
+.markdown-section .collapsible-insert#league-rules .insert-body ul {
+    margin: 0 0 4px;
+    padding-left: 1.15rem;
+    list-style: none;
+    columns: 2;
+    column-gap: 2.2rem;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-body li {
+    position: relative;
+    color: var(--poster-ink);
+    font-size: 0.94rem;
+    line-height: 1.68;
+    margin: 0 0 0.55rem;
+    break-inside: avoid;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-body li::before {
+    content: "";
+    position: absolute;
+    left: -1rem;
+    top: 0.62em;
+    width: 6px;
+    height: 6px;
+    border-radius: 1px;
+    background: var(--wedge);
+}
+
+/* 落款 */
+.markdown-section .collapsible-insert#league-rules .insert-footer {
+    margin: 22px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid rgba(43, 43, 44, .25);
+    color: var(--poster-ink);
+    font-size: 0.72rem;
+    text-align: center;
+    font-style: normal;
+    line-height: 1.7;
+}
+
+@media (max-width: 780px) {
+    .markdown-section .collapsible-insert#league-rules .insert-body ul { columns: 1; }
+    .markdown-section .collapsible-insert#league-rules .insert-header {
+        padding-left: calc(var(--pad-x) + 74px);
+    }
+    .markdown-section .collapsible-insert#league-rules .insert-header::before {
+        width: 46px; height: 46px; margin-top: -23px;
+    }
+    .markdown-section .collapsible-insert#league-rules .insert-title { font-size: 1.08rem; }
+    .markdown-section .collapsible-insert#league-rules .sub-section-title { letter-spacing: 0.08em; }
+}
+
+/* ---------- 17. 双防方案卡（原书 p.28 的两个灰色方案框） ----------
+   原书把「方案一 / 方案二」做成两张并排的灰卡，卡里是
+   「That means…」+ Pros / Cons 两列。网页上照抄这个结构。 */
+.scheme-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 1.5rem 0 2rem;
+}
+
+@media (max-width: 780px) {
+    .scheme-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.scheme-card {
+    background: color-mix(in srgb, var(--ch) 7%, var(--paper-tint));
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.scheme-card > h4 {
+    margin: 0 !important;
+    padding: 0.62rem 1rem !important;
+    border: 0 !important;
+    background: var(--ch-deep);
+    color: #fff !important;
+    font-size: 0.96rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.02em;
+}
+
+.scheme-card > p {
+    margin: 0.8rem 1rem 0.2rem;
+    font-size: 0.92rem;
+    line-height: 1.7;
+    color: var(--ink);
+}
+
+.scheme-card > p strong { color: var(--ch-text); }
+
+/* Pros / Cons 两列 */
+.scheme-card .pc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0.5rem 1rem 1rem;
+    margin-top: auto;
+}
+
+.scheme-card .pc > div {
+    background: rgba(255, 255, 255, .55);
+    border-radius: 10px;
+    padding: 0.55rem 0.7rem;
+}
+
+.scheme-card .pc b {
+    display: block;
+    font-size: 0.74rem;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.35rem;
+}
+
+.scheme-card .pc .pro b { color: var(--success); }
+.scheme-card .pc .con b { color: var(--danger); }
+
+.scheme-card .pc ul {
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+}
+
+.scheme-card .pc li {
+    position: relative;
+    padding-left: 0.85rem;
+    margin: 0 0 0.18rem !important;
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--ink);
+}
+
+.scheme-card .pc .pro li::before,
+.scheme-card .pc .con li::before {
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-weight: 900;
+    font-size: 0.8rem;
+}
+.scheme-card .pc .pro li::before { content: "+"; color: var(--success); }
+.scheme-card .pc .con li::before { content: "−"; color: var(--danger); }
+
+/* ---------- 18. 地区标题色 ----------
+   原书世界地图上每个地区一个颜色。网页上把这套颜色直接用在
+   小节标题的方块和字上，读者可以拿标题色去对地图。
+   components.js 的 tintRegions() 写入地图原色，字色随纸张明暗调整。 */
+.markdown-section h3[data-region] {
+    color: color-mix(in srgb, var(--rc) 42%, var(--ink-title)) !important;
+}
+
+.markdown-section h3[data-region]::before {
+    background: var(--rc) !important;
+    border-radius: 2px;
+}
+
+/* 地区名后面跟一枚小小的色标，像地图图例 */
+.markdown-section h3[data-region]::after {
+    content: "";
+    display: inline-block;
+    width: 0.42em;
+    height: 0.42em;
+    margin-left: 0.45em;
+    border-radius: 50%;
+    background: var(--rc);
+    opacity: .55;
+    vertical-align: 0.06em;
+}
+
+/* ---------- 19. 竖版插图限宽 ----------
+   角色卡、训练家证这类图在原书里只占 1/3 栏宽，网页上撑满 862px
+   就变成一张巨幅海报。`app.js` 的 `fitPortraitFigures()` 按
+   图片自身的宽高比判断：高的收窄到 460px，横的照旧铺满。 */
+.markdown-section p > img.is-portrait {
+    max-width: 460px;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+@media (max-width: 640px) {
+    .markdown-section p > img.is-portrait { max-width: 100%; }
+}
+
+/* ---------- 20. 骰池与骰面 ----------
+   原书 p.34 的骰子是**斜放的正方形 + 白点**（六面各一张），
+   骰池就是把这张骰面和一个数字方块叠在一起。
+   之前 `.dice-pool` 是纯 CSS 画的（旋转方块 + 径向渐变点），
+   现在换成从原书抠出来的真骰面 `die-*.webp`，形状和点距都对得上。
+
+   用法不变：<span class="dice-pool" data-n="4"></span> */
+.dice-pool {
+    display: inline-block;
+    position: relative;
+    width: 2.55em;
+    height: 2.35em;
+    margin: 0 0.2em;
+    vertical-align: -0.85em;
+}
+
+/* 骰子本体：用原书「5 点」那张，斜着的方向一致 */
+.dice-pool::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1.72em;
+    height: 1.72em;
+    background: url(img/die-5.webp) center / contain no-repeat;
+}
+
+/* 右下角的数字方块 */
+.dice-pool::after {
+    content: attr(data-n);
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    min-width: 1.28em;
+    height: 1.28em;
+    padding: 0 0.14em;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #6e6d5e;
+    border: 2px solid #fff;
+    border-radius: 5px;
+    color: #fff;
+    font-size: 0.86em;
+    font-weight: 900;
+    line-height: 1;
+    font-family: "Arial Black", Impact, sans-serif;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+    z-index: 1;
+}
+
+/* 单独一颗骰面：<span class="die" data-n="4"></span> */
+.die {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    vertical-align: -0.42em;
+    margin: 0 0.1em;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+.die[data-n="1"] { background-image: url(img/die-1.webp); }
+.die[data-n="2"] { background-image: url(img/die-2.webp); }
+.die[data-n="3"] { background-image: url(img/die-3.webp); }
+.die[data-n="4"] { background-image: url(img/die-4.webp); }
+.die[data-n="5"] { background-image: url(img/die-5.webp); }
+.die[data-n="6"] { background-image: url(img/die-6.webp); }
+
+/* 一排骰面（开篇「你需要的工具」、掷骰页抬头都用这个） */
+.dice-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 1.6rem 0 0.6rem;
+    padding: 18px 12px;
+    background: var(--paper-tint);
+    border-radius: 14px;
+}
+
+.dice-showcase .die {
+    width: 2.7rem;
+    height: 2.7rem;
+    margin: 0;
+    vertical-align: baseline;
+}
+
+.dice-showcase .dc-caption {
+    flex: 1 0 100%;
+    text-align: center;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    color: var(--ink-faint);
+    margin-top: 2px;
+}
+
+/* ---------- 21. 圆标旁注（叙事者笔记 / 训练家贴士） ----------
+   原书这两种旁注都长一个样：左边一枚**圆形徽章**（灰的写
+   Storyteller Note、红的写 Trainer Tips），右边一块浅色纸。
+   网页上原来把标签做成了小药丸，这里换成圆标。 */
+.markdown-section .storyteller-note,
+.markdown-section .trainer-tip {
+    position: relative;
+    padding: 18px 22px 16px 112px;
+    min-height: 104px;
+}
+
+.markdown-section .storyteller-note .note-label,
+.markdown-section .trainer-tip .tip-label {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 78px;
+    height: 78px;
+    margin: 0;
+    padding: 0 6px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.68rem;
+    font-weight: 700;
+    line-height: 1.32;
+    letter-spacing: 0;
+    box-shadow: 0 2px 6px rgba(70, 60, 35, .18);
+}
+
+.markdown-section .storyteller-note .note-label {
+    background: #6e6e66;
+    color: #fff;
+}
+
+.markdown-section .trainer-tip .tip-label {
+    background: #cb4236;
+    color: #fff;
+}
+
+/* 圆标里的「emoji 一行 + 两行中文」是 app.js 拆好的两段：
+   .ico 是原书圆标顶上那个小图标，.txt 是徽章名。 */
+.markdown-section .storyteller-note .note-label .ico,
+.markdown-section .trainer-tip .tip-label .ico {
+    font-size: 1.15rem;
+    line-height: 1;
+    margin-bottom: 3px;
+}
+
+.markdown-section .storyteller-note .note-label .txt,
+.markdown-section .trainer-tip .tip-label .txt {
+    display: block;
+    max-width: 4.4em;
+    /* 「叙事者笔记」五个字，不均衡的话会断成 4+1，最后那个「记」孤零零一行。
+       text-wrap: balance 会挑最匀的断法（3+2）；老浏览器忽略这条，
+       只是回到 4+1，不影响功能。 */
+    text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+    .markdown-section .storyteller-note,
+    .markdown-section .trainer-tip { padding: 64px 16px 14px; }
+    .markdown-section .storyteller-note .note-label,
+    .markdown-section .trainer-tip .tip-label {
+        left: 16px;
+        top: 12px;
+        transform: none;
+        width: 42px;
+        height: 42px;
+        font-size: 0.5rem;
+    }
+}
+
+/* ---------- 22. 开篇导语 ----------
+   原书每章第一段都比正文大一号，用来把读者领进来。
+   只在 00 引言生效（其它章的正文没有这个排法）。 */
+body[data-chapter="00"] .markdown-section h1 + p {
+    font-size: 1.1rem;
+    line-height: 1.95;
+    color: var(--ink-title);
+    padding-left: 1rem;
+    border-left: 4px solid var(--ch);
+    margin-bottom: 1.6rem;
+}
+
+/* 联盟海报抬头里的三行小字：徽章 / 主标题 / 副题 */
+.markdown-section .collapsible-insert#league-rules .insert-lockup {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.markdown-section .collapsible-insert#league-rules .insert-sub {
+    font-size: 0.72rem;
+    color: #b9bcb6;
+    letter-spacing: 0.08em;
+    margin-top: 2px;
+}
+
+/* 海报里不该再出现「白底块」，所有子元素都跟着灰纸走 */
+.markdown-section .collapsible-insert#league-rules .insert-body strong {
+    color: #1f1f20;
+}
+
+/* ---------- 22.5 点数图例 ----------
+   02 章「基础能力」开头那六条 `- {{1}} 点为低`，
+   原书排成两列图例，这里照做。 */
+.markdown-section ul:has(> li .attribute-dots) {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px 18px;
+    padding-left: 0;
+    margin: 1rem 0 1.4rem;
+    list-style: none;
+}
+
+.markdown-section ul:has(> li .attribute-dots) > li {
+    display: flex;
+    align-items: center;
+    gap: 0.5em;
+    margin: 0;
+    padding: 0.3em 0;
+    font-size: 0.92rem;
+    color: var(--ink);
+}
+
+.markdown-section ul:has(> li .attribute-dots) > li::before { display: none; }
+
+@media (max-width: 640px) {
+    .markdown-section ul:has(> li .attribute-dots) {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 2px 12px;
+    }
+    .markdown-section ul:has(> li .attribute-dots) > li {
+        font-size: 0.86rem;
+    }
+}
+
+/* ---------- 25. 开团速查台（gm-screen.md） ----------
+   这一页不是章节，是一张「叙事者挡板」：十几块面板摊在一屏里，
+   每块一个颜色，扫一眼就能找到要找的那条。
+   颜色借的是原书各章的主色，但只当**面板标签**用，不改变页面主题
+   （速查页整体仍然回落到灰色，这条别改）。 */
+.gm-screen {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 1.6rem 0 2rem;
+    align-items: start;
+}
+
+@media (max-width: 820px) {
+    .gm-screen { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+}
+
+.gm-panel {
+    --ac: #8d9092;
+    background: var(--paper-tint);
+    border-radius: 14px;
+    padding: 16px 18px 14px;
+    box-shadow: 0 1px 0 rgba(70, 60, 35, .07), 0 6px 18px -12px rgba(70, 60, 35, .45);
+    min-width: 0;
+}
+
+/* 面板配色：判定 / 难度 / 行动 / 伤害 / 意志 / 双防 / 等级 / 时间 / 属性 */
+.gm-panel:nth-child(1) { --ac: #2899c1; }   /* 判定三步 */
+.gm-panel:nth-child(2) { --ac: #f4823a; }   /* 伤害骰池 */
+.gm-panel:nth-child(3) { --ac: #7b6fc4; }   /* 意志值 */
+.gm-panel:nth-child(4) { --ac: #4fae7a; }   /* 双防方案 */
+.gm-panel:nth-child(5) { --ac: #d4a017; }   /* 等级 */
+.gm-panel:nth-child(6) { --ac: #e8962f; }   /* 年龄 */
+.gm-panel:nth-child(7) { --ac: #3f8fd2; }   /* 时间计量 */
+
+/* 等级表是七列，半栏宽会把「名称」压成一列单字，让它横跨两栏 */
+.gm-panel:nth-child(5) { grid-column: 1 / -1; }
+/* 等级表横跨两栏，宽度也让它铺满 —— 七列挤在左边一小条，
+   右边空一大片，看着像表格没做完。 */
+.gm-panel:nth-child(5) table { font-size: 0.9rem; width: 100%; }
+
+.gm-panel > h2 {
+    margin: 0 0 0.75rem !important;
+    padding: 0 0 0.5rem !important;
+    font-size: 1rem !important;
+    font-weight: 800 !important;
+    color: color-mix(in srgb, var(--ac) 40%, var(--ink-title)) !important;
+    border-bottom: 2px solid color-mix(in srgb, var(--ac) 34%, transparent);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    line-height: 1.4;
+}
+
+/* 面板标题不画那排圆点，改成一个小色块。
+   注意 h2::before 原本是 position:absolute 的整行点线，这里必须
+   把 position / left / right / top 全部复位，否则色块会浮在标题上。 */
+.gm-panel > h2::before {
+    content: "" !important;
+    position: static !important;
+    inset: auto !important;
+    display: block !important;
+    width: 0.62em;
+    height: 0.62em;
+    border-radius: 2px;
+    background: var(--ac) !important;
+    background-image: none !important;
+    flex: 0 0 auto;
+    opacity: 1;
+}
+
+.gm-panel > h2 .anchor,
+.gm-panel > h2 .anchor span { color: inherit !important; }
+
+.gm-panel > p {
+    margin: 0.5rem 0 0.6rem;
+    font-size: 0.9rem;
+    line-height: 1.72;
+    color: var(--ink);
+}
+
+.gm-panel > p:first-of-type { margin-top: 0; }
+
+.gm-panel > ol,
+.gm-panel > ul {
+    margin: 0.4rem 0 0.6rem;
+    padding-left: 1.25rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+}
+
+.gm-panel > ol > li,
+.gm-panel > ul > li { margin-bottom: 0.3rem; }
+
+/* 面板里的表格：表头不用实心章节色，改成浅底 + 深字，免得几块面板打架 */
+.gm-panel table {
+    margin: 0.4rem 0 0.5rem;
+    font-size: 0.86rem;
+    border-collapse: collapse;
+}
+
+.gm-panel thead th {
+    background: color-mix(in srgb, var(--ac) 22%, var(--paper)) !important;
+    color: color-mix(in srgb, var(--ac) 30%, var(--ink-title)) !important;
+    font-weight: 800;
+    border-radius: 0;
+    padding: 0.4rem 0.55rem;
+    font-size: 0.8rem;
+}
+
+/* 表格不写死 100% 宽：让它按内容自然分配列宽，
+   再用 max-width 兜住超宽的情况。
+   （写死 100% 时浏览器会把多出来的宽度平均分给每一列，
+   「低 / 优秀」这种一两个字的列会空出一大片。） */
+.gm-panel table { width: auto; max-width: 100%; }
+
+.gm-panel th:first-child,
+.gm-panel td:first-child { text-align: center; }
+
+.gm-panel th:not(:first-child),
+.gm-panel td:not(:first-child) { text-align: left; }
+
+.gm-panel td {
+    padding: 0.4rem 0.55rem;
+    border-bottom: 1px solid var(--paper-line) !important;
+    line-height: 1.6;
+}
+
+.gm-panel tr:nth-child(2n) { background: transparent !important; }
+.gm-panel tr:nth-child(odd) { background: var(--surface) !important; }
+
+/* 面板里的旁注压扁，别把面板撑成两倍高 */
+.gm-panel .tip-card,
+.gm-panel .rule-card,
+.gm-panel .trainer-tip,
+.gm-panel .storyteller-note {
+    margin: 0.6rem 0 0.2rem;
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-size: 0.86rem;
+}
+
+.gm-panel .trainer-tip,
+.gm-panel .storyteller-note { padding: 12px 14px 12px 74px; min-height: 72px; }
+
+.gm-panel .trainer-tip .tip-label,
+.gm-panel .storyteller-note .note-label {
+    left: 10px;
+    width: 54px;
+    height: 54px;
+    font-size: 0.56rem;
+}
+
+.gm-panel .trainer-tip .tip-label .ico,
+.gm-panel .storyteller-note .note-label .ico { font-size: 0.92rem; margin-bottom: 1px; }
+
+.gm-panel p { font-size: 0.88rem; }
+
+/* ---------- 26. 性格卡（原书 p.44–47） ----------
+   原书二十五个性格是**两列卡片**：橙色名字条（居中）+ 深灰特质条（斜体白字）
+   + 正文。正文仍是 `### 固执 Adamant`，`app.js` 的 `wrapNatureCards()` 包成卡片。 */
+.nature-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 24px;
+    margin: 1.6rem 0 2.2rem;
+    align-items: start;
+}
+
+@media (max-width: 780px) {
+    .nature-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+}
+
+.nature-card { min-width: 0; }
+
+/* 名字条：色值取自 PDF（#fbb040），配深褐字，不用章节橙 */
+.nature-card > h3 {
+    margin: 0 !important;
+    padding: 0.42rem 0.9rem !important;
+    background: #fbb040;
+    color: #4a2c07 !important;
+    border: 0 !important;
+    border-radius: 7px 7px 0 0;
+    font-size: 1.04rem !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    display: flex;
+    align-items: baseline;
+    justify-content: center;
+    gap: 0.55rem;
+    flex-wrap: wrap;
+}
+
+/* 去掉三级标题默认的方块记号 */
+.nature-card > h3::before { display: none !important; }
+.nature-card > h3 .anchor,
+.nature-card > h3 .anchor span { color: #4a2c07 !important; }
+
+.nature-card .nc-zh { letter-spacing: 0.04em; }
+
+.nature-card .nc-en {
+    /* 中英文都在同一个 <a class="anchor"> 里，靠 margin 拉开，
+       用 h3 的 flex gap 是拉不动的（anchor 才是 flex 项）。 */
+    margin-left: 0.5em;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    opacity: 0.62;
+}
+
+/* 特质条：#636466，斜体白字，和原书一样 */
+.nature-card .nc-traits {
+    background: #636466;
+    color: #fff;
+    font-style: italic;
+    text-align: center;
+    font-size: 0.83rem;
+    line-height: 1.5;
+    padding: 0.36rem 0.9rem;
+    letter-spacing: 0.02em;
+}
+
+.nature-card > p {
+    margin: 0.85rem 0.15rem 0.6rem;
+    font-size: 0.93rem;
+    line-height: 1.78;
+    color: var(--ink);
+}
+
+.nature-card > p:last-child { margin-bottom: 0; }
+.nature-card > p strong { color: var(--ink); }
+
+/* 卡片后面紧跟的收尾句（「训练家的性格一旦确定便无法更改」）
+   不属于任何一张卡，给它一点上边距，别贴着卡片网格 */
+.nature-grid + p { margin-top: 0.4rem; }
+
+/* ---------- 27. 精灵球表的列宽 ----------
+   这几张表都是「球名 + 封印强度 + 效果」三列。球名下面挂着一行官方说明
+   （`.ball-note`），最长的那条会把第一列撑到 390px，浏览器只好去压第三列，
+   效果就被挤成一行两三个字。
+   这里给三列定死比例：球名 42%、强度 16%、剩下全给效果。 */
+.markdown-section table:has(td > .ball-note) th:nth-child(1),
+.markdown-section table:has(td > .ball-note) td:nth-child(1) { width: 42%; }
+
+.markdown-section table:has(td > .ball-note) th:nth-child(2),
+.markdown-section table:has(td > .ball-note) td:nth-child(2) {
+    width: 16%;
+    white-space: nowrap;
+    text-align: center;
+}
+
+@media (max-width: 960px) {
+    .markdown-section table:has(td > .ball-note) th:nth-child(1),
+    .markdown-section table:has(td > .ball-note) td:nth-child(1) { width: 46%; }
+    .markdown-section table:has(td > .ball-note) th:nth-child(2),
+    .markdown-section table:has(td > .ball-note) td:nth-child(2) {
+        width: 18%;
+        white-space: normal;
+    }
+}
+
+/* ---------- 28. 属性强化表（道具 | 属性） ----------
+   两列表，右列只有一个两字属性名。铺满整张纸会空一大片，
+   改成按内容收缩、左对齐，右列留出对称的内边距。 */
+.markdown-section table.is-attr {
+    width: 46%;
+    min-width: 300px;
+    max-width: 560px;
+}
+
+.markdown-section table.is-attr th:nth-child(2),
+.markdown-section table.is-attr td:nth-child(2) {
+    width: auto;
+    padding-left: 2.6rem;
+    padding-right: 2.6rem;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .markdown-section table.is-attr th:nth-child(2),
+    .markdown-section table.is-attr td:nth-child(2) {
+        padding-left: 1.2rem;
+        padding-right: 1.2rem;
+    }
+}
+
+/* ---------- 29. 树果表（树果 | 稀有 | 效果） ----------
+   「降能力果」那张第三列只有一个词（力量/物防…），
+   按 width:100% 排会把「稀有」拉成最宽的一列。改成按内容收缩。 */
+.markdown-section table.is-berry {
+    width: auto;
+    max-width: 100%;
+}
+
+.markdown-section table.is-berry th:nth-child(2),
+.markdown-section table.is-berry td:nth-child(2) {
+    width: 4.5em;
+    text-align: center;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .markdown-section table.is-berry { width: 100%; }
+}
+
+/* ---------- 30. 带价格的表（道具 | 价格 | 效果） ----------
+   价格列只有三四位数，却按 width:100% 平均分会占掉一大片。
+   这里只钉死价格列，剩下的宽度全给效果列，表格仍然铺满整行。 */
+.markdown-section table.is-price th:nth-child(2),
+.markdown-section table.is-price td:nth-child(2) {
+    width: 6.5em;
+    text-align: right;
+    white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+    .markdown-section table.is-price th:nth-child(2),
+    .markdown-section table.is-price td:nth-child(2) { width: 4.5em; }
+}
+
+@media (max-width: 640px) {
+    .translator-note summary, .collapsible-insert .insert-header { padding: 14px; gap: 8px; }
+    .translator-note .note-body, .collapsible-insert[open] .insert-body { padding-inline: 14px; }
+    .translator-note summary .hint { display: none; }
+    .collapsible-insert .insert-header .insert-badge { padding-inline: 8px; }
+}
+@media screen {
+    [data-paper="night"] .markdown-section .collapsible-insert#league-rules {
+        --poster-ink: var(--ink);
+        --poster-bar: #494b46;
+        --poster-bg: #313431;
+    }
+    [data-paper="night"] .is-pip { --pip-weight: 17%; }
+    [data-paper="night"] .attribute-dots > .attr-filled { background: var(--ink); }
+}

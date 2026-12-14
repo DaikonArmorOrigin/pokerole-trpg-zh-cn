@@ -52,7 +52,7 @@
 
 | 道具 | 价格 | 说明 |
 |------|--------:|------|
-| <img class="item-icon" width="18" height="18" src="assets/img/item-pokedoll.webp" alt="宝可梦玩偶">宝可梦玩偶 | 1,000 | 等身大的替身，用来从野生宝可梦手里脱身。有人喜欢专门收集这个。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-pokedoll.webp" alt="皮皮玩偶">皮皮玩偶 | 1,000 | 等身大的替身，用来从野生宝可梦手里脱身。有人喜欢专门收集这个。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-pokemon-repel.webp" alt="宝可梦驱避喷雾">宝可梦驱避喷雾 | 350 | 大约8小时内，大部分宝可梦不会靠近你。这味道现在还能通过机洗去除。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-pepper-spray-can.webp" alt="防狼喷雾">防狼喷雾 | 50 | 能吓退小体型宝可梦，但可能激怒大型宝可梦。可用5次。 |
 
@@ -416,13 +416,13 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 
 | 道具 | 价格 | 提升 |
 |------|--------:|------|
-| <img class="item-icon" width="18" height="18" src="assets/img/item-protein.webp" alt="蛋白质">蛋白质 | 9,800 | 力量 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-iron.webp" alt="铁">铁 | 9,800 | 物防 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-calcium.webp" alt="钙">钙 | 9,800 | 特攻 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-zinc.webp" alt="锌">锌 | 9,800 | 特防 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-carbos.webp" alt="卡路里糖">卡路里糖 | 9,800 | 敏捷 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-pp-up.webp" alt="PP 提升剂">PP 提升剂 | 9,800 | 意志 +2点 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-hp-up.webp" alt="HP 提升剂">HP 提升剂 | 9,800 | HP +2点 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-protein.webp" alt="攻击增强剂">攻击增强剂 | 9,800 | 力量 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-iron.webp" alt="防御增强剂">防御增强剂 | 9,800 | 物防 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-calcium.webp" alt="特攻增强剂">特攻增强剂 | 9,800 | 特攻 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-zinc.webp" alt="特防增强剂">特防增强剂 | 9,800 | 特防 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-carbos.webp" alt="速度增强剂">速度增强剂 | 9,800 | 敏捷 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-pp-up.webp" alt="PP提升剂">PP提升剂 | 9,800 | 意志 +2点 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-hp-up.webp" alt="HP增强剂">HP增强剂 | 9,800 | HP +2点 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-rare-candy.webp" alt="神奇糖果">神奇糖果 | 非卖品 | 任意一项能力 |
 
 > [!rule] 维生素
@@ -431,7 +431,7 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 > - 喂食期间能提升对应能力1。<br>
 > - 同一种维生素的效果**无法叠加**。<br>
 > - 维生素无法让能力突破**极限**。<br>
-> - 神奇糖果例外，效果**永久**，可以和维生素叠加，也能突破上限，但每只宝可梦只能吃一颗。
+> - 神奇糖果例外，效果**永久**，可以和维生素叠加，也能突破极限，但每只宝可梦只能吃一颗。
 
 ---
 

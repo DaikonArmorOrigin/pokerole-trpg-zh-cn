@@ -6,10 +6,9 @@
 
     <title>宝可梦TRPG 规则书</title>
     <meta name="description" content="宝可梦 TRPG（桌面角色扮演）中文规则书，PokeRole 规则书的粉丝翻译项目。">
-    <meta name="theme-color" content="#e3350d">
-    <!-- 主题是浅色的：声明一下，免得手机 Chrome 的「强制深色」把整页反色 -->
-    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#2d2e30">
 
+    <meta property="og:image" content="https://daikonarmororigin.github.io/pokerole-trpg-zh-cn/assets/icons/icon-512.png">
     <meta property="og:type" content="website">
     <meta property="og:title" content="宝可梦TRPG 规则书">
     <meta property="og:description" content="宝可梦 TRPG 中文规则书 · PokeRole 粉丝翻译项目">
@@ -18,6 +17,8 @@
     <meta property="og:url" content="https://daikonarmororigin.github.io/pokerole-trpg-zh-cn/">
     <link rel="canonical" href="https://daikonarmororigin.github.io/pokerole-trpg-zh-cn/">
 
+    <script src="assets/paper.js"></script>
+    <link rel="stylesheet" href="assets/paper.css">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
     <link rel="manifest" href="manifest.webmanifest">
@@ -27,6 +28,13 @@
 
     <!-- ===== 项目自定义样式 ===== -->
     <link rel="stylesheet" href="assets/theme.css">
+    <link rel="stylesheet" href="assets/icons.css">
+    <link rel="stylesheet" href="assets/book-components.css">
+    <link rel="stylesheet" href="assets/battle.css">
+    <link rel="stylesheet" href="assets/tools.css">
+    <link rel="stylesheet" href="assets/reader.css">
+    <link rel="stylesheet" href="assets/library.css">
+    <link rel="stylesheet" href="assets/print.css" media="print">
 
     <!-- ============================================================
          本地双击打开（file://）时的兜底提示
@@ -56,6 +64,7 @@
             </svg>
         </button>
 
+        <a class="book-brand" href="#/" aria-label="规则书首页">
         <div class="poke-ball" aria-hidden="true">
             <div class="top"></div>
             <div class="divider"></div>
@@ -63,10 +72,37 @@
         </div>
 
         <div class="title-group">
-            <h1>宝可梦TRPG 规则书</h1>
-            <small>Pokémon TRPG · 翻译项目</small>
+            <h1>宝可梦TRPG<span class="brand-long"> 规则书</span></h1>
         </div>
+        </a>
+        <nav class="book-actions" aria-label="阅读工具">
+            <button type="button" id="libraryButton" aria-haspopup="dialog" aria-label="规则收藏与阅读设置" title="规则收藏与阅读设置">
+                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
+                <span>收藏与阅读</span>
+            </button>
+            <button id="paperToggle" type="button" aria-label="夜间纸张" aria-pressed="false" title="切换到夜间纸张">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="moon" d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
+                    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+                </svg>
+            </button>
+            <button type="button" id="quickDice" data-icon="dice" aria-label="快速掷骰"><span>快速掷骰</span></button>
+            <a href="sheets.html" data-icon="card">角色卡</a>
+            <button type="button" id="tocButton" data-icon="menu" aria-haspopup="dialog" hidden>目录</button>
+            <button type="button" id="dexFab" data-icon="find" aria-label="搜索规则内容" aria-haspopup="dialog"
+                    aria-expanded="false" aria-keyshortcuts="Control+k Meta+k /"><span>搜索规则</span><kbd>Ctrl K</kbd></button>
+        </nav>
+        <div id="readingProgress" aria-hidden="true"></div>
     </header>
+    <dialog id="bookDialog" aria-labelledby="dialogLabel">
+        <div class="dialog-head">
+            <strong id="dialogLabel"></strong>
+            <button id="tocTop" class="toc-top" type="button" hidden>回顶部 ↑</button>
+            <button id="dialogClose" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="dialog-body"></div>
+    </dialog>
+    <div id="bookNotice" role="status" hidden></div>
 
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
@@ -95,25 +131,6 @@
         </div>
     </div>
 
-    <!-- ============================================================
-         图鉴按钮：点开全屏搜索
-         图形是「放大镜 + 精灵球」：镜片就是球体，手柄就是搜索，
-         远看是搜索，近看是宝可梦图鉴。
-         ============================================================ -->
-    <button class="dex-fab" id="dexFab" type="button"
-            aria-label="搜索规则内容" aria-haspopup="dialog" aria-expanded="false"
-            title="搜索规则内容">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"
-             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <!-- 镜片=精灵球：整体淡白底、下半更亮、中心按钮最亮 -->
-            <circle cx="10.2" cy="10.2" r="7.3" fill="currentColor" fill-opacity=".2"/>
-            <path d="M2.9 10.2a7.3 7.3 0 0 0 14.6 0z" fill="currentColor" fill-opacity=".78" stroke="none"/>
-            <path d="M2.7 10.2h15"/>
-            <circle cx="10.2" cy="10.2" r="2.5" fill="currentColor" stroke="none"/>
-            <path d="M15.5 15.5L21 21"/>
-        </svg>
-    </button>
-
     <!-- 全屏搜索浮层 -->
     <div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true"
          aria-label="搜索规则内容" hidden>
@@ -136,7 +153,7 @@
                 </button>
             </div>
             <div class="search-body" id="searchBody">
-                <p class="search-hint">输入关键词，例如「先攻」「异常状态」「经验值」</p>
+                <p class="search-hint">输入关键词，例如「先攻」「异常状态」「训练点」</p>
             </div>
             <div class="search-foot">
                 <span><kbd>↑</kbd> <kbd>↓</kbd> 选择</span>
@@ -152,25 +169,25 @@
         </p>
     </noscript>
 
-    <!-- ============================================================
-         脚本加载顺序：数据 → 应用逻辑（含 $docsify 配置）→ docsify 本体
-         注意：app.js 必须先于 docsify.min.js 执行，否则配置不生效
-
-         不再加载 vendor/search.min.js：搜索由 app.js 自己实现，
-         那个插件只会再插一个侧栏输入框出来，与全屏搜索重复。
-         ============================================================ -->
-    <script src="assets/type-data.js"></script>
-    <script src="assets/app.js"></script>
-
-    <script src="vendor/docsify.min.js"></script>
-    <script src="vendor/sidebar-collapse.min.js"></script>
+    <!-- defer 并行下载、按声明顺序执行。入口必须先于 Docsify 注册配置。 -->
+    <script defer src="assets/type-data.js"></script>
+    <script defer src="assets/core.js"></script>
+    <script defer src="assets/art-sizes.js"></script>
+    <script defer src="assets/components.js"></script>
+    <script defer src="assets/navigation.js"></script>
+    <script defer src="assets/types.js"></script>
+    <script defer src="assets/search.js"></script>
+    <script defer src="assets/dice.js"></script>
+    <script defer src="assets/reader.js"></script>
+    <script defer src="assets/library.js"></script>
+    <script defer src="assets/app.js"></script>
+    <script defer src="vendor/docsify.min.js"></script>
 
     <!-- ============================================================
          离线支持（PWA）
          只在真正的线上环境注册；file:// 直接跳过，本地 http:// 也跳过
          （本地开发开着 SW 会让「改了没生效」变成日常）。
-         md 走「网络优先」、其余静态资源走「先用缓存 + 后台更新」，
-         所以新增 .md / .webp 不会被旧缓存挡住。
+         首次下载完整离线包。后续按发布版本整体更新，成功后提示读者刷新。
          ============================================================ -->
     <script>
         (function () {
@@ -186,13 +203,18 @@
             // 每次都要手动 DevTools → Application → 清缓存，很折磨。
             if (isLocal) {
                 navigator.serviceWorker.getRegistrations().then(function (list) {
-                    list.forEach(function (r) { r.unregister(); });
+                    var scope = new URL('./', location.href).href;
+                    list.forEach(function (r) {
+                        if (r.scope === scope && [r.active, r.waiting, r.installing].some(function (worker) {
+                            return worker && worker.scriptURL === new URL('sw.js', scope).href;
+                        })) r.unregister();
+                    });
                 }).catch(function () { /* 忽略 */ });
                 return;
             }
 
             window.addEventListener('load', function () {
-                navigator.serviceWorker.register('sw.js').catch(function () { /* 静默失败 */ });
+                window.bookReader.installOffline();
             });
         })();
     </script>

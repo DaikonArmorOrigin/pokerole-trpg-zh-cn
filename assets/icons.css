@@ -1,0 +1,682 @@
+/* ============================================================
+   终极版：高还原度 + 极简输入（单标签实现复杂图形）
+   ============================================================ */
+
+/* 1. 威力 POWER：<span class="pw" data-n="2"></span> */
+.pw {
+    display: inline-block;          /* 不能用 inline-flex，见文末「图标垂直定位」说明 */
+    overflow: hidden;               /* 把盒子的基线压成底边 */
+    height: 2.15rem;
+    text-align: center;
+    background: #7f8c8d;
+    border: 2px solid #2b8a9e;
+    border-radius: 4px;
+    color: white;
+    padding: 2px 8px;
+    vertical-align: -0.725rem;  /* 0.35rem - 2.15rem/2 */
+    line-height: 1.1;
+    font-family: "Arial Black", Impact, sans-serif;
+}
+.pw::before {
+    content: "POWER";
+    display: block;
+    font-family: Arial, sans-serif;
+    font-size: 0.4rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    margin-bottom: 1px;
+}
+.pw::after {
+    content: attr(data-n);
+    display: block;
+    font-size: 1rem;
+    font-weight: 900;
+}
+
+/* 2. 持续时间：<span class="clock" data-n="3"></span> / <span class="clock scene"></span>
+   底图取自原书 p.437 的 Round / Whole Scene Duration 表盘（assets/img/dur-*.webp），
+   数字用 CSS 叠在表盘中央——原书那枚图标里的数字是变的，做成位图就写死了。 */
+.clock {
+    display: inline-block;
+    position: relative;
+    width: 1.95em;
+    height: 1.95em;
+    margin: 0 0.15em;
+    vertical-align: -0.62em;   /* 0.35em - 1.95em/2 */
+    background: url(img/dur-round.webp) center / contain no-repeat;
+}
+.clock::after {
+    content: attr(data-n);
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-top: 11%;          /* 表盘中心比图标中心低一点 */
+    box-sizing: border-box;
+    color: #2f4f8f;
+    font-weight: 900;
+    font-size: 0.8em;
+    line-height: 1;
+}
+/* 完整场景：换一张带循环箭头的底图，不叠数字 */
+.clock.scene {
+    background-image: url(img/dur-scene.webp);
+}
+.clock.scene::after {
+    content: "";
+}
+
+/* 3. 反应动作：<span class="react" data-n="1"></span> / <span class="react down" data-n="1"></span> */
+.react {
+    display: inline-block;
+    position: relative;
+    width: 2.4rem;
+    height: 2.4rem;
+    background: #3498db;
+    border-radius: 6px;
+    border: 2px solid #2980b9;
+    vertical-align: -0.85rem;   /* 0.35rem - 2.4rem/2 */
+    margin: 0 4px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+/* 上方小字 */
+.react::before {
+    content: "反应";
+    position: absolute;
+    top: 2px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    color: #fff;
+    font-size: 0.42rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    line-height: 1;
+}
+/* 下方白色框（包含箭头和数字） */
+.react::after {
+    content: "⬆ " attr(data-n);
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fff;
+    color: #3498db;
+    border-radius: 3px;
+    width: 80%;
+    height: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1;
+}
+/* 向下变体 */
+.react.down::after {
+    content: "⬇ " attr(data-n);
+}
+
+/* 4. 招式类型：<span class="bg phy"></span> / <span class="bg spe"></span> */
+.bg {
+    display: inline-block;
+    overflow: hidden;               /* 把盒子的基线压成底边 */
+    height: 1.45rem;
+    line-height: 1.45rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 0 10px;
+    border-radius: 12px;
+    color: #fff;
+    vertical-align: -0.375rem;  /* 0.35rem - 1.45rem/2 */
+    letter-spacing: 0.5px;
+}
+.bg.phy { background: #ea580c; }
+.bg.phy::before { content: "物理"; }
+.bg.spe { background: #2563eb; }
+.bg.spe::before { content: "特殊"; }
+
+/* ============================================================
+   终极版：骰池图标 (Dice Pool) - 单标签实现
+   用法：<span class="dice-pool" data-n="4"></span>
+   ============================================================ */
+.dice-pool {
+    display: inline-block;
+    position: relative;
+    width: 2.8rem;
+    height: 2.6rem;
+    vertical-align: -0.95rem;   /* 0.35rem - 2.6rem/2 */
+    margin: 0 4px;
+}
+
+/* 1. 左上角的“倾斜骰子” */
+.dice-pool::before {
+    content: "";
+    position: absolute;
+    top: -2px;
+    left: 0px;
+    width: 1.5rem;
+    height: 1.5rem;
+    background-color: #8c8378; /* 骰子底色：灰褐色 */
+    border-radius: 6px;
+    transform: rotate(15deg); /* 稍微倾斜 */
+    /* 使用径向渐变画出骰子的 6 个白点 */
+    background-image:
+        radial-gradient(circle at 25% 25%, #fff 15%, transparent 18%),
+        radial-gradient(circle at 75% 25%, #fff 15%, transparent 18%),
+        radial-gradient(circle at 50% 50%, #fff 15%, transparent 18%),
+        radial-gradient(circle at 25% 75%, #fff 15%, transparent 18%),
+        radial-gradient(circle at 75% 75%, #fff 15%, transparent 18%),
+        radial-gradient(circle at 50% 85%, #fff 15%, transparent 18%);
+    z-index: 1;
+}
+
+/* 2. 右下角的“数字方块” */
+.dice-pool::after {
+    content: attr(data-n); /* 自动读取 data-n 的数字 */
+    position: absolute;
+    bottom: 0px;
+    right: 0px;
+    width: 1.6rem;
+    height: 1.6rem;
+    background-color: #7a7169; /* 数字框底色稍深一点 */
+    border: 2px solid #fff;    /* 醒目的白色粗边框 */
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 900;
+    font-family: "Arial Black", Impact, sans-serif;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2); /* 增加一点立体感，压住骰子 */
+    z-index: 2;
+}
+
+/* 3. 变化招式：<span class="bg sta"></span> */
+.bg.sta {
+    background: #6b7280; /* 灰色 */
+}
+.bg.sta::before {
+    content: "变化";
+}
+
+/* ============================================================
+   行内图标的垂直定位
+   ------------------------------------------------------------
+   以前用 vertical-align: middle。它的规则是「盒子中心对齐
+   基线 + 半个 x-height」，而 x-height 是**字体度量**——
+   西文主字体和汉字字体的 x-height 并不一致，各浏览器取哪个
+   也不统一，于是同一页在不同浏览器里，图标一会儿偏下、一会儿偏上。
+
+   要稳定，就得让定位公式里不出现任何字体度量。做法：
+     1. 先让图标盒子的基线 = 它的「底边」
+        （inline-block 且 overflow:hidden，或盒内只剩绝对定位内容）
+     2. 再用 vertical-align 给它一个固定长度：
+        汉字视觉中心（约 0.35rem）− 盒高的一半
+
+   注意：这里写的是算好的定值，不是 calc()。
+   Firefox 对 vertical-align 里的 calc() 支持一直不稳，
+   不支持时会整条声明失效、退回 baseline，图标就整个浮到文字上方。
+   以后改盒高的话，记得把注释里的算式重算一遍。
+   ============================================================ */
+
+/* 图标内部是文字，不能继承正文的 1.8 行高，否则字符沉在行框底部 */
+.clock::after,
+.react::before,
+.react::after,
+.dice-pool::after {
+    line-height: 1;
+}
+
+/* 中间的横线（用背景色镂空） */
+
+/* 中间的空心圆 */
+
+/* 招式／战斗图标（_dev/extract_move_icons.py 生成，清单见 _dev/图标调用表.md）
+   用法：<img class="mv-icon" src="assets/img/mv-powder.webp" alt="粉末类招式" width="20" height="20"> */
+.markdown-section .mv-icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    margin: 0 0.25em 0 0;
+    border-radius: 0;
+    vertical-align: -0.3em;
+}
+
+/* 图例用的大号版本：单独成段说明「认准这个图标」时用 */
+.markdown-section .mv-icon-lg {
+    display: inline-block;
+    width: 2.6em;
+    height: 2.6em;
+    margin: 0 0.35em 0 0;
+    border-radius: 0;
+    vertical-align: -0.7em;
+}
+
+/* 图例里图标后面的中文说明 */
+.mv-legend-label {
+    margin-right: 1.2em;
+    color: var(--ink-soft);
+    font-size: 0.9em;
+}
+
+/* ============================================================
+   短标签图标 <poke-icon>
+   ------------------------------------------------------------
+   参考 2.0 版那套 <tag class="effect recoil"> 写法：
+   类名映射到背景图，标记里不用再写 src / width / height / alt。
+
+   用法：<poke-icon class="mv powder"></poke-icon>
+         <poke-icon class="mv reaction lg"></poke-icon>   （lg = 图例大号）
+
+   类名规则：文件 mv-powder.webp → class="mv powder"。
+   加图标时：把文件放进 assets/img/，再往下面那串映射里加一行。
+
+   代价：背景图拿不到 alt，纯装饰用途没问题；需要 alt 的场合仍可用
+   原来的 <img class="mv-icon" src=... alt=...> 写法。
+   ============================================================ */
+poke-icon {
+    display: inline-block;
+    width: 1.25em;
+    height: 1.25em;
+    margin: 0 0.25em 0 0;
+    vertical-align: -0.3em;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* 短标签形式的球（<poke-icon class="ball poke">）跟着同一套尺寸走 */
+poke-icon.ball {
+    width: 0.94em;
+    height: 0.94em;
+    vertical-align: -0.12em;
+}
+
+/* 非正方形的图标：拉宽盒子，别把图压扁 */
+poke-icon.cat { width: 2.08em; }
+poke-icon.cat.lg { width: 4.42em; }   /* 分类图标 1.7:1，lg 高度 2.6em 时宽度要跟着算 */
+poke-icon.mv.switcher { width: 2.2em; }
+poke-icon.lg {
+    width: 2.6em;
+    height: 2.6em;
+    margin: 0 0.35em 0 0;
+    vertical-align: -0.7em;
+}
+
+/* —— 类名 → 文件 映射（76 个）—— */
+poke-icon.act.double { background-image: url(img/act-double.webp); }
+poke-icon.act.successive { background-image: url(img/act-successive.webp); }
+poke-icon.act.triple { background-image: url(img/act-triple.webp); }
+poke-icon.ball.cherish { background-image: url(img/ball-cherish.webp); }
+poke-icon.ball.dusk { background-image: url(img/ball-dusk.webp); }
+poke-icon.ball.dynamax { background-image: url(img/ball-dynamax.webp); }
+poke-icon.ball.fast { background-image: url(img/ball-fast.webp); }
+poke-icon.ball.great { background-image: url(img/ball-great.webp); }
+poke-icon.ball.heavy { background-image: url(img/ball-heavy.webp); }
+poke-icon.ball.luxury { background-image: url(img/ball-luxury.webp); }
+poke-icon.ball.master { background-image: url(img/ball-master.webp); }
+poke-icon.ball.old { background-image: url(img/ball-old.webp); }
+poke-icon.ball.poke { background-image: url(img/ball-poke.webp); }
+poke-icon.ball.quick { background-image: url(img/ball-quick.webp); }
+poke-icon.ball.starter { background-image: url(img/ball-starter.webp); }
+poke-icon.ball.ub { background-image: url(img/ball-ub.webp); }
+poke-icon.ball.ultra { background-image: url(img/ball-ultra.webp); }
+poke-icon.bf.change-type { background-image: url(img/bf-change-type.webp); }
+poke-icon.bf.duration { background-image: url(img/bf-duration.webp); }
+poke-icon.bf.no-evasion { background-image: url(img/bf-no-evasion.webp); }
+poke-icon.bf.no-evasion-clash { background-image: url(img/bf-no-evasion-clash.webp); }
+poke-icon.bf.no-items { background-image: url(img/bf-no-items.webp); }
+poke-icon.cat.physical { background-image: url(img/cat-physical.webp); }
+poke-icon.cat.special { background-image: url(img/cat-special.webp); }
+poke-icon.cat.support { background-image: url(img/cat-support.webp); }
+poke-icon.mv.bite { background-image: url(img/mv-bite.webp); }
+poke-icon.mv.blocking { background-image: url(img/mv-blocking.webp); }
+poke-icon.mv.charge { background-image: url(img/mv-charge.webp); }
+poke-icon.mv.crit { background-image: url(img/mv-crit.webp); }
+poke-icon.mv.cutter { background-image: url(img/mv-cutter.webp); }
+poke-icon.mv.fist { background-image: url(img/mv-fist.webp); }
+poke-icon.mv.heal-basic { background-image: url(img/mv-heal-basic.webp); }
+poke-icon.mv.heal-complete { background-image: url(img/mv-heal-complete.webp); }
+poke-icon.mv.late-reaction { background-image: url(img/mv-late-reaction.webp); }
+poke-icon.mv.lethal { background-image: url(img/mv-lethal.webp); }
+poke-icon.mv.never-miss { background-image: url(img/mv-never-miss.webp); }
+poke-icon.mv.ongoing { background-image: url(img/mv-ongoing.webp); }
+poke-icon.mv.out-of-range { background-image: url(img/mv-out-of-range.webp); }
+poke-icon.mv.powder { background-image: url(img/mv-powder.webp); }
+poke-icon.mv.projectile { background-image: url(img/mv-projectile.webp); }
+poke-icon.mv.rampage { background-image: url(img/mv-rampage.webp); }
+poke-icon.mv.ranged { background-image: url(img/mv-ranged.webp); }
+poke-icon.mv.reaction { background-image: url(img/mv-reaction.webp); }
+poke-icon.mv.recharge { background-image: url(img/mv-recharge.webp); }
+poke-icon.mv.recoil { background-image: url(img/mv-recoil.webp); }
+poke-icon.mv.set-damage { background-image: url(img/mv-set-damage.webp); }
+poke-icon.mv.shield { background-image: url(img/mv-shield.webp); }
+poke-icon.mv.sound { background-image: url(img/mv-sound.webp); }
+poke-icon.mv.switcher { background-image: url(img/mv-switcher.webp); }
+poke-icon.mv.unique { background-image: url(img/mv-unique.webp); }
+poke-icon.mv.vulnerable { background-image: url(img/mv-vulnerable.webp); }
+poke-icon.mv.wind { background-image: url(img/mv-wind.webp); }
+poke-icon.st.burn1 { background-image: url(img/st-burn1.webp); }
+poke-icon.st.confuse { background-image: url(img/st-confuse.webp); }
+poke-icon.st.frozen { background-image: url(img/st-frozen.webp); }
+poke-icon.st.love { background-image: url(img/st-love.webp); }
+poke-icon.st.paralysis { background-image: url(img/st-paralysis.webp); }
+poke-icon.tgt.ally { background-image: url(img/tgt-ally.webp); }
+poke-icon.tgt.ally-all { background-image: url(img/tgt-ally-all.webp); }
+poke-icon.tgt.area { background-image: url(img/tgt-area.webp); }
+poke-icon.tgt.battlefield { background-image: url(img/tgt-battlefield.webp); }
+poke-icon.tgt.field-ally { background-image: url(img/tgt-field-ally.webp); }
+poke-icon.tgt.field-self { background-image: url(img/tgt-field-self.webp); }
+poke-icon.tgt.foe { background-image: url(img/tgt-foe.webp); }
+poke-icon.tgt.foe-all { background-image: url(img/tgt-foe-all.webp); }
+poke-icon.tgt.foe-random { background-image: url(img/tgt-foe-random.webp); }
+poke-icon.tgt.self { background-image: url(img/tgt-self.webp); }
+poke-icon.wx.desolate { background-image: url(img/wx-desolate.webp); }
+poke-icon.wx.hail { background-image: url(img/wx-hail.webp); }
+poke-icon.wx.rain { background-image: url(img/wx-rain.webp); }
+poke-icon.wx.sandstorm { background-image: url(img/wx-sandstorm.webp); }
+poke-icon.wx.snow { background-image: url(img/wx-snow.webp); }
+poke-icon.wx.sunny { background-image: url(img/wx-sunny.webp); }
+poke-icon.wx.typhoon { background-image: url(img/wx-typhoon.webp); }
+poke-icon.wx.wind { background-image: url(img/wx-wind.webp); }
+
+/* ============================================================
+   参数化徽章 <icon-frame>
+   ------------------------------------------------------------
+   原书里「灼伤 ×3」「力量 ↑1」「命中 ↓2」这类徽章不是固定图形，
+   而是「底色 + 顶部标题 + 底部数值槽」三件套拼出来的。做成组件后
+   一套壳就能覆盖所有组合，不用为每个组合抠图。
+
+   用法：
+     <icon-frame class="flinch"><b>畏缩</b><span>3</span></icon-frame>
+     <icon-frame class="buff"><b>力量</b><span>↑1</span></icon-frame>
+     <icon-frame class="accuracy"><b>命中</b><span>↓2</span></icon-frame>
+   <b> 是顶部小标题，<span> 是白框里的数值/符号。
+   底色用原书配色，见下方各变体。
+   ============================================================ */
+icon-frame {
+    display: inline-block;
+    position: relative;
+    width: 3.25em;
+    height: 3.25em;
+    margin: 0.15em 0.3em 0.15em 0;
+    border-radius: 0.5em;
+    background-color: #4a537b;
+    vertical-align: middle;
+    overflow: hidden;
+    line-height: 1;
+    text-align: center;
+    font-size: 1rem;          /* 改这个就能整体缩放，内部全部用 em */
+}
+
+icon-frame > b {
+    display: block;
+    padding-top: 0.24em;
+    font-size: 0.7em;
+    font-weight: 700;
+    color: #fff;
+}
+
+icon-frame > span {
+    position: absolute;
+    left: 0.2em;
+    right: 0.2em;
+    top: 1.15em;
+    bottom: 0.2em;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.4em;
+    background: #fff;
+    font-size: 1.1em;
+    font-weight: 800;
+    color: #1f2937;
+}
+
+/* 目标类 */
+icon-frame.target { background-color: #ff2424; }
+icon-frame.self { background-color: #20b1ff; }
+/* 状态异常（灼伤分三级） */
+icon-frame.paralysis { background-color: #d4c53e; }
+icon-frame.burn { background-color: #f15a22; }
+icon-frame.burn2 { background-color: #cc0500; }
+icon-frame.burn3 { background-color: #960703; }
+icon-frame.sleep { background-color: #a7ab99; }
+icon-frame.poison { background-color: #a574af; }
+icon-frame.poison2 { background-color: #672b73; }
+icon-frame.frozen { background-color: #86e0de; }
+icon-frame.flinch { background-color: #4a537b; }
+icon-frame.love { background-color: #f54e78; }
+icon-frame.confuse { background-color: #1cb579; }
+icon-frame.disabled { background-color: #ff3600; }
+/* 增减益与伤害 */
+icon-frame.buff { background-color: #2f6fd0; }
+icon-frame.debuff { background-color: #d0342c; }
+icon-frame.damage { background-color: #d0342c; }
+icon-frame.priority { background-color: #8aca83; }
+icon-frame.heal { background-color: #f8aba6; }
+/* 反应／延迟反应：青底 + 白框，箭头和数字是青的（原书 p.439） */
+icon-frame.reaction { background-color: #68b8b8; }
+icon-frame.reaction > b { letter-spacing: 0.01em; }
+icon-frame.reaction > span {
+    color: #276470;
+    font-size: 1.25em;
+}
+/* 威力徽章。两种形态，别混用：
+   1) 招式卡上的威力值 —— 面板色 + 白字数值，没有白色小框
+      <icon-frame class="power"><b>威力</b><span>3</span></icon-frame>
+   2) 道具给的威力提升 —— 红＝物理、蓝＝特殊，数值在白色小框里、用框色写
+      <icon-frame class="power boost physical"><b>威力</b><span>+3</span></icon-frame>
+      <icon-frame class="power boost special"><b>威力</b><span>+3</span></icon-frame> */
+icon-frame.power {
+    background-color: #7f8c8d;
+    border: 2px solid #2b8a9e;
+}
+icon-frame.power > b { letter-spacing: 0.02em; }
+icon-frame.power > span {
+    background: transparent;
+    color: #141614;
+    font-size: 1.4em;
+}
+
+icon-frame.power.boost { border: none; }
+icon-frame.power.boost > span {
+    background: #fff;
+    font-size: 1.25em;
+}
+icon-frame.power.physical { background-color: #f15f42; }
+icon-frame.power.physical > span { color: #ae3c24; }
+icon-frame.power.special { background-color: #5276ae; }
+icon-frame.power.special > span { color: #5276ae; }
+
+/* 速查页的表格：位图图标和徽章统一放大，视觉高度对齐 */
+.markdown-section table poke-icon {
+    width: 2.8em;
+    height: 2.8em;
+    margin: 0;
+    vertical-align: middle;
+}
+.markdown-section table poke-icon.cat { width: 4.8em; }   /* 分类图标是 1.7:1 的横图 */
+.markdown-section table icon-frame {
+    font-size: 0.8rem;
+    margin: 0;
+    vertical-align: middle;
+}
+/* 持续时间表盘：宽高是 1.95em，改 font-size 才能连同里面的数字一起放大 */
+.markdown-section table .clock {
+    font-size: 1.35rem;        /* 1.95em × 21.6px ≈ 42px */
+    margin: 0 0.15em;
+    vertical-align: middle;
+}
+.markdown-section table .field-chip { margin: 0; }
+
+/* 场地／规则标签：深色圆角块 + 白字
+   原书里 No Evasion / No Items / Change Type 这几个没有内容槽，就是一整块文字。
+   用法：<span class="field-chip">不可闪避</span> */
+.field-chip {
+    display: inline-block;
+    padding: 0.28em 0.55em;
+    margin: 0 0.3em 0.35em 0;
+    border-radius: 0.45em;
+    background: #3f3f3f;
+    color: #fff;
+    font-size: 0.85em;
+    font-weight: 700;
+    line-height: 1.3;
+    vertical-align: middle;
+}
+
+/* 内容槽里的勾 / 叉（「永远生效」「绝不生效」） */
+icon-frame > span.always::before,
+icon-frame > span.never::before {
+    font-size: 1.4em;
+    line-height: 1;
+    font-weight: 400;
+}
+icon-frame > span.always::before { content: "\2714"; color: #5cb85c; }
+icon-frame > span.never::before { content: "\2716"; color: #e02a2a; }
+
+/* 命中：黑底 + 红块（原书 p.79 就是黑框红块，不是整块红） */
+icon-frame.accuracy { background-color: #141414; }
+icon-frame.accuracy > span { background: #e02a2a; color: #fff; }
+
+/* 章节标题里的大球（原书每章标题左边那一枚）
+   用法： # <img class="title-icon" src="assets/img/ch-xx.webp" width="27" height="27" alt="">章节名
+
+   色带是章节主色，而图标本身也是彩色的（红球放在红带上直接糊成一片），
+   所以垫一块白色圆牌——原书的球本身就带白描边，效果一样。 */
+.markdown-section h1 .title-icon {
+    display: inline-block;
+    height: 1.15em;
+    width: auto;
+    margin-right: 0.05em;
+    padding: 0.1em;
+    box-sizing: content-box;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .22);
+    vertical-align: middle;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   精灵球图标（位图）
+   ------------------------------------------------------------
+   用法：<img class="ball-icon" src="assets/img/ball-poke.webp" alt="精灵球">
+   图来自原书 PDF 的矢量图，抠成 128×128 透明底 webp，
+   生成脚本见 _dev/extract_ball_icons.py（改图就重跑那个脚本）。
+
+   为什么不用 CSS 画：原书的球有超级球的红斑、高级球的黑黄分色、
+   UB 球外扩的金翼……用纯 CSS 复刻要堆几十层渐变，还画不准。
+   位图在这里更省事、更忠实。
+
+   尺寸与对齐沿用原有算法：1.35em 的方框，
+   vertical-align 用固定长度（汉字视觉中心 0.35em − 盒高的一半），
+   不依赖字体度量，跨浏览器不会上下乱飘。
+   ============================================================ */
+/* 选择器带上 .markdown-section，是为了压过 .markdown-section img
+   里的 margin: 0.5rem 0 和 border-radius —— 行内图标不能被当成插图。
+   1.25em 是按原书量的：球直径 21.4pt，同排文字 19pt（封印表、等级表）
+   和 15pt（定制球表），也就是字号的 1.1～1.4 倍。 */
+.markdown-section .ball-icon {
+    display: inline-block;
+    /* 见 .side-icon 的说明：图标内容已统一到 87.5%，
+       盒子从 1.25em 收到 0.94em，球的实际直径保持 0.82em 不变。 */
+    width: 0.94em;
+    height: 0.94em;
+    margin: 0 0.28em 0 0;
+    border-radius: 0;
+    vertical-align: -0.12em;   /* 0.35em − 0.94em/2 */
+}
+
+/* 表格单元格里图标与文字同一行时，避免被撑高的行距顶开 */
+.markdown-section td .ball-icon {
+    /* 表格里的球要放大一档：0.94em 时球径只有 12px，
+       治愈球的十字、重复球的箭头这类纹样根本看不清。
+       表格里球是行首的主角，给到 1.35em（球径约 17px）。 */
+    width: 1.35em;
+    height: 1.35em;
+    vertical-align: -0.325em;   /* 0.35em − 1.35em/2 */
+}
+
+/* 精灵球表里球名下面的官方说明（52poke 的「包包信息」）
+   用法：球名<br><span class="ball-note">有点温柔的球。……</span>
+   比正文小一号、淡一档，读起来像图鉴的注释。 */
+.markdown-section td .ball-note {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.85em;
+    line-height: 1.55;
+    color: var(--ink-faint);
+    /* 表格首列是 `white-space: nowrap`（防止「人类年龄差/异」那种断法），
+       这行注释会跟着继承，于是整列被撑到最长那条说明的宽度。
+       注释本来就是长句，必须让它自己换行。 */
+    white-space: normal;
+}
+
+/* 等级球（入门级 … 冠军级）
+   用法：| 1 | <img class="rank-icon" src="assets/img/ball-poke.webp" alt="">入门级 Starter | …
+
+   原书的章节图标和等级球是**同一套球**：目录里每章一枚，Ranks 一节每个等级
+   也是同一枚（新手级=精灵球、正式级=超级球、资深级=高级球、专家级=黑暗球、
+   精英级=贵重球、大师级=大师球）。入门级和冠军级原书没有对应球，
+   用的是这两章自己的章节标记。
+   所以这里直接引用章节那批文件，别单独再做一套——做过一版，和章节对不上，
+   还多出八张要维护的图。
+
+   盒子比 .ball-icon 大一点：这里球是行首的视觉锚点，压太小就认不出颜色。 */
+.markdown-section .rank-icon {
+    display: inline-block;
+    width: 1.35em;
+    height: 1.35em;
+    margin: 0 0.34em 0 0;
+    border-radius: 0;
+    vertical-align: -0.325em;   /* 0.35em − 1.35em/2，和表格里的球同尺寸 */
+}
+
+/* ============================================================
+   道具图标（位图）
+   ------------------------------------------------------------
+   用法：<img class="item-icon" width="18" height="18"
+             src="assets/img/item-antidote.webp" alt="解毒药">
+   图来自道具册 PDF 的矢量图，透明底、96×96 画布，内容统一到 84px，
+   生成脚本见 _dev/extract_item_icons.py，写进表格见 _dev/apply_item_icons.py。
+
+   为什么和 .ball-icon 分开写：精灵球是圆形，1.25em 的方框刚好；
+   道具高一矮不一（防狼喷雾 6×20pt，露营炉具 28×21pt），
+   所以内容在画布里已经归一化到同一边长，这里只要给同一个方框就行。
+   ============================================================ */
+.markdown-section .item-icon {
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 0.24em 0 0;
+    border-radius: 0;
+    vertical-align: -0.4em;   /* 0.35em - 1.5em/2 */
+}
+
+.markdown-section td .item-icon {
+    vertical-align: -0.385em;
+}
+
+/* 章节标题里的小徽记（第一章「邪恶组织」各队的队徽、劲敌头像）
+   用法：### <img class="world-icon" src="assets/img/team-rocket.webp" alt=""> 火箭队
+   图片等比缩放到 1.15em 高，宽度自动；alt 留空，因为标题文字已经说明了。 */
+.markdown-section .world-icon {
+    display: inline-block;
+    /* 原书 p.16–18 的队徽明显比正文高一头（约 1.5 倍字高），
+       1.4em 的时候看着像个小标签，压不住标题。 */
+    height: 1.5em;
+    width: auto;
+    margin: 0 0.42em 0 0;
+    border-radius: 0;
+    vertical-align: -0.4em;    /* 0.35em - 1.5em/2 */
+}
+
+/* 亮色徽标保留底色，使用深墨色小字。 */
+icon-frame:is(.heal,.reaction,.paralysis,.frozen,.sleep,.burn,.confuse,.love,.priority,.self,.poison,.power:not(.special)) > b {
+    color: #171815;
+    text-shadow: none;
+}

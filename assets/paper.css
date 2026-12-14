@@ -1,0 +1,68 @@
+/* 规则书与角色卡外壳共用。印刷及角色卡画布始终使用原色。 */
+:root {
+    color-scheme: light;
+    --paper: #f0ede1;           /* 正文纸面 */
+    --paper-tint: #e9e5d6;      /* 比纸面深一档，用于卡片/表头 */
+    --paper-deep: #ddd8c7;      /* 再深一档，用于嵌在纸里的凹槽 */
+    --paper-desk: #d8d3c2;      /* 纸外的"桌面"，正文卡片周围的底色 */
+    --paper-line: #cfc9b6;      /* 纸上的分隔线 */
+    --ink: #404042;             /* 正文墨色（原书实测） */
+    --ink-soft: #575754;
+    --ink-faint: #61615a;
+
+    --rail: #e8e4d6;
+    --surface: #faf8ef;
+    --ink-title: #282e29;
+    --accent: #325e49;
+    --warm: #83531f;
+    --note: #f2e6ce;
+    --hover-wash: #f4e2d7;
+    --danger: #a02d25;
+    --success: #216441;
+    --shadow: 0 3px 14px rgb(64 49 22 / .09);
+}
+@media screen {
+    :root[data-paper="night"] {
+        color-scheme: dark;
+        --paper: #2a2b28;
+        --paper-tint: #333530;
+        --paper-deep: #43453d;
+        --paper-desk: #191b1a;
+        --paper-line: #51524a;
+        --rail: #242623;
+        --surface: #383a34;
+        --ink: #e3ddce;
+        --ink-title: #fff6e4;
+        --ink-soft: #cbc6b8;
+        --ink-faint: #bab6a8;
+        --accent: #9ed9b4;
+        --warm: #e8bd80;
+        --note: #41372a;
+        --hover-wash: #483730;
+        --danger: #ffa193;
+        --success: #98dbad;
+        --shadow: 0 5px 20px rgb(0 0 0 / .2);
+    }
+    :root[data-paper="night"] body {
+        --ch-text: color-mix(in srgb, var(--ch) 42%, #fff8e9);
+        --ch-wash: color-mix(in srgb, var(--ch) 20%, var(--paper));
+    }
+}
+#paperToggle {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: none;
+    border-radius: 9px;
+    color: #f4edda;
+    background: transparent;
+    cursor: pointer;
+}
+#paperToggle:hover { background: #ffffff21; }
+#paperToggle svg { width: 21px; height: 21px; }
+#paperToggle .sun, [data-paper="night"] #paperToggle .moon { display: none; }
+[data-paper="night"] #paperToggle .sun { display: block; color: #ffda92; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header :focus-visible { outline-color: #ffd590; }

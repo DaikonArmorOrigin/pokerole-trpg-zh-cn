@@ -3,16 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="在线填写、备份和导出宝可梦 TRPG 训练家与队伍角色卡。">
+    <meta name="theme-color" content="#2d2e30">
     <title>角色卡 · 宝可梦TRPG 规则书</title>
+    <script src="assets/paper.js"></script>
+    <link rel="stylesheet" href="assets/paper.css">
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-    <link rel="stylesheet" href="assets/sheets.css?v=20261027c">
+    <link rel="stylesheet" href="assets/sheets.css">
 </head>
 <body class="cs-page">
 
     <header class="cs-bar">
-        <a href="index.html">← 规则书</a>
+        <a id="backToBook" href="index.html">← 规则书</a>
         <h1>角色卡</h1>
         <span class="spacer"></span>
+        <button id="paperToggle" type="button" aria-label="夜间纸张" aria-pressed="false" title="切换到夜间纸张">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path class="moon" d="M20.5 14.5A9 9 0 0 1 9.5 3.5a9 9 0 1 0 11 11Z"/>
+                    <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g>
+                </svg>
+            </button>
         <button class="cs-tab" id="btnExport" type="button">保存为图片</button>
     </header>
 
@@ -25,7 +35,7 @@
         </div>
 
         <div class="cs-subbar" id="slotBar" hidden>
-            <span class="lbl">队伍中的第</span>
+            <span class="lbl">队伍<span>中的第</span></span>
             <button class="cs-slot" data-slot="0" aria-pressed="true">1</button>
             <button class="cs-slot" data-slot="1" aria-pressed="false">2</button>
             <button class="cs-slot" data-slot="2" aria-pressed="false">3</button>
@@ -35,6 +45,19 @@
             <span class="lbl">只</span>
         </div>
 
+        <div class="cs-tools">
+            <button type="button" id="editForm" aria-pressed="false" aria-controls="cardFields">表单填写</button>
+            <button type="button" id="editZoom" aria-pressed="false">放大填写</button>
+            <button type="button" id="addPhoto">选择头像</button>
+            <button type="button" id="removePhoto" hidden>移除图片</button>
+            <input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden>
+            <button type="button" id="backup">导出存档</button>
+            <button type="button" id="restore">导入存档</button>
+            <input type="file" id="saveFile" accept=".json,application/json" hidden>
+            <button type="button" id="resetFace">清空本面</button>
+            <span id="saveState" role="status">仅保存在本机</span>
+        </div>
+        <section id="cardFields" aria-label="角色卡表单" hidden></section>
         <div class="sheet-stage" id="stage">
 
             <!-- ==========================================================
@@ -302,7 +325,7 @@
                         <div class="attr big"><b>力量</b><div class="pips" data-pips="str" data-max="10"></div></div>
                         <div class="attr big"><b>敏捷</b><div class="pips" data-pips="dex" data-max="10"></div></div>
                         <div class="attr big"><b>耐力</b><div class="pips" data-pips="vit" data-max="10"></div></div>
-                        <div class="attr big"><b>特殊</b><div class="pips" data-pips="spc" data-max="10"></div></div>
+                        <div class="attr big"><b>特攻</b><div class="pips" data-pips="spc" data-max="10"></div></div>
                         <div class="attr big"><b>洞察</b><div class="pips" data-pips="ins" data-max="10"></div></div>
                     </div>
 
@@ -448,6 +471,6 @@
         </div>
     </div>
 
-    <script src="assets/sheets.js?v=20261027d"></script>
+    <script src="assets/sheets.js"></script>
 </body>
 </html>

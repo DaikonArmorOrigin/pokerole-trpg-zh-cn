@@ -1,0 +1,237 @@
+/* 本地回归测试。只对临时浏览器和回环服务操作，不调用发布脚本。 */
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const http = require('node:http');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { chromium } = require('playwright-core');
+
+const root = path.resolve(__dirname, '../..');
+const read = file => fs.readFileSync(path.join(root, file));
+const files = new Set(Array.from(read('sw.js').toString().matchAll(/^    '([\w./-]+)',$/gm), m => m[1]));
+const mime = {
+    '.md': 'text/markdown', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
+    '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json'
+};
+
+// 只提供实际站点资源。/offline/ 用同一套文件模拟非本地注册分支。
+const server = http.createServer((req, res) => {
+    const url = new URL(req.url, 'http://localhost');
+    const file = url.pathname.replace(/^\/(read|offline)\//, '') || 'index.html';
+    if ((file !== 'sw.js' && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
+    let body = read(file);
+    if (file === 'index.html' && url.pathname.startsWith('/offline/')) {
+        body = body.toString().replace('if (isLocal) {', 'if (false) {');
+    }
+    res.writeHead(200, {'Content-Type': mime[path.extname(file)], 'Cache-Control': 'no-store'});
+    res.end(body);
+});
+
+async function checkReader(page, base) {
+    await page.goto(base);
+    await page.waitForSelector('.cover');
+    assert.equal(await page.locator('.chapter-track a').count(), await page.locator('.sidebar-nav a:has(.side-icon)').count());
+    assert.equal(await page.locator('.chapter-track > span').count(), await page.locator('.pending-chapters span').count());
+    await page.keyboard.press('Control+k');
+    await page.waitForSelector('.search-suggests [data-q]');
+    for (const term of await page.locator('.search-suggests [data-q]').allTextContents()) {
+        await page.fill('#searchInput', term);
+        await page.waitForFunction(word => Array.from(document.querySelectorAll('.search-item mark'))
+            .some(mark => mark.textContent === word), term);
+    }
+    await page.fill('#searchInput', '先攻 m');
+    await page.waitForFunction(() => Array.from(document.querySelectorAll('.search-item mark'))
+        .some(mark => mark.textContent === '先攻'));
+    await page.waitForSelector('.search-item');
+    assert.doesNotMatch(await page.innerText('#searchBody'), /<\/?mark|<img/i);
+    const index = await page.evaluate(() => {
+        const key = Object.keys(localStorage).find(k => k.startsWith('poke-trpg-search-'));
+        return JSON.parse(localStorage[key]).items.map(({path, id}) => ({path, id}));
+    });
+    await page.keyboard.press('Escape');
+    const routes = new Set(index.map(item => item.path));
+    const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
+    assert.deepEqual(routes, new Set(chapters));
+    for (const route of ['', ...routes]) {
+        await page.goto(base + '#/' + route);
+        if (route) await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
+        const lost = await page.evaluate(ids => ids.filter(id => !document.getElementById(id)),
+            index.filter(i => i.path === route).map(i => i.id));
+        assert.deepEqual(lost, [], route + ' 标题与搜索索引不一致');
+        assert.equal(await page.locator('#breadcrumb').count(), 1);
+        for (const width of [1440, 1280, 1024, 769, 768, 390, 320]) {
+            await page.setViewportSize({width, height: 844});
+            await page.waitForFunction(() => document.querySelector('.sidebar').inert === (innerWidth <= 768));
+            const fits = await page.evaluate(() => {
+                const box = s => document.querySelector(s).getBoundingClientRect();
+                return document.documentElement.scrollWidth <= innerWidth &&
+                    box('.book-actions').right <= innerWidth &&
+                    box('.book-brand h1').right <= box('.book-actions').left;
+            });
+            assert(fits, route + ' 布局溢出 ' + width);
+        }
+        await page.click('#paperToggle');
+    }
+    console.log('通过页面检查', routes.size + 1, '页，标题', index.length, '条');
+    await page.goto(base + '#/04-pokemon-battles');
+    await page.waitForSelector('.sp-duo');
+    await page.click('#libraryButton');
+    await page.click('[data-pref="size"][value="18"]');
+    await page.click('[data-pref="spacing"][value="2.1"]');
+    await page.click('[data-pref="width"][value="1040"]');
+    await page.click('#dialogClose');
+    await page.reload();
+    await page.waitForSelector('button.book-term');
+    const layout = await page.locator('.content .markdown-section').evaluate(el => {
+        const s = getComputedStyle(el);
+        return [s.fontSize, s.lineHeight, s.maxWidth];
+    });
+    assert.deepEqual(layout, ['18px', '37.8px', '1040px']);
+    await page.locator('.book-term').filter({hasText:/^先攻$/}).first().tap();
+    assert.match(await page.innerText('.term-info'), /Initiative/);
+    await page.tap('.term-info a');
+    await page.waitForSelector('.sidebar-nav a.active[href="#/appendix-glossary"]');
+    await page.waitForFunction(() => Math.abs(document.getElementById(decodeURIComponent(location.hash.split('?id=')[1]))?.getBoundingClientRect().top - 84) < 3);
+    await page.tap('#dexFab');
+    await page.fill('#searchInput','先攻');
+    await page.locator('.search-item').filter({hasText:'① 步骤一：先攻'}).first().tap();
+    await page.waitForFunction(() => Math.abs(document.getElementById('①-步骤一：先攻')?.getBoundingClientRect().top - 84) < 3);
+    await page.tap('#libraryButton');
+    assert.match(await page.innerText('.reading-current'), /步骤一：先攻/);
+    await page.tap('.save-here');
+    await page.tap('.term-switch');
+    assert.equal(await page.locator('.book-term').count(), 0);
+    await page.tap('.reset-reading');
+    await page.tap('#dialogClose');
+    await page.goto(base + '#/');
+    await page.waitForSelector('.cover');
+    await page.reload();
+    await page.tap('#dexFab');
+    await page.waitForSelector('.query-history');
+    assert.deepEqual(await page.locator('.search-suggests [data-q]').allTextContents(), ['先攻']);
+    await page.tap('.query-history [data-q="先攻"]');
+    await page.waitForSelector('.search-item');
+    await page.fill('#searchInput', '');
+    await page.tap('#forgetQueries');
+    assert.equal(await page.locator('.query-history').count(), 0);
+    await page.waitForSelector('.search-suggests [data-q="训练点"]');
+    await page.tap('#searchClose');
+    await page.tap('#libraryButton');
+    await page.tap('.jump-mark');
+    await page.waitForFunction(() => Math.abs(document.getElementById('①-步骤一：先攻')?.getBoundingClientRect().top - 84) < 3);
+    await page.tap('#libraryButton');
+    assert.match(await page.innerText('.reading-current'), /步骤一：先攻/);
+    await page.tap('.remove-mark');
+    assert.equal(await page.locator('.jump-mark').count(), 0);
+    await page.tap('#dialogClose');
+    console.log('通过翻译进度、阅读偏好、术语跳转、规则收藏与搜索历史检查');
+    const art = page.locator('img.sp-duo').first();
+    assert(await art.evaluate(i => i.loading === 'lazy' && i.hasAttribute('width') && i.hasAttribute('height')));
+    await page.tap('#tocButton');
+    await page.locator('#bookDialog summary').filter({hasText:'天气'}).click();
+    await page.locator('#bookDialog a').filter({hasText:'大晴天'}).first().click();
+    await page.waitForFunction(() => Math.abs(document.getElementById('大晴天').getBoundingClientRect().top - 84) < 3);
+    // 已滚到长章节深处时，目录顶部的回顶操作仍须可见。
+    await page.tap('#tocButton');
+    await page.tap('#tocTop');
+    await page.waitForFunction(() => scrollY === 0 && document.activeElement.tagName === 'H1');
+    assert(!page.url().includes('?id='));
+    assert.equal(await page.locator('.tl-item img.book-art').count(), 0);
+
+    // 矮屏中由内容区滚动。外壳如果高于自身可视区域，底部结果就会被裁掉。
+    await page.setViewportSize({width: 568, height: 320});
+    for (const [trigger, panel] of [['#tocButton', '#bookDialog'], ['#dexFab', '.search-panel']]) {
+        await page.tap(trigger);
+        if (trigger === '#dexFab') {
+            await page.fill('#searchInput', '先攻');
+            await page.waitForSelector('.search-item');
+        }
+        assert(await page.locator(panel).evaluate(el => el.scrollHeight <= el.clientHeight + 1), panel);
+        await page.keyboard.press('Escape');
+    }
+    await page.setViewportSize({width: 320, height: 600});
+    await page.goto(base + '#/itemprice');
+    await page.fill('.item-filter input', '解毒药');
+    assert(await page.locator('.markdown-section tbody tr:visible').count());
+    assert.equal(await page.locator('.markdown-section img:not([loading=lazy])').count(), 0);
+    await page.goto(base + '#/typechart');
+    await page.click('.td-chip[data-type="fire"]');
+    await page.click('.td-chip[data-type="flying"]');
+    assert.match(await page.innerText('#tdResult .is-x4'), /岩石/);
+    const selects = page.locator('#tmList select');
+    await selects.first().selectOption('fire');
+    assert(await selects.last().locator('option[value=fire]').isDisabled());
+    await page.click('#quickDice');
+    await page.click('#bookDialog #drRoll');
+    assert(!await page.isVisible('#tocTop'));
+    assert.match(await page.innerText('#bookDialog #drOutput'), /成功/);
+    await page.keyboard.press('Escape');
+    if (await page.getAttribute('html','data-paper') !== 'night') await page.click('#paperToggle');
+    await page.goto(base + 'sheets.html');
+    assert.equal(await page.getAttribute('html', 'data-paper'), 'night');
+    assert(!await page.isVisible('#slotBar'));
+    await page.click('#editForm');
+    await page.locator('#cardFields input').first().fill('测试员');
+    await page.reload();
+    assert.equal(await page.inputValue('#sheet-tf [data-f=name]'), '测试员');
+    await page.click('[data-view=pf]');
+    assert(await page.isVisible('#slotBar'));
+    await page.click('[data-slot="5"]');
+    assert(await page.locator('#slotBar').evaluate(bar => {
+        const slots = [...bar.querySelectorAll('button')];
+        return slots.length === 6 && slots.every(slot => slot.offsetTop === slots[0].offsetTop &&
+            slot.getBoundingClientRect().right <= innerWidth) && bar.scrollWidth <= bar.clientWidth;
+    }), '手机队伍选择器应在一行内显示');
+    const download = page.waitForEvent('download');
+    await page.click('#btnExport');
+    const png = fs.readFileSync(await (await download).path());
+    assert.equal(png.readUInt32BE(16), 1644);
+    assert.equal(png.readUInt32BE(20), 1151);
+    console.log('通过移动目录、工具、夜间主题与角色卡检查');
+}
+
+async function checkOffline(page, base) {
+    await page.goto(base);
+    await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated', null, {timeout:60000});
+    const count = await page.evaluate(async () => {
+        const key = (await caches.keys()).find(k => k.includes('/offline/'));
+        return (await (await caches.open(key)).keys()).length;
+    });
+    assert.equal(count, files.size);
+    await page.context().setOffline(true);
+    await page.reload();
+    await page.goto(base + '#/04-pokemon-battles');
+    await page.waitForSelector('.sp-duo');
+    await page.waitForSelector('button.book-term');
+    // 模拟读者滚到所有懒加载插图，逐一验证首次离线下载与解码。
+    await page.evaluate(() => { for (const img of document.images) img.loading = 'eager'; });
+    await page.waitForFunction(() => Array.from(document.images).every(i => i.complete && i.naturalWidth));
+    await page.goto(base + 'sheets.html');
+    await page.waitForSelector('#sheet-tf');
+    console.log('通过离线包检查', count, '个文件');
+}
+
+async function main() {
+    execFileSync(process.env.PYTHON || 'python', ['_dev/cache_manifest.py'], {cwd:root, stdio:'inherit'});
+    for (const js of [...files, 'sw.js'].filter(f => f.endsWith('.js'))) {
+        execFileSync(process.execPath, ['--check', js], {cwd:root, stdio:'inherit'});
+    }
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    const base = 'http://127.0.0.1:' + server.address().port;
+    const browser = await chromium.launch(process.env.CHROME_PATH ?
+        {executablePath: process.env.CHROME_PATH} : {channel: 'chrome'});
+    try {
+        const errors = [];
+        for (const [fn, prefix] of [[checkReader,'read/'], [checkOffline,'offline/']]) {
+            const page = await browser.newPage({hasTouch:true});
+            page.setDefaultTimeout(10000);
+            page.on('pageerror', e => errors.push(e.message));
+            page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
+            await fn(page, base + '/' + prefix);
+            await page.context().close();
+        }
+        assert.deepEqual(errors, []);
+    } finally { await browser.close(); }
+}
+
+main().catch(e => { console.error(e); process.exitCode = 1; }).finally(() => server.close());

@@ -52,8 +52,9 @@ ICONS = [
     ('mv-late-reaction.webp', 29, 456, 370, '延迟反应'),
     ('mv-recoil.webp',      29, 438, 507, '反作用力伤害'),
     ('mv-set-damage.webp',  29, 319, 668, '固定伤害'),
-    # —— 其它（p.75 / p.91）——
+    # —— 其它（p.75 / p.76 / p.91）——
     ('mv-blocking.webp',    23, 532, 426, '阻挡'),
+    ('mv-charge.webp',      24, 432, 166, '蓄力招式'),
     ('bf-duration.webp',    39, 250, 622, '持续时间'),
     ('bf-no-evasion.webp',  39, 259, 148, '不可闪避'),
     ('bf-no-evasion-clash.webp', 39, 550, 624, '不可闪避／冲抵'),

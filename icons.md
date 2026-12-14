@@ -14,7 +14,7 @@
 
 | 图标 | 名称 | 说明 |
 |:---:|---|---|
-| <poke-icon class="cat physical"></poke-icon> | 物理招式 | 以「防御」抵抗，通常是近身攻击 |
+| <poke-icon class="cat physical"></poke-icon> | 物理招式 | 以「物防」抵抗，通常是近身攻击 |
 | <poke-icon class="cat special"></poke-icon> | 特殊招式 | 以「特防」抵抗，永远是远程招式 |
 | <poke-icon class="cat support"></poke-icon> | 变化招式 | 不造成直接伤害，靠效果取胜 |
 
@@ -47,13 +47,14 @@
 | <poke-icon class="mv fist"></poke-icon> | 拳击类招式 | 受铁拳加成 |
 | <poke-icon class="mv projectile"></poke-icon> | 球弹类招式 | 会被防弹挡下 |
 | <poke-icon class="mv wind"></poke-icon> | 风类招式 | 强化风力发电特性的持有者 |
-| <poke-icon class="mv sound"></poke-icon> | 声音类招式 | 绕过替身、力场护盾与掩体 |
+| <poke-icon class="mv sound"></poke-icon> | 声音类招式 | 绕过替身、力场护盾与掩护 |
 | <poke-icon class="mv shield"></poke-icon> | 保护类招式 | 把伤害降到零；连续用会叠「降低2命中」 |
-| <poke-icon class="mv recharge"></poke-icon> | 蓄力招式 | 一次蓄力、一次释放；用后下轮首个行动要还债 |
+| <poke-icon class="mv charge"></poke-icon> | 蓄力招式 | 需两回合（两次行动）：先蓄力、下回合释放 |
+| <poke-icon class="mv recharge"></poke-icon> | 使用后下一回合自己将无法动弹的招式 | 直接释放，命中后下轮首个行动必须用于充能 |
 | <poke-icon class="mv never-miss"></poke-icon> | 无法闪避的招式 | 闪不掉，但**可以冲抵**，也吃降低命中 |
 | <poke-icon class="mv ongoing"></poke-icon> | 持续伤害 | 每轮结束时掷2颗无属性伤害骰 |
 | <poke-icon class="mv out-of-range"></poke-icon> | 超出攻击范围 | 离开主战场，多数招式够不到 |
-| <poke-icon class="mv crit"></poke-icon> | 容易击中要害 | 比要求多2个成功就暴击（普通要3个） |
+| <poke-icon class="mv crit"></poke-icon> | 容易击中要害 | 比要求多2个成功就击中要害（普通要3个） |
 | <poke-icon class="mv lethal"></poke-icon> | 致命伤害 | 只有开可选规则、且下了「无慈悲」指令才生效 |
 | <poke-icon class="mv powder"></poke-icon> | 粉末类招式 | 草属性与防尘特性免疫 |
 | <poke-icon class="mv rampage"></poke-icon> | 暴走状态 | 每回合最多连打3次，结束后陷入混乱 |
@@ -66,7 +67,7 @@
 | <poke-icon class="mv vulnerable"></poke-icon> | 破绽状态 | 无法反应，被击中额外受2点伤害 |
 | <poke-icon class="mv heal-basic"></poke-icon> | 基础治愈 | 恢复等同于 X 的普通伤害与致命伤害 |
 | <poke-icon class="mv heal-complete"></poke-icon> | 完全治愈 | 同上，X 由招式决定 |
-| <icon-frame class="heal"><b>回复</b><span>X</span></icon-frame> | 轻微治愈 | 恢复微量HP |
+| <icon-frame class="heal"><b>治愈</b><span>X</span></icon-frame> | 轻微治愈 | 恢复微量HP |
 
 ## 反应与威力
 
@@ -98,7 +99,7 @@
 | <span class="field-chip">禁用道具</span> | 禁用道具 | 双方都不能使用道具 |
 | <span class="field-chip">属性变更</span> | 属性变更 | 招式属性被改写 |
 
-## 状态异常
+## 异常状态
 
 徽章顶部是状态名，白框里是**概率骰的颗数**——掷出至少一个6就生效。
 
@@ -129,9 +130,9 @@
 | 图标 | 名称 | 说明 |
 |:---:|---|---|
 | <poke-icon class="wx sunny"></poke-icon> | 大晴天 | 火属性+1骰，水系伤害−1，不会陷入冰冻 |
-| <poke-icon class="wx rain"></poke-icon> | 下雨 | 水属性+1骰，火系伤害−1，不会陷入二级／三级灼伤 |
+| <poke-icon class="wx rain"></poke-icon> | 下雨 | 水属性+1骰，火系伤害−1，不会陷入2级／3级灼伤 |
 | <poke-icon class="wx sandstorm"></poke-icon> | 沙暴 | 非岩／地／钢每轮受1点；岩石属性特防+1 |
-| <poke-icon class="wx snow"></poke-icon> | 下雪 | 冰属性+1骰，冰属性防御+1，冰冻概率骰+1 |
+| <poke-icon class="wx snow"></poke-icon> | 下雪 | 冰属性+1骰，冰属性物防+1，冰冻概率骰+1 |
 | <poke-icon class="wx hail"></poke-icon> | 冰雹 | 非冰属性每轮受1点；冰冻概率骰+1 |
 | <poke-icon class="wx desolate"></poke-icon> | 大日照 | 火属性+2骰，水系招式无法发动，耐力低者每轮受伤 |
 | <poke-icon class="wx typhoon"></poke-icon> | 大雨 | 水属性+2骰，火系招式无法发动，耐力低者每轮受伤 |

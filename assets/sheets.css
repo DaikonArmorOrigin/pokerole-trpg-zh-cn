@@ -21,16 +21,15 @@
     --red-dark: #a11d1d;
     --wine: #841722;
     --brown: #522923;
-    --ink: #3c3c3b;
     --line: #433727;
-    --paper: #e1e1e4;
     --teal: #04a29a;
     --cream: #fae896;
 
     /* 纸面底纹：26.5px 网格上的浅色圆环 + 两侧圆点（PDF 里 tile 就是 26.5） */
     --dot: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26.5' height='26.5'%3E%3Cg fill='none' stroke='%23f1f1f3' stroke-width='1.5'%3E%3Ccircle cx='13.25' cy='13.25' r='6.4'/%3E%3C/g%3E%3Cg fill='%23f1f1f3'%3E%3Ccircle cx='0.9' cy='13.25' r='1.9'/%3E%3Ccircle cx='25.6' cy='13.25' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
 
-    background: #eef0f3;
+    background: var(--paper-desk);
+    color: var(--ink);
     min-height: 100vh;
     padding-bottom: 60px;
 }
@@ -53,7 +52,8 @@
     gap: 12px;
     height: 56px;
     padding: 0 18px;
-    background: var(--red);
+    background: #2d2e30;
+    border-bottom: 3px solid var(--red);
     color: #fff;
     box-shadow: 0 3px 12px rgba(0, 0, 0, .18);
 }
@@ -97,6 +97,7 @@
     font-weight: 700;
 }
 
+.cs-subbar[hidden] { display: none; }
 .cs-subbar {
     display: flex;
     align-items: center;
@@ -131,6 +132,9 @@
     overflow: hidden;
 }
 .sheet {
+    --ink: #3c3c3b;
+    --paper: #e1e1e4;
+    color-scheme: light;
     position: absolute;
     left: 0;
     top: 0;
@@ -1810,4 +1814,90 @@
     background: #f1f1f4;
     border-left: 1px solid #d5d5da;
     border-radius: 0 2px 2px 0;
+}
+
+/* 仅改变填写区，导出仍按原始卡面坐标计算。 */
+body.cs-page { margin: 0; font-family: system-ui, "Microsoft YaHei", sans-serif; }
+.cs-tools { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 0 0 15px; }
+.cs-tools button {
+    background: #f8f5e9;
+    color: #39493e;
+    border: 1px solid #c9c3b1;
+    border-radius: 7px;
+    padding: 8px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    font-family: inherit;
+}
+.cs-tools button:hover, .cs-tab:hover { border-color: #706b5d; }
+.cs-tools [aria-pressed="true"], #btnExport { background: #285c42; border-color: #497b61; color: white; }
+#saveState { font-size: 13px; color: #365344; margin-left: auto; }
+#saveState.error, #resetFace { color: #912826; }
+.sheet-stage.zoomed { overflow: auto; max-height: 76vh; }
+.tslot .tava img { position: absolute; width: 49px; height: 49px; border-radius: 50%; object-fit: cover; z-index: 1; }
+.tf-photo img { width: 100%; height: 100%; object-fit: contain; }
+@media (min-width: 901px) { #editZoom:not([aria-pressed="true"]) { display: none; } }
+@media (max-width: 650px) {
+    .cs-bar { padding-inline: 10px; gap: 8px; }
+    .cs-bar h1 { white-space: nowrap; }
+    .cs-tabs { display: grid; grid-template-columns: 1fr 1fr; }
+    .cs-tab { padding: 8px 10px; }
+    .cs-wrap { padding: 12px 10px; }
+    #saveState { margin-left: 0; }
+}
+
+/* 表单模式保留卡面尺寸，以便用户仍可直接导出。 */
+.sheet-stage[inert] { max-height: 0; overflow: hidden; }
+#cardFields fieldset {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 14px;
+    border: 1px solid #cbc5b6;
+    border-radius: 12px;
+    background: #f6f4ea;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(128px, 100%), 1fr));
+    gap: 12px;
+}
+#cardFields legend { background: #305e4a; border-radius: 6px; color: #fff; padding: 4px 12px; }
+#cardFields label { display: grid; min-width: 0; align-content: start; gap: 5px; font-size: 14px; }
+#cardFields .wide { grid-column: 1 / -1; }
+#cardFields :is(input, select, textarea) {
+    font: inherit;
+    font-size: 16px;
+    min-width: 0;
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #c9c3b1;
+    border-radius: 6px;
+    background: #fff;
+}
+#cardFields input[type="checkbox"] { width: 25px; height: 25px; margin: 6px 0; accent-color: #285c42; }
+#cardFields textarea { min-height: 70px; resize: vertical; }
+
+/* 外壳随规则书换纸，卡面和导出的 PNG 保留原书配色。 */
+.cs-tabs .cs-tab:not([aria-selected="true"]), .cs-slot:not([aria-pressed="true"]),
+.cs-tools button:not([aria-pressed="true"]):not(#resetFace),
+#cardFields :is(input,select,textarea) {
+    background: var(--surface);
+    border-color: var(--paper-line);
+    color: var(--ink);
+}
+.cs-tools #resetFace { background: var(--surface); color: var(--danger); }
+#cardFields fieldset { background: var(--paper); border-color: var(--paper-line); }
+#saveState, .cs-subbar .lbl { color: var(--ink-soft); }
+#saveState.error { color: var(--danger); }
+@media screen {
+    [data-paper="night"] .cs-tabs .cs-tab[aria-selected="true"],
+    [data-paper="night"] .cs-slot[aria-pressed="true"] { background: #326249; color: white; }
+}
+@media (max-width: 365px) {
+    .cs-bar { padding-inline: 6px; gap: 4px; }
+    .cs-bar #btnExport { padding-inline: 7px; }
+}
+
+@media (max-width: 480px) {
+    .cs-subbar { justify-content: space-between; flex-wrap: nowrap; gap: 3px; }
+    .cs-subbar .lbl:first-child span, .cs-subbar .lbl:last-child { display: none; }
+    .cs-slot { width: clamp(34px, 10vw, 42px); height: clamp(34px, 10vw, 42px); }
 }

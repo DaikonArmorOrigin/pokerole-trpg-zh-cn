@@ -1,0 +1,10 @@
+{
+  "name": "pokerole-site-check",
+  "private": true,
+  "scripts": {
+    "test": "node check.cjs"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

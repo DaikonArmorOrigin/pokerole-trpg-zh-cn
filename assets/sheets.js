@@ -130,7 +130,7 @@
 
         var avail = stage.clientWidth;
         // 桌面最多放到 1.62 倍，再大就糊了；窄屏按宽度铺满
-        var k = Math.min(avail / w, 1.62);
+        var k = stage.classList.contains('zoomed') ? 1.8 : Math.min(avail / w, 1.62);
 
         sheet.style.transform = 'scale(' + k + ')';
         stage.style.height = Math.ceil(h * k) + 'px';
@@ -157,43 +157,60 @@
      * 4. 存取
      * ========================================================== */
     var saveTimer = null;
+    var dirty = false;
+    var photo = '';
 
-    function readAll() {
+    function faceKey() {
+        return card + (isMonCard() ? '@' + slot : '');
+    }
+
+    function report(message, error) {
+        $('#saveState').textContent = message;
+        $('#saveState').classList.toggle('error', !!error);
+    }
+
+    function readFace(sh) {
         var data = {};
-        $$('.sheet').forEach(function (sh) {
-            var key = sh.getAttribute('data-card');
-            var obj = {};
-
-            $$('[data-f]', sh).forEach(function (el) {
-                obj[el.getAttribute('data-f')] =
-                    el.isContentEditable ? el.textContent : el.value;
-            });
-
-            $$('[data-pips]', sh).forEach(function (box) {
-                obj['_' + box.getAttribute('data-pips')] =
-                    $$('.pip.on', box).length;
-            });
-
-            $$('[data-chk]', sh).forEach(function (c) {
-                obj['_' + c.getAttribute('data-chk')] = c.classList.contains('on') ? 1 : 0;
-            });
-
-            data[key] = obj;
+        $$('[data-f]', sh).forEach(function (el) {
+            data[el.dataset.f] = el.isContentEditable ? el.textContent : el.value;
+        });
+        $$('[data-pips]', sh).forEach(function (box) {
+            data['_' + box.dataset.pips] = $$('.pip.on', box).length;
+        });
+        $$('[data-chk]', sh).forEach(function (c) {
+            data['_' + c.dataset.chk] = c.classList.contains('on') ? 1 : 0;
         });
         return data;
     }
 
     function markDirty() {
+        dirty = true;
+        report('正在保存…');
         clearTimeout(saveTimer);
         saveTimer = setTimeout(save, 400);
     }
 
+    function snapshot() {
+        var all = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+        if (!all || typeof all !== 'object' || Array.isArray(all)) throw new Error('存档异常');
+        var data = readFace($('#sheet-' + card));
+        if (photo) data._photo = photo;
+        all[faceKey()] = data;
+        return all;
+    }
+
     function save() {
+        clearTimeout(saveTimer);
+        if (!dirty) return true;
         try {
-            var all = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
-            all[card + (isMonCard() ? '@' + slot : '')] = readAll()[card];
-            localStorage.setItem(STORE_KEY, JSON.stringify(all));
-        } catch (e) { /* 存不下就算了 */ }
+            localStorage.setItem(STORE_KEY, JSON.stringify(snapshot()));
+            dirty = false;
+            report('已保存在本机');
+            return true;
+        } catch (err) {
+            report('保存失败，请导出存档或移除图片', true);
+            return false;
+        }
     }
 
     function isMonCard() {
@@ -204,9 +221,12 @@
         var sh = $('.sheet[data-card="' + card + '"]');
         if (!sh) return;
         var all = {};
-        try { all = JSON.parse(localStorage.getItem(STORE_KEY) || '{}'); } catch (e) {}
+        try { all = JSON.parse(localStorage.getItem(STORE_KEY) || '{}') || {}; }
+        catch (err) { report('本机存档读取失败', true); }
 
-        var saved = all[card + (isMonCard() ? '@' + slot : '')] || {};
+        var saved = all[faceKey()] || {};
+        photo = saved._photo || '';
+        renderPhoto(all);
 
         $$('[data-f]', sh).forEach(function (el) {
             var k = el.getAttribute('data-f');
@@ -225,6 +245,221 @@
             c.classList.toggle('on', on);
             c.setAttribute('aria-pressed', on ? 'true' : 'false');
         });
+        renderForm();
+    }
+
+    // 表单只是一份可放大、可按键盘顺序操作的编辑界面。
+    // 直接同步到当前卡面，保存与 PNG 导出始终读取同一份数据。
+    function renderForm() {
+        var fields = $('#cardFields');
+        fields.replaceChildren();
+        if (fields.hidden) return;
+        var sheet = $('#sheet-' + card);
+        var section;
+        var headings = {
+            tf: { name: '训练家', str: '基础能力', cTough: '社交能力', brawl: '技能', ach1: '成就', extraName1: '额外技能' },
+            tb: { hp: '训练家状态', bagL: '背包与药品' },
+            pf: { nick: '宝可梦', str: '基础能力', brawl: '技能', size: '资料与背包' },
+            pb: { hp: '对战状态', cTough: '社交能力', nature: '性格与羁绊', acc: '随身物品与备注' }
+        };
+        $$('[data-f], [data-pips], [data-chk]', sheet).forEach(function (source) {
+            var key = source.dataset.f || source.dataset.pips || source.dataset.chk;
+            var repeated = /^(team|mv)(\d)name$/.exec(key);
+            var heading = repeated ? (repeated[1] === 'mv' ? '招式 ' : '队员 ') + (+repeated[2] + 1) : headings[card][key];
+            if (card === 'tf' && source.dataset.f === 'nature') heading = '人物资料';
+            if (heading && !source.dataset.chk) {
+                section = document.createElement('fieldset');
+                var legend = document.createElement('legend');
+                legend.textContent = heading;
+                section.append(legend);
+                fields.append(section);
+            }
+            var label = document.createElement('label');
+            var title = source.getAttribute('aria-label') || source.previousElementSibling?.textContent.trim();
+            if (source.dataset.pips && key.startsWith('extra')) title = '额外技能点数 ' + key.slice(5);
+            if (source.dataset.f === 'instinct') title = '特性说明';
+            label.textContent = title || key;
+            var control;
+            if (source.dataset.pips) {
+                control = document.createElement('select');
+                for (var n = 0; n <= +source.dataset.max; n++) control.add(new Option(n + ' 点', n));
+                control.value = $$('.pip.on', source).length;
+                control.onchange = function () {
+                    $$('.pip', source).forEach(function (pip, i) { pip.classList.toggle('on', i < +control.value); });
+                    markDirty();
+                };
+            } else if (source.dataset.chk) {
+                control = document.createElement('input');
+                control.type = 'checkbox';
+                control.checked = source.classList.contains('on');
+                control.onchange = function () {
+                    source.classList.toggle('on', control.checked);
+                    source.setAttribute('aria-pressed', String(control.checked));
+                    markDirty();
+                };
+            } else {
+                var multi = source.tagName === 'TEXTAREA' || source.isContentEditable;
+                if (multi) label.className = 'wide';
+                control = document.createElement(multi ? 'textarea' : 'input');
+                control.value = source.isContentEditable ? source.textContent : source.value;
+                control.oninput = function () {
+                    if (source.isContentEditable) source.textContent = control.value;
+                    else source.value = control.value;
+                    markDirty();
+                };
+            }
+            label.append(control);
+            (section || fields).append(label);
+        });
+    }
+
+    function renderPhoto(all) {
+        $('#addPhoto').hidden = card !== 'tf' && card !== 'pf';
+        $('#addPhoto').textContent = card === 'tf' ? '选择头像' : '选择立绘';
+        $('#removePhoto').hidden = !photo;
+        if (card === 'pf') {
+            var art = $('#monArt');
+            art.hidden = !photo;
+            if (photo) art.src = photo;
+            else art.removeAttribute('src');
+        }
+        if (card === 'tf' || card === 'tb') {
+            $$(card === 'tf' ? '.tf-photo' : '.tslot .tava').forEach(function (box, i) {
+                box.replaceChildren();
+                var src = card === 'tf' ? photo : (all['pf@' + i] || {})._photo;
+                if (!src) return;
+                var img = new Image();
+                img.alt = '';
+                img.src = src;
+                box.append(img);
+            });
+        }
+    }
+
+    function validBackup(all) {
+        if (!all || typeof all !== 'object' || Array.isArray(all) || !Object.keys(all).length) return false;
+        return Object.entries(all).every(function (entry) {
+            var name = entry[0], face = entry[1];
+            if (!/^(tf|tb|p[fb]@[0-5])$/.test(name) || !face || typeof face !== 'object' || Array.isArray(face)) return false;
+            var sheet = $('#sheet-' + name.slice(0, 2));
+            var schema = readFace(sheet);
+            if (!Object.keys(schema).every(function (key) { return Object.hasOwn(face, key); })) return false;
+            return Object.entries(face).every(function (field) {
+                var key = field[0], value = field[1];
+                if (key === '_photo') return /^(tf|pf)/.test(name) && typeof value === 'string' &&
+                    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+/]+=*$/.test(value);
+                if (!Object.hasOwn(schema, key) || typeof value !== typeof schema[key]) return false;
+                if (typeof value === 'string') return true;
+                var box = $('[data-pips="' + key.slice(1) + '"]', sheet);
+                return Number.isInteger(value) && value >= 0 && value <= (box ? +box.dataset.max : 1);
+            });
+        });
+    }
+
+    function bindTools() {
+        var stage = $('#stage');
+        $('#editForm').onclick = function () {
+            var form = $('#cardFields');
+            form.hidden = !form.hidden;
+            stage.inert = !form.hidden;
+            $('#editZoom').hidden = !form.hidden;
+            this.setAttribute('aria-pressed', String(!form.hidden));
+            this.textContent = form.hidden ? '表单填写' : '卡面预览';
+            renderForm();
+            fit();
+        };
+        $('#editZoom').onclick = function () {
+            var on = stage.classList.toggle('zoomed');
+            this.setAttribute('aria-pressed', String(on));
+            this.textContent = on ? '恢复全览' : '放大填写';
+            fit();
+            stage.scrollTo(0, 0);
+        };
+        $('#backup').onclick = function () {
+            try {
+                var body = JSON.stringify({ version: 1, cards: snapshot() }, null, 2);
+                var link = document.createElement('a');
+                link.href = URL.createObjectURL(new Blob([body], { type: 'application/json' }));
+                link.download = '宝可梦TRPG-角色卡-' + new Date().toISOString().slice(0, 10) + '.json';
+                link.click();
+                setTimeout(function () { URL.revokeObjectURL(link.href); }, 4000);
+            } catch { report('导出失败，请检查浏览器存储权限', true); }
+        };
+        $('#restore').onclick = function () { $('#saveFile').click(); };
+        $('#saveFile').onchange = async function () {
+            var file = this.files[0];
+            this.value = '';
+            if (!file) return;
+            try {
+                if (file.size > 10 * 1024 * 1024) throw new Error();
+                var backup = JSON.parse(await file.text());
+                if (backup.version !== 1 || !validBackup(backup.cards)) throw new Error();
+            } catch {
+                report('存档格式不正确，现有数据未更改', true);
+                return;
+            }
+            if (!confirm('导入将替换本机的训练家和全部队伍资料。确定继续吗？')) return;
+            try {
+                localStorage.setItem(STORE_KEY, JSON.stringify(backup.cards));
+                clearTimeout(saveTimer);
+                dirty = false;
+                load();
+                report('存档已恢复');
+            } catch { report('空间不足或存储不可用，导入失败', true); }
+        };
+        $('#resetFace').onclick = function () {
+            var label = NAMES[card] + (isMonCard() ? '（第 ' + (slot + 1) + ' 只）' : '');
+            if (!confirm('确定清空「' + label + '」的内容和图片吗？其他卡面不受影响。')) return;
+            try {
+                var all = snapshot();
+                delete all[faceKey()];
+                localStorage.setItem(STORE_KEY, JSON.stringify(all));
+                clearTimeout(saveTimer);
+                dirty = false;
+                load();
+                report('本面已清空');
+            } catch { report('无法写入本机存档，未清空', true); }
+        };
+        $('#addPhoto').onclick = function () { $('#photoFile').click(); };
+        $('#removePhoto').onclick = function () { photo = ''; renderPhoto(); markDirty(); };
+        $('#photoFile').onchange = async function () {
+            var file = this.files[0], key = faceKey();
+            this.value = '';
+            if (!file) return;
+            if (!/^image\/(png|jpeg|webp)$/.test(file.type) || file.size > 12 * 1024 * 1024) {
+                report('请选择 12 MB 以内的 PNG、JPEG 或 WebP', true);
+                return;
+            }
+            var img = new Image();
+            img.src = URL.createObjectURL(file);
+            try {
+                await img.decode();
+                if (key !== faceKey()) return;
+                var ratio = Math.min(1, 720 / Math.max(img.naturalWidth, img.naturalHeight));
+                var cv = document.createElement('canvas');
+                cv.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+                cv.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+                cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height);
+                photo = cv.toDataURL('image/webp', 0.84);
+                renderPhoto();
+                markDirty();
+            } catch { report('图片读取失败', true); }
+            finally { URL.revokeObjectURL(img.src); }
+        };
+        window.addEventListener('pagehide', save);
+        document.addEventListener('visibilitychange', function () { if (document.hidden) save(); });
+        try {
+            var back = JSON.parse(sessionStorage.getItem('poketrpg.return.v1'));
+            if (back && /^#\/[a-z0-9-]*$/.test(back.hash)) {
+                var link = $('#backToBook');
+                link.href = 'index.html' + back.hash +
+                    (back.width !== innerWidth && back.id ? '?id=' + encodeURIComponent(back.id) : '');
+                link.onclick = function () {
+                    back.restore = true;
+                    sessionStorage.setItem('poketrpg.return.v1', JSON.stringify(back));
+                };
+            }
+        } catch { /* 无可用会话存储时返回首页 */ }
     }
 
     /* ==========================================================
@@ -426,14 +661,14 @@
 
         $$('.cs-tab[data-view]').forEach(function (t) {
             t.addEventListener('click', function () {
-                save();
+                if (!save()) return;
                 showCard(t.getAttribute('data-view'));
             });
         });
 
         $$('.cs-slot').forEach(function (b) {
             b.addEventListener('click', function () {
-                save();
+                if (!save()) return;
                 slot = parseInt(b.getAttribute('data-slot'), 10);
                 $$('.cs-slot').forEach(function (x) {
                     x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
@@ -446,14 +681,14 @@
             if (e.target.closest('.sheet')) markDirty();
         });
 
+        bindTools();
         $('#btnExport').addEventListener('click', exportPNG);
 
         window.addEventListener('resize', fit);
         if (document.fonts && document.fonts.ready) {
             document.fonts.ready.then(fit);
         }
-        fit();
-        load();
+        showCard('tf');
     });
     // 调试用：控制台里可以 __sheetToCanvas(document.querySelector('.sheet'), 3)
     window.__sheetToCanvas = toCanvas;
