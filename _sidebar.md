@@ -25,13 +25,15 @@
 <!-- 7. 旅途必备物品 -->
 - **[<img class="side-icon" src="assets/img/ball-heal.webp" width="16" height="16" alt="">旅途必备物品](07-items.md)**
 
+<!-- 12. 冠军之魂 -->
+- **[<img class="side-icon" src="assets/img/ch-12-spirit.webp" width="16" height="16" alt="">冠军之魂](12-spirit.md)**
+
 <details class="pending-chapters">
-<summary>待上线章节（6）</summary>
+<summary>待上线章节（5）</summary>
 <span>宝可梦图鉴</span>
 <span>宝可梦招式</span>
 <span>宝可梦特性</span>
 <span>游戏主持人</span>
-<span>冠军之魂</span>
 <span>终章寄语</span>
 </details>
 

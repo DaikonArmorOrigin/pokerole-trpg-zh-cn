@@ -1,4 +1,4 @@
-"""从 3.0 分册的原始图层导出引言及前六章的插画。
+"""从 3.0 分册的原始图层导出引言、前六章和第十二章的插画。
 
 在仓库根目录运行 python _dev/extract_chapter_art.py，依赖 PyMuPDF、Pillow。
 仅在内存中选择 PDF 绘图对象，原书保持只读。坐标单位为 PDF 点，原点在左上。
@@ -56,12 +56,16 @@ def form(page, num, extract):
 
 def export(page, name, bounds, scale=3, alpha=True):
     pix = page.get_pixmap(matrix=pdf.Matrix(scale, scale), clip=pdf.Rect(bounds), alpha=alpha)
+    save_webp(pix, name)
+
+
+def save_webp(pix, name, lossless=True):
     # 通过 PNG 传递非预乘 alpha，保留半透明抗锯齿边缘。
     target = DEST / (name + '.webp')
     with Image.open(BytesIO(pix.tobytes('png'))) as image:
-        if alpha and image.getextrema()[3] != (0, 255):
+        if pix.alpha and image.getextrema()[3] != (0, 255):
             raise ValueError('请检查透明通道 ' + name)
-        image.save(target, lossless=True, method=5)
+        image.save(target, lossless=lossless, quality=80 if lossless else 92, method=5)
     print(name, pix.width, pix.height, target.stat().st_size)
 
 
@@ -187,7 +191,42 @@ def autumn_spread(doc):
         export(page, 'scene-autumn', page.rect, 2)
 
 
+def spirit_art():
+    # 根目录分册跳过整页插图 p.625。连续版从 p.622 开始，保留画面两侧的光焰。
+    source = ROOT / '_reference/原书/12-spirit-622-629.pdf'
+    if source.exists():
+        with pdf.open(source) as full:
+            pix = full[3].get_pixmap(matrix=pdf.Matrix(2, 2), clip=pdf.Rect(0, 88, 612, 975))
+            save_webp(pix, 'spirit-champion', lossless=False)
+    else:
+        print('缺少连续版，跳过第625页', source)
+
+    with pdf.open(ROOT / '3.0冠军精神（624-629）.pdf') as doc:
+        pages = {}
+        for page in doc:
+            words = page.get_text().split()
+            if words:
+                pages[int(words[0])] = page
+        for num, name in [(626, 'spirit-beasts'), (627, 'spirit-titans')]:
+            # 原图和软蒙版配对，保留伸出画框的角色，排除纸纹、页码和文字。
+            (image,) = [im for im in pages[num].get_images() if im[1]]
+            pix = pdf.Pixmap(pdf.Pixmap(doc, image[0]), pdf.Pixmap(doc, image[1]))
+            save_webp(pix, name, lossless=False)
+
+        # 隐藏紧贴图标的英文标题，保留白色矢量徽记及其底色。
+        for page in (pages[628], pages[629]):
+            contents(page, page.read_contents().replace(b'BT\n', b'BT\n3 Tr\n'))
+        for num, name, x, y in [
+            (628, 'hero', 368, 127), (629, 'guardian', 82, 128),
+            (629, 'demigod', 372, 126), (629, 'god', 370, 238),
+            (629, 'firstborn', 365, 365), (629, 'original', 373, 508),
+        ]:
+            export(pages[num], 'spirit-rank-' + name, (x-24, y-24, x+24, y+24), 4, alpha=False)
+
+
 def main(only=None):
+    if only is None or 624 in only:
+        spirit_art()
     for filename, first, pages in [
         ('3.0介绍+世界观（1-19）.pdf', 1, [9, 10, 14, 15, 17, 18, 19]),
         ('3.0系统详解（22-37）.pdf', 22, [37]),

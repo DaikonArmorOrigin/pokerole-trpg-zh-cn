@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = '180d18121e449a0b';
+const RELEASE = '6830abaa55f9c038';
 const FILES = [
     'assets/app.js',
     'assets/art-sizes.js',
@@ -45,6 +45,7 @@ const FILES = [
     '05-catching.md',
     '06-training.md',
     '07-items.md',
+    '12-spirit.md',
     'gm-screen.md',
     'dice.md',
     'typechart.md',
@@ -457,6 +458,15 @@ const FILES = [
     'assets/img/scene-rocket.webp',
     'assets/img/scene-street.webp',
     'assets/img/scene-town.webp',
+    'assets/img/spirit-beasts.webp',
+    'assets/img/spirit-champion.webp',
+    'assets/img/spirit-rank-demigod.webp',
+    'assets/img/spirit-rank-firstborn.webp',
+    'assets/img/spirit-rank-god.webp',
+    'assets/img/spirit-rank-guardian.webp',
+    'assets/img/spirit-rank-hero.webp',
+    'assets/img/spirit-rank-original.webp',
+    'assets/img/spirit-titans.webp',
     'assets/img/st-burn1.webp',
     'assets/img/st-confuse.webp',
     'assets/img/st-frozen.webp',

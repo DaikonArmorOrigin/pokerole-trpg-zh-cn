@@ -214,6 +214,8 @@
 | 大师级 | Master | 大师球 |
 | 冠军级 | Champion | — |
 
+以上为<a href="#/02-system-explained?id=等级一览">常规等级</a>。角色还可同时拥有<a href="#/12-spirit?id=传说等级">传说等级</a>，例如<a href="#/12-spirit?id=英雄级">英雄级</a>或<a href="#/12-spirit?id=守护者级">守护者级</a>。
+
 ## 属性
 
 | 中文 | 英文 | 中文 | 英文 |

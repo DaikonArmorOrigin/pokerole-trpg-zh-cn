@@ -59,6 +59,9 @@ async function checkReader(page, base) {
     const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
     assert.deepEqual(routes, new Set(chapters));
     assert(routes.has('07-items'));
+    assert(routes.has('12-spirit'));
+    assert.equal(await page.locator('.chapter-track a[href="#/12-spirit"]').count(), 1);
+    assert.doesNotMatch(await page.textContent('.pending-chapters'), /冠军之魂/);
     for (const route of ['', ...routes]) {
         await page.goto(base + '#/' + route);
         if (route) await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
@@ -70,7 +73,7 @@ async function checkReader(page, base) {
             links.map(a => decodeURIComponent(a.hash.slice(2))));
         for (const ref of refs) {
             const [path, id] = ref.split('?id=');
-            if (route !== '07-items' && path !== '07-items') continue;
+            if (!path && !id) continue; // 首页
             assert(index.some(i => i.path === path && (!id || i.id === id)), route + ' 无效引用 ' + ref);
         }
         if (route === 'appendix-glossary') {
@@ -100,6 +103,18 @@ async function checkReader(page, base) {
             assert.equal(await page.locator('.markdown-section blockquote').count(), 0);
             assert(refs.includes('04-pokemon-battles?id=战斗治愈'));
             assert(refs.includes('05-catching?id=收服野生宝可梦'));
+        }
+        if (route === '12-spirit') {
+            assert.equal(await page.getAttribute('body', 'data-chapter'), '12');
+            assert.equal(await page.locator('.markdown-section blockquote').count(), 0);
+            const ranks = await page.locator('.markdown-section h3 .spirit-rank').evaluateAll(images =>
+                images.map(img => img.closest('h3').id));
+            assert.deepEqual(ranks, ['英雄级','守护者级','半神级','神明级','初生级','原初存在']);
+            const scenes = await page.locator('.rule-art img.book-art').evaluateAll(images =>
+                images.map(img => img.src.split('/').pop()));
+            assert.deepEqual(scenes, ['spirit-champion.webp','spirit-beasts.webp','spirit-titans.webp']);
+            assert(refs.includes('04-pokemon-battles?id=能力变化'));
+            assert(refs.includes('07-items?id=维生素'));
         }
         if (route === '00-introduction') {
             assert.match(await page.getAttribute('.chapter-scene img', 'src'), /scene-lab\.webp$/);
@@ -131,7 +146,7 @@ async function checkReader(page, base) {
                 imgs.map(i => i.src.split('/').pop()));
             assert.deepEqual(steps, ['battle-initiative.webp', 'battle-duo.webp']);
         }
-        if (/^0[0-6]-/.test(route)) {
+        if (/^0[0-6]-/.test(route) || route === '12-spirit') {
             const art = page.locator('.markdown-section img.book-art');
             assert(await art.count() > 0, route + ' 正文缺图');
             if (route === '05-catching' || route === '06-training') {
@@ -160,6 +175,12 @@ async function checkReader(page, base) {
         await page.click('#paperToggle');
     }
     console.log('通过页面检查', routes.size + 1, '页，标题', index.length, '条');
+    // 从第一章进入冠军之路，再跳转到同章的传说等级和第六章的训练课程。
+    await page.goto(base + '#/01-marvelous-world');
+    for (const [route, id] of [['12-spirit','冠军之路'], ['12-spirit','传说等级'], ['06-training','训练课程']]) {
+        await page.locator('.markdown-section a[href="#/' + route + '?id=' + id + '"]:not(.anchor)').first().tap();
+        await page.waitForFunction(target => Math.abs(document.getElementById(target)?.getBoundingClientRect().top - 84) < 3, id);
+    }
     await page.goto(base + '#/04-pokemon-battles');
     await page.waitForSelector('.sp-duo');
     await page.click('#libraryButton');
@@ -293,8 +314,10 @@ async function checkOffline(page, base) {
     await page.context().setOffline(true);
     await page.reload();
     // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
-    for (const route of ['00-introduction', '01-marvelous-world', '02-system-explained',
-        '03-character-creation', '04-pokemon-battles', '05-catching', '06-training', '07-items']) {
+    await page.waitForSelector('.cover');
+    const chapters = await page.locator('.sidebar-nav a:has(.side-icon)').evaluateAll(links => links.map(a => a.hash.slice(2)));
+    assert(chapters.includes('12-spirit'));
+    for (const route of chapters) {
         await page.goto(base + '#/' + route);
         await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
         if (route === '04-pokemon-battles') {

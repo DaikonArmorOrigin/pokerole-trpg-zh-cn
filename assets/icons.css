@@ -675,6 +675,16 @@ icon-frame.accuracy > span { background: #e02a2a; color: #fff; }
     vertical-align: -0.4em;    /* 0.35em - 1.5em/2 */
 }
 
+/* 传说等级用原书徽记替代小节前的方块。 */
+.markdown-section h3:has(.spirit-rank)::before { display: none; }
+.markdown-section h3 .spirit-rank {
+    width: 1.65em;
+    height: 1.65em;
+    margin: 0 .5em 0 0;
+    vertical-align: -.45em;
+    border-radius: .35em;
+}
+
 /* 亮色徽标保留底色，使用深墨色小字。 */
 icon-frame:is(.heal,.reaction,.paralysis,.frozen,.sleep,.burn,.confuse,.love,.priority,.self,.poison,.power:not(.special)) > b {
     color: #171815;
