@@ -1,0 +1,22 @@
+id,en,zh,zh_hant,ja,status,source
+1,HP,HP,HP,HP,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+2,Attack,攻击,攻擊,こうげき,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+3,Defense,防御,防禦,ぼうぎょ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+4,Special Attack,特攻,特攻,とくこう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+5,Special Defense,特防,特防,とくぼう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+6,Speed,速度,速度,すばやさ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100
+7,accuracy,命中,命中,めいちゅう,第三方,PokeAPI
+8,evasion,闪避,閃避,かいひ,第三方,PokeAPI
+held-item,Held Item,持有物,,,项目裁定,https://www.pokemon.cn/tcg/event/16007.html
+center,Pokémon Center,宝可梦中心,寶可夢中心,ポケモンセンター,项目收录,01-marvelous-world.md
+mart,Poké Mart,友好商店,友好商店,フレンドリィショップ,项目收录,07-items.md
+gym,Pokémon Gym,宝可梦道馆,寶可夢道館,ポケモンジム,项目收录,01-marvelous-world.md
+leader,Gym Leader,道馆馆主,道館館主,ジムリーダー,项目收录,01-marvelous-world.md
+champion,Champion,冠军,冠軍,チャンピオン,项目收录,01-marvelous-world.md
+rival,Rival,劲敌,勁敵,ライバル,项目收录,01-marvelous-world.md
+trainer,Trainer,训练家,訓練家,トレーナー,项目收录,01-marvelous-world.md
+dex,Pokédex,宝可梦图鉴,寶可夢圖鑑,ポケモンずかん,官网核对,https://dex.pokemon.cn/play/pokedex/
+ability,Ability,特性,特性,特性,官网核对,https://dex.pokemon.cn/play/pokedex/0100
+type,Type,属性,屬性,タイプ,官网核对,https://dex.pokemon.cn/play/pokedex/0100
+move,Move,招式,招式,わざ,项目收录,04-pokemon-battles.md
+shiny,Shiny Pokémon,异色宝可梦,異色寶可夢,色違いのポケモン,项目收录,05-catching.md

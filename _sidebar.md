@@ -22,9 +22,11 @@
 <!-- 6. 训练宝可梦 -->
 - **[<img class="side-icon" src="assets/img/ball-quick.webp" width="16" height="16" alt="">训练宝可梦](06-training.md)**
 
+<!-- 7. 旅途必备物品 -->
+- **[<img class="side-icon" src="assets/img/ball-heal.webp" width="16" height="16" alt="">旅途必备物品](07-items.md)**
+
 <details class="pending-chapters">
-<summary>待上线章节（7）</summary>
-<span>旅途道具</span>
+<summary>待上线章节（6）</summary>
 <span>宝可梦图鉴</span>
 <span>宝可梦招式</span>
 <span>宝可梦特性</span>

@@ -1,0 +1,855 @@
+id,region_id,en,zh,zh_hant,ja,game,line
+1,4,Canalave City,水脉市,水脈市,ミオシティ,bdsp,25
+2,4,Eterna City,百代市,百代市,ハクタイシティ,bdsp,55
+3,4,Pastoria City,野原市,野原市,ノモセシティ,bdsp,111
+4,4,Sunyshore City,滨海市,濱海市,ナギサシティ,bdsp,143
+5,4,Pokémon League,宝可梦联盟,寶可夢聯盟,ポケモンリーグ,bdsp,168
+6,4,Oreburgh Mine,黑金炭坑,黑金炭坑,クロガネたんこう,bdsp,196
+7,4,Valley Windworks,山谷发电厂,山谷發電廠,たにまのはつでんしょ,bdsp,198
+8,4,Eterna Forest,百代森林,百代森林,ハクタイのもり,bdsp,200
+9,4,Fuego Ironworks,多多罗钢铁厂,多多羅鋼鐵廠,タタラせいてつじょ,bdsp,202
+10,4,Mt. Coronet,天冠山,天冠山,テンガンざん,hgss,51
+11,4,Great Marsh,大湿地,大濕地,だいしつげん,bdsp,220
+12,4,Solaceon Ruins,随意遗迹,隨意遺跡,ズイのいせき,bdsp,226
+13,4,Victory Road,冠军之路,冠軍之路,チャンピオンロード,bdsp,245
+14,4,Ravaged Path,荒芜小道,荒蕪小道,あれたぬけみち,bdsp,253
+15,4,Oreburgh Gate,黑金闸口,黑金閘口,クロガネゲート,bdsp,256
+16,4,Stark Mountain,严酷山,嚴酷山,ハードマウンテン,bdsp,260
+17,4,Spring Path,隐泉之路,隱泉之路,かくれいずみへのみち,bdsp,353
+18,4,Turnback Cave,归途洞窟,歸途洞窟,もどりのどうくつ,bdsp,265
+19,4,Snowpoint Temple,雪峰神殿,雪峰神殿,キッサキしんでん,bdsp,287
+20,4,Wayward Cave,迷幻洞窟,迷幻洞窟,まよいのどうくつ,bdsp,293
+22,4,Ruin Maniac Cave,遗迹迷洞穴,遺跡迷洞穴,いせきマニアのあな,bdsp,295
+23,4,Trophy Garden,自豪的后院,自豪的後院,じまんのうらにわ,bdsp,298
+24,4,Iron Island,钢铁岛,鋼鐵島,こうてつじま,bdsp,299
+25,4,Old Chateau,森之洋馆,森之洋館,もりのようかん,bdsp,307
+26,4,Lake Verity,心齐湖,心齊湖,シンジこ,bdsp,324
+27,4,Lake Valor,立志湖,立志湖,リッシこ,bdsp,327
+28,4,Lake Acuity,睿智湖,睿智湖,エイチこ,bdsp,330
+29,4,Valor Lakefront,立志湖畔,立志湖畔,リッシこのほとり,bdsp,348
+30,4,Acuity Lakefront,睿智湖畔,睿智湖畔,エイチこのほとり,bdsp,352
+31,4,Route 201,２０１号道路,２０１號道路,２０１ばんどうろ,bdsp,355
+32,4,Route 202,２０２号道路,２０２號道路,２０２ばんどうろ,bdsp,356
+33,4,Route 203,２０３号道路,２０３號道路,２０３ばんどうろ,bdsp,357
+34,4,Route 204,２０４号道路,２０４號道路,２０４ばんどうろ,bdsp,358
+35,4,Route 205,２０５号道路,２０５號道路,２０５ばんどうろ,bdsp,360
+36,4,Route 206,２０６号道路,２０６號道路,２０６ばんどうろ,bdsp,363
+37,4,Route 207,２０７号道路,２０７號道路,２０７ばんどうろ,bdsp,365
+38,4,Route 208,２０８号道路,２０８號道路,２０８ばんどうろ,bdsp,366
+39,4,Route 209,２０９号道路,２０９號道路,２０９ばんどうろ,bdsp,368
+41,4,Route 210,２１０号道路,２１０號道路,２１０ばんどうろ,bdsp,374
+42,4,Route 211,２１１号道路,２１１號道路,２１１ばんどうろ,bdsp,378
+43,4,Route 212,２１２号道路,２１２號道路,２１２ばんどうろ,bdsp,380
+44,4,Route 213,２１３号道路,２１３號道路,２１３ばんどうろ,bdsp,386
+45,4,Route 214,２１４号道路,２１４號道路,２１４ばんどうろ,bdsp,393
+46,4,Route 215,２１５号道路,２１５號道路,２１５ばんどうろ,bdsp,395
+47,4,Route 216,２１６号道路,２１６號道路,２１６ばんどうろ,bdsp,396
+48,4,Route 217,２１７号道路,２１７號道路,２１７ばんどうろ,bdsp,398
+49,4,Route 218,２１８号道路,２１８號道路,２１８ばんどうろ,bdsp,401
+50,4,Route 219,２１９号道路,２１９號道路,２１９ばんどうろ,bdsp,404
+51,4,Route 221,２２１号道路,２２１號道路,２２１ばんどうろ,bdsp,405
+52,4,Route 222,２２２号道路,２２２號道路,２２２ばんどうろ,bdsp,408
+53,4,Route 224,２２４号道路,２２４號道路,２２４ばんどうろ,bdsp,412
+54,4,Route 225,２２５号道路,２２５號道路,２２５ばんどうろ,bdsp,413
+55,4,Route 227,２２７号道路,２２７號道路,２２７ばんどうろ,bdsp,415
+56,4,Route 228,２２８号道路,２２８號道路,２２８ばんどうろ,bdsp,417
+57,4,Route 229,２２９号道路,２２９號道路,２２９ばんどうろ,bdsp,421
+58,4,Twinleaf Town,双叶镇,雙葉鎮,フタバタウン,bdsp,423
+59,4,Celestic Town,神和镇,神和鎮,カンナギタウン,bdsp,457
+60,4,Resort Area,名胜区,名勝區,リゾートエリア,bdsp,474
+61,4,Sea Route 220,２２０号水路,２２０號水路,２２０ばんすいどう,bdsp,486
+62,4,Sea Route 223,２２３号水路,２２３號水路,２２３ばんすいどう,bdsp,487
+63,4,Sea Route 226,２２６号水路,２２６號水路,２２６ばんすいどう,bdsp,488
+64,4,Sea Route 230,２３０号水路,２３０號水路,２３０ばんすいどう,bdsp,490
+65,2,Blackthorn City,烟墨市,煙墨市,フスベシティ,hgss,137
+66,2,Burned Tower,烧焦塔,燒焦塔,やけたとう,hgss,207
+67,1,Celadon City,玉虹市,玉虹市,タマムシシティ,gg,35
+68,1,Cerulean City,华蓝市,華藍市,ハナダシティ,gg,32
+69,2,Cherrygrove City,吉花市,吉花市,ヨシノシティ,hgss,128
+70,2,Cianwood City,湛蓝市,湛藍市,タンバシティ,hgss,131
+72,2,Dark Cave,黑暗穴,黑暗穴,くらやみのほらあな,hgss,221
+73,1,Diglett's Cave,地鼠洞穴,地鼠洞穴,ディグダのあな,gg,44
+74,2,Dragon's Den,龙穴,龍穴,りゅうのあな,hgss,223
+75,2,Ecruteak City,缘朱市,圓朱市,エンジュシティ,hgss,134
+76,1,Fuchsia City,浅红市,淺紅市,セキチクシティ,gg,36
+77,2,Ice Path,冰雪小径,冰雪通路,こおりのぬけみち,hgss,218
+78,2,Ilex Forest,栎树林,桐樹林,ウバメのもり,hgss,215
+79,2,Lake of Rage,愤怒之湖,憤怒之湖,いかりのみずうみ,hgss,136
+80,1,Mt. Moon,月见山,月見山,オツキミやま,gg,41
+81,2,Mt. Mortar,擂钵山,擂缽山,スリバチやま,hgss,217
+82,2,Mt. Silver,白银山,白銀山,シロガネやま,hgss,138
+83,2,National Park,自然公园,自然公園,しぜんこうえん,hgss,208
+84,2,New Bark Town,若叶镇,若葉鎮,ワカバタウン,hgss,127
+85,2,Olivine City,浅葱市,淺黃市,アサギシティ,hgss,133
+86,1,Pallet Town,真新镇,真新鎮,マサラタウン,gg,29
+87,1,Rock Tunnel,岩山隧道,岩山隧道,イワヤマトンネル,gg,42
+88,1,Route 1,１号道路,１號道路,１ばんどうろ,gg,4
+89,1,Route 10,10号道路,10號道路,１０ばんどうろ,gg,13
+90,1,Route 11,11号道路,11號道路,１１ばんどうろ,gg,14
+91,1,Route 12,12号道路,12號道路,１２ばんどうろ,gg,15
+92,1,Route 13,13号道路,13號道路,１３ばんどうろ,gg,16
+93,1,Route 14,14号道路,14號道路,１４ばんどうろ,gg,17
+94,1,Route 15,15号道路,15號道路,１５ばんどうろ,gg,18
+95,1,Route 16,16号道路,16號道路,１６ばんどうろ,gg,19
+96,1,Route 17,17号道路,17號道路,１７ばんどうろ,gg,20
+97,1,Route 18,18号道路,18號道路,１８ばんどうろ,gg,21
+98,1,Sea Route 19,19号水路,19號水路,１９ばんすいどう,gg,22
+99,1,Route 2,２号道路,２號道路,２ばんどうろ,gg,5
+100,1,Sea Route 20,20号水路,20號水路,２０ばんすいどう,gg,23
+101,1,Sea Route 21,21号水路,21號水路,２１ばんすいどう,gg,24
+102,1,Route 22,22号道路,22號道路,２２ばんどうろ,gg,25
+103,1,Route 24,24号道路,24號道路,２４ばんどうろ,gg,27
+104,1,Route 25,25号道路,25號道路,２５ばんどうろ,gg,28
+105,1,Route 26,26号道路,26號道路,２６ばんどうろ,hgss,175
+106,1,Route 27,27号道路,27號道路,２７ばんどうろ,hgss,176
+107,1,Route 28,28号道路,28號道路,２８ばんどうろ,hgss,177
+108,2,Route 29,29号道路,29號道路,２９ばんどうろ,hgss,178
+109,1,Route 3,３号道路,３號道路,３ばんどうろ,gg,6
+110,2,Route 30,30号道路,30號道路,３０ばんどうろ,hgss,179
+111,2,Route 31,31号道路,31號道路,３１ばんどうろ,hgss,180
+112,2,Route 32,32号道路,32號道路,３２ばんどうろ,hgss,181
+113,2,Route 33,33号道路,33號道路,３３ばんどうろ,hgss,182
+114,2,Route 34,34号道路,34號道路,３４ばんどうろ,hgss,183
+115,2,Route 35,35号道路,35號道路,３５ばんどうろ,hgss,184
+116,2,Route 36,36号道路,36號道路,３６ばんどうろ,hgss,185
+117,2,Route 37,37号道路,37號道路,３７ばんどうろ,hgss,186
+118,2,Route 38,38号道路,38號道路,３８ばんどうろ,hgss,187
+119,2,Route 39,39号道路,39號道路,３９ばんどうろ,hgss,188
+120,1,Route 4,４号道路,４號道路,４ばんどうろ,gg,7
+121,2,Sea Route 40,40号水路,40號道路,４０ばんすいどう,hgss,189
+122,2,Sea Route 41,41号水路,41號道路,４１ばんすいどう,hgss,190
+123,2,Route 42,42号道路,42號道路,４２ばんどうろ,hgss,191
+124,2,Route 43,43号道路,43號道路,４３ばんどうろ,hgss,192
+125,2,Route 44,44号道路,44號道路,４４ばんどうろ,hgss,193
+126,2,Route 45,45号道路,45號道路,４５ばんどうろ,hgss,194
+127,2,Route 46,46号道路,46號道路,４６ばんどうろ,hgss,195
+128,2,Route 47,47号道路,47號道路,４７ばんどうろ,hgss,196
+129,2,Route 48,48号道路,48號道路,４８ばんどうろ,hgss,197
+130,1,Route 5,５号道路,５號道路,５ばんどうろ,gg,8
+131,1,Route 6,６号道路,６號道路,６ばんどうろ,gg,9
+132,1,Route 7,７号道路,７號道路,７ばんどうろ,gg,10
+133,1,Route 8,８号道路,８號道路,８ばんどうろ,gg,11
+134,1,Route 9,９号道路,９號道路,９ばんどうろ,gg,12
+135,2,Ruins of Alph,阿露福遗迹,阿露福遺跡,アルフのいせき,hgss,210
+136,1,Seafoam Islands,双子岛,雙子島,ふたごじま,gg,45
+137,2,Slowpoke Well,呆呆兽之井,呆呆獸之井,ヤドンのいど,hgss,212
+138,2,Sprout Tower,喇叭芽之塔,喇叭芽之塔,マダツボミのとう,hgss,205
+139,2,Bell Tower,铃铛塔,鈴鐺塔,スズのとう,hgss,206
+140,2,Tohjo Falls,都城瀑布,都城瀑布,トージョウのたき,hgss,224
+141,2,Union Cave,互连洞,互連洞,つながりのどうくつ,hgss,211
+147,1,Cerulean Cave,华蓝洞窟,華藍洞窟,ハナダのどうくつ,gg,47
+151,1,Vermilion City,枯叶市,枯葉市,クチバシティ,gg,34
+152,1,Victory Road,冠军之路,冠軍之路,チャンピオンロード,gg,46
+153,2,Violet City,桔梗市,桔梗市,キキョウシティ,hgss,129
+154,1,Viridian City,常青市,常青市,トキワシティ,gg,30
+155,1,Viridian Forest,常青森林,常青森林,トキワのもり,gg,40
+156,2,Whirl Islands,漩涡岛,漩渦列島,うずまきじま,hgss,219
+157,1,Route 23,23号道路,23號道路,２３ばんどうろ,gg,26
+159,1,Victory Road,冠军之路,冠軍之路,チャンピオンロード,gg,46
+160,1,Pokémon Tower,宝可梦塔,寶可夢塔,ポケモンタワー,gg,48
+161,1,Pokémon Mansion,宝可梦屋,寶可夢屋,ポケモンやしき,gg,52
+162,1,Safari Zone,狩猎地带,野生原野區,サファリゾーン,hgss,203
+163,4,Sandgem Town,真砂镇,真砂鎮,マサゴタウン,bdsp,430
+164,4,Floaroma Town,花苑镇,花苑鎮,ソノオタウン,bdsp,439
+165,4,Solaceon Town,随意镇,隨意鎮,ズイタウン,bdsp,447
+167,4,Jubilife City,祝庆市,祝慶市,コトブキシティ,bdsp,1
+168,4,Oreburgh City,黑金市,黑金市,クロガネシティ,bdsp,39
+169,4,Hearthome City,家缘市,家緣市,ヨスガシティ,bdsp,75
+170,4,Veilstone City,帷幕市,帷幕市,トバリシティ,bdsp,124
+171,4,Snowpoint City,雪峰市,雪峰市,キッサキシティ,bdsp,160
+172,4,Spear Pillar,枪之柱,槍之柱,やりのはしら,bdsp,217
+173,4,Pal Park,伙伴公园,夥伴公園,パルパーク,hgss,56
+174,4,Amity Square,互动广场,互動廣場,ふれあいひろば,bdsp,252
+175,4,Floaroma Meadow,花苑花田,花苑花田,ソノオのはなばたけ,bdsp,254
+177,4,Fullmoon Island,满月岛,滿月島,まんげつじま,bdsp,258
+178,4,Sendoff Spring,送行之泉,送行之泉,おくりのいずみ,bdsp,264
+179,4,Flower Paradise,花之乐园,花之樂園,はなのらくえん,bdsp,286
+180,4,Maniac Tunnel,遗迹迷隧道,遺跡迷隧道,マニアトンネル,bdsp,297
+181,4,Galactic HQ,银河队基地,銀河隊基地,ギンガだんアジト,bdsp,316
+182,4,Verity Lakefront,心齐湖畔,心齊湖畔,シンジこのほとり,bdsp,347
+183,4,Newmoon Island,新月岛,新月島,しんげつじま,bdsp,333
+184,4,Battle Tower,对战塔,對戰塔,バトルタワー,bdsp,340
+185,4,Fight Area,战斗区,戰鬥區,ファイトエリア,bdsp,187
+186,4,Survival Area,生存区,生存區,サバイバルエリア,bdsp,466
+187,4,Seabreak Path,破海之路,破海之路,うみわれのみち,bdsp,491
+188,4,Hall of Origin,起始之殿,起始之殿,はじまりのま,bdsp,219
+189,4,Hall of Origin,起始之殿,起始之殿,はじまりのま,bdsp,219
+190,4,Verity Cavern,心齐湖洞穴,心齊湖洞穴,シンジこのくうどう,hgss,88
+191,4,Valor Cavern,立志湖洞穴,立志湖洞穴,リッシこのくうどう,hgss,89
+192,4,Acuity Cavern,睿智湖洞穴,睿智湖洞穴,エイチこのくうどう,hgss,90
+193,4,Jubilife TV,祝庆电视台,祝慶電視臺,テレビコトブキ,hgss,91
+194,4,Pokétch Co.,宝可表公司,寶可表公司,ポケッチカンパニー,hgss,92
+195,4,GTS,GTS,GTS,ＧＴＳ,hgss,93
+196,4,Trainers’ School,训练家学校,訓練家培育學園,トレーナーズスクール,hgss,94
+197,4,Mining Museum,黑金炭坑博物馆,炭坑博物館,たんこうはくぶつかん,hgss,95
+198,4,Flower Shop,花店,花店,フラワーショップ,hgss,96
+199,4,Cycle Shop,自行车店,自行車店,サイクルショップ,hgss,97
+200,4,Contest Hall,华丽大赛会场,競賽場地,コンテストかいじょう,hgss,98
+201,4,Poffin House,宝芬料理厨房,寶芬廚房,ポフィンハウス,hgss,99
+202,4,Foreign Building,异文化建筑,異文化建築,いぶんかのたてもの,hgss,100
+203,4,Pokémon Day Care,培育屋,寶可夢飼育屋,ポケモンそだてや,hgss,101
+204,4,Veilstone Store,帷幕百货,帷幕百貨,トバリデパート,hgss,102
+205,4,Game Corner,游戏城,遊戲城,ゲームコーナー,hgss,103
+206,4,Canalave Library,水脉图书馆,水脈圖書館,ミオとしょかん,hgss,104
+207,4,Vista Lighthouse,导航灯塔,導航燈塔,シルベのとうだい,hgss,105
+208,4,Sunyshore Market,滨海市场,濱海市場,ナギサいちば,hgss,106
+209,4,Footstep House,足迹博士的家,足跡博士的家,あしあとはかせのいえ,hgss,108
+210,4,Café,咖啡馆,咖啡館,きっさてん,hgss,109
+211,4,Grand Lake,湖畔大饭店,湖畔度假村,グランドレイク,hgss,110
+212,4,Restaurant,餐厅,飯店,レストラン,hgss,111
+213,4,Battle Park,对战公园,對戰公園,バトルパーク,bdsp,335
+214,4,Battle Frontier,对战开拓区,對戰開拓區,バトルフロンティア,hgss,113
+215,4,Battle Factory,对战工厂,對戰工廠,バトルファクトリー,hgss,114
+216,4,Battle Castle,对战城堡,對戰城堡,バトルキャッスル,hgss,115
+217,4,Battle Arcade,对战轮盘,對戰輪盤,バトルルーレット,hgss,116
+218,4,Battle Hall,对战舞台,對戰舞臺,バトルステージ,hgss,117
+219,4,Distortion World,毁坏的世界,毀壞的世界,やぶれたせかい,hgss,118
+220,4,Global Terminal,全球终端,全球終端,グローバルターミナル,hgss,119
+221,4,Villa,别墅,別墅,べっそう,hgss,120
+222,4,Battleground,对决场,對決場,しょうぶどころ,hgss,121
+223,4,ROTOM's Room,洛托姆的房间,洛托姆的房間,ロトムのへや,hgss,122
+224,4,T.G. Eterna Bldg,银河百代大厦,銀河百代大廈,ギンガハクタイビル,hgss,123
+225,4,Iron Ruins,黑金遗迹,鋼鐵遺跡,くろがねのいせき,hgss,124
+226,4,Iceberg Ruins,冰山遗迹,冰山遺跡,ひょうざんのいせき,hgss,125
+227,4,Rock Peak Ruins,岩山遗迹,岩山遺跡,いわやまのいせき,hgss,126
+228,2,Azalea Town,桧皮镇,檜皮鎮,ヒワダタウン,hgss,130
+229,2,Goldenrod City,满金市,滿金市,コガネシティ,hgss,132
+230,2,Mahogany Town,卡吉镇,卡吉鎮,チョウジタウン,hgss,135
+231,1,Pewter City,深灰市,深灰市,ニビシティ,gg,31
+232,1,Lavender Town,紫苑镇,紫苑鎮,シオンタウン,gg,33
+233,1,Indigo Plateau,石英高原,石英高原,セキエイこうげん,gg,38
+234,1,Saffron City,金黄市,金黃市,ヤマブキシティ,gg,39
+236,2,Lighthouse,光辉灯塔,光輝燈塔,アサギのとうだい,hgss,213
+237,2,Team Rocket HQ,火箭队基地,火箭隊本部,ロケットだんアジト,hgss,214
+238,2,Goldenrod Tunnel,满金地道,滿金市地下道,コガネちかつうろ,hgss,216
+239,2,Mt. Silver Cave,白银山洞窟,白銀山洞窟,シロガネやまどうくつ,hgss,220
+241,2,Pokéathlon Dome,宝可梦全能竞技赛巨蛋,寶可夢全能競技賽巨蛋,ポケスロンドーム,hgss,226
+242,2,S.S. Aqua,水流号,阿哥號,アクアごう,hgss,227
+243,2,Safari Zone Gate,狩猎地带入口,野生原野區入口,サファリゾーンゲート,hgss,228
+244,2,Cliff Cave,断崖洞窟,斷崖洞窟,だんがいのどうくつ,hgss,229
+245,2,Frontier Access,开拓区入口,開拓區入口,フロンティアフロント,hgss,230
+246,2,Bellchime Trail,铃音小道,鈴音小道,スズねのこみち,hgss,231
+247,2,Sinjoh Ruins,神都遗迹,神都遺跡,シントいせき,hgss,232
+248,2,Embedded Tower,埋藏之塔,埋藏之塔,うずもれのとう,hgss,233
+249,2,Pokéwalker,宝可计步器,寶可計步器,ポケウォーカー,hgss,234
+250,2,Cliff Edge Gate,断崖入口,斷崖入口,がけっぷちゲート,hgss,235
+252,2,Radio Tower,满金电台,收訊塔,ラジオとう,hgss,209
+344,5,Mystery Zone,神秘的地方,神秘的地方,なぞのばしょ,bw2,2
+345,5,Faraway place,遥远的地方,遙遠的地方,とおいばしょ,bw2,3
+346,5,Nuvema Town,鹿子镇,鹿子鎮,カノコタウン,bw2,5
+347,5,Accumula Town,唐草镇,唐草鎮,カラクサタウン,bw2,6
+348,5,Striaton City,三曜市,三曜市,サンヨウシティ,bw2,7
+349,5,Nacrene City,七宝市,七寶市,シッポウシティ,bw2,8
+350,5,Castelia City,飞云市,飛雲市,ヒウンシティ,bw2,9
+351,5,Nimbasa City,雷文市,雷文市,ライモンシティ,bw2,10
+352,5,Driftveil City,帆巴市,帆巴市,ホドモエシティ,bw2,11
+353,5,Mistralton City,吹寄市,吹寄市,フキヨセシティ,bw2,12
+354,5,Icirrus City,雪花市,雪花市,セッカシティ,bw2,13
+355,5,Opelucid City,双龙市,雙龍市,ソウリュウシティ,bw2,14
+356,5,Route 1,1号道路,1號道路,１ばんどうろ,bw2,15
+357,5,Route 2,2号道路,2號道路,２ばんどうろ,bw2,16
+358,5,Route 3,3号道路,3號道路,３ばんどうろ,bw2,17
+359,5,Route 4,4号道路,4號道路,４ばんどうろ,bw2,18
+360,5,Route 5,5号道路,5號道路,５ばんどうろ,bw2,19
+361,5,Route 6,6号道路,6號道路,６ばんどうろ,bw2,20
+362,5,Route 7,7号道路,7號道路,７ばんどうろ,bw2,21
+363,5,Route 8,8号道路,8號道路,８ばんどうろ,bw2,22
+364,5,Route 9,9号道路,9號道路,９ばんどうろ,bw2,23
+365,5,Route 10,10号道路,10號道路,１０ばんどうろ,bw2,24
+366,5,Route 11,11号道路,11號道路,１１ばんどうろ,bw2,25
+367,5,Route 12,12号道路,12號道路,１２ばんどうろ,bw2,26
+368,5,Route 13,13号道路,13號道路,１３ばんどうろ,bw2,27
+369,5,Route 14,14号道路,14號道路,１４ばんどうろ,bw2,28
+370,5,Route 15,15号道路,15號道路,１５ばんどうろ,bw2,29
+371,5,Route 16,16号道路,16號道路,１６ばんどうろ,bw2,30
+372,5,Route 17,17号水路,17號水路,１７ばんすいどう,bw2,31
+373,5,Route 18,18号道路,18號道路,１８ばんどうろ,bw2,32
+374,5,Dreamyard,梦的遗址,夢的遺址,ゆめのあとち,bw2,33
+375,5,Pinwheel Forest,矢车森林,矢車森林,ヤグルマのもり,bw2,34
+376,5,Desert Resort,荒野名胜区,荒野名勝區,リゾートデザート,bw2,35
+377,5,Relic Castle,古代城,古代城堡,こだいのしろ,bw2,36
+378,5,Cold Storage,冷冻仓库,冷凍倉庫,れいとうコンテナ,bw2,85
+379,5,Chargestone Cave,电气石洞穴,電氣石洞穴,でんきいしのほらあな,bw2,38
+380,5,Twist Mountain,罗斯山,羅斯山,ネジやま,bw2,39
+381,5,Dragonspiral Tower,龙螺旋之塔,龍螺旋之塔,リュウラセンのとう,bw2,40
+382,5,Victory Road,冠军之路,冠軍之路,チャンピオンロード,bw2,41
+383,5,Lacunosa Town,笼目镇,籠目鎮,カゴメタウン,bw2,42
+384,5,Undella Town,涟漪镇,小波鎮,サザナミタウン,bw2,43
+385,5,Anville Town,金轮镇,金輪鎮,カナワタウン,bw2,44
+386,5,Pokémon League,宝可梦联盟,寶可夢聯盟,ポケモンリーグ,bw2,45
+387,5,N's Castle,N的城堡,N的城堡,Ｎのしろ,bw2,46
+388,5,Royal Unova,皇家合众号,皇家合眾號,ロイヤルイッシュごう,bw2,47
+389,5,Gear Station,齿轮站,齒輪站,ギアステーション,bw2,48
+390,5,Battle Subway,对战地铁,對戰地下鐵,バトルサブウェイ,bw2,49
+391,5,Musical Theater,音乐剧会馆,音樂劇會館,ミュージカルホール,bw2,50
+392,5,Black City,黑色市,黑色市,ブラックシティ,bw2,51
+393,5,White Forest,白森林,白森林,ホワイトフォレスト,bw2,52
+394,5,Unity Tower,联合塔,聯合塔,ユナイテッドタワー,bw2,53
+395,5,Wellspring Cave,泉源洞穴,地下水脈之穴,ちかすいみゃくのあな,bw2,54
+396,5,Mistralton Cave,吹寄洞穴,吹寄洞穴,フキヨセのほらあな,bw2,55
+397,5,Rumination Field,思索之原,思索之原,しさくのはら,bw2,56
+398,5,Celestial Tower,天堂之塔,天堂之塔,タワーオブヘブン,bw2,57
+399,5,Moor of Icirrus,雪花湿地,雪花濕地,セッカのしつげん,bw2,58
+400,5,Shopping Mall,R9购物广场,購物中心R9,ショッピングモール,bw2,59
+401,5,Challenger's Cave,修行岩屋,修行岩屋,しゅぎょうのいわや,bw2,60
+402,5,Poké Transfer Lab,传送工厂,傳送工廠,シフトファクトリー,bw2,61
+403,5,Giant Chasm,巨人洞窟,巨人洞窟,ジャイアントホール,bw2,62
+404,5,Liberty Garden,自由庭园岛,自由庭園島,リバティガーデンとう,bw2,63
+405,5,P2 Laboratory,P2实验室,P2實驗室,Ｐ２ラボ,bw2,64
+406,5,Skyarrow Bridge,天箭桥,天之箭橋,スカイアローブリッジ,bw2,65
+407,5,Driftveil Drawbridge,帆巴吊桥,帆巴吊橋,ホドモエのはねばし,bw2,66
+408,5,Tubeline Bridge,圆筒桥,鐵路之橋,シリンダーブリッジ,bw2,67
+409,5,Village Bridge,村庄桥,村莊橋,ビレッジブリッジ,bw2,68
+410,5,Marvelous Bridge,奇幻桥,奇妙之橋,ワンダーブリッジ,bw2,69
+411,5,Entralink,连入,潛入連接,ハイリンク,bw2,70
+412,5,Abundant Shrine,丰饶之祠,豐饒之社,ほうじょうのやしろ,bw2,71
+413,5,Undella Bay,涟漪湾,小波灣,サザナミわん,bw2,72
+414,5,Lostlorn Forest,迷幻森林,迷幻森林,まよいのもり,bw2,73
+415,5,Trial Chamber,试炼之室,試煉之室,しれんのむろ,bw2,74
+416,5,Guidance Chamber,引导之间,引導之間,しるべのま,bw2,75
+417,5,Entree Forest,连入之森,連入之森,ハイリンクのもり,bw2,76
+418,5,Accumula Gate,唐草闸口,唐草大門,カラクサゲート,bw2,107
+419,5,Undella Gate,涟漪闸口,小波大門,サザナミゲート,bw2,108
+420,5,Nacrene Gate,七宝闸口,七寶大門,シッポウゲート,bw2,109
+421,5,Castelia Gate,飞云闸口,飛雲大門,ヒウンゲート,bw2,110
+422,5,Nimbasa Gate,雷文闸口,雷文大門,ライモンゲート,bw2,111
+423,5,Opelucid Gate,双龙闸口,雙龍大門,ソウリュウゲート,bw2,112
+424,5,Black Gate,黑色闸口,黑色大門,ブラックゲート,bw2,113
+425,5,White Gate,白色闸口,白色大門,ホワイトゲート,bw2,114
+426,5,Bridge Gate,桥梁闸口,大橋入口,ブリッジゲート,bw2,115
+427,5,Route Gate,道路闸口,大路路口,ロードゲート,bw2,116
+428,5,Abyssal Ruins,海底遗迹,海底遺跡,かいていいせき,bw2,117
+429,3,Petalburg City,橙华市,橙華市,トウカシティ,rsefrlg,8
+430,3,Slateport City,凯那市,凱那市,カイナシティ,rsefrlg,9
+431,3,Lilycove City,水静市,水靜市,ミナモシティ,rsefrlg,13
+432,3,Mossdeep City,绿岭市,綠嶺市,トクサネシティ,rsefrlg,14
+433,3,Sootopolis City,琉璃市,琉璃市,ルネシティ,rsefrlg,15
+434,3,Ever Grande City,彩悠市,彩幽市,サイユウシティ,rsefrlg,16
+435,3,Meteor Falls,流星瀑布,流星瀑布,りゅうせいのたき,rsefrlg,64
+436,3,Rusturf Tunnel,卡绿隧道,卡綠隧道,カナシダトンネル,rsefrlg,61
+437,3,Granite Cave,石之洞窟,石之洞窟,いしのどうくつ,rsefrlg,56
+438,3,Petalburg Woods,橙华森林,橙華森林,トウカのもり,rsefrlg,60
+439,3,Jagged Pass,凹凸山道,凹凸山道,デコボコさんどう,rsefrlg,77
+440,3,Fiery Path,烈焰小径,熱焰小徑,ほのおのぬけみち,rsefrlg,75
+441,3,Mt. Pyre,送神山,送火山,おくりびやま,rsefrlg,66
+442,3,Seafloor Cavern,海底洞窟,海底洞窟,かいていどうくつ,rsefrlg,69
+443,3,Cave of Origin,觉醒神殿,覺醒祠堂,めざめのほこら,rsefrlg,73
+444,3,Victory Road,冠军之路,冠軍之路,チャンピオンロード,xy,299
+445,3,Shoal Cave,浅滩洞穴,淺灘洞穴,あさせのほらあな,rsefrlg,68
+446,3,New Mauville,新紫堇,新紫菫,ニューキンセツ,rsefrlg,63
+447,3,Abandoned Ship,弃船,棄船,すてられぶね,rsefrlg,62
+448,3,Sky Pillar,天空之柱,天空之柱,そらのはしら,rsefrlg,86
+449,3,Route 101,101号道路,101號道路,１０１ばんどうろ,rsefrlg,17
+450,3,Route 102,102号道路,102號道路,１０２ばんどうろ,rsefrlg,18
+451,3,Route 103,103号道路,103號道路,１０３ばんどうろ,rsefrlg,19
+452,3,Route 104,104号道路,104號道路,１０４ばんどうろ,rsefrlg,20
+453,3,Route 105,105号水路,105號道路,１０５ばんすいどう,rsefrlg,21
+454,3,Route 106,106号水路,106號道路,１０６ばんすいどう,rsefrlg,22
+455,3,Route 107,107号水路,107號道路,１０７ばんすいどう,rsefrlg,23
+456,3,Route 108,108号水路,108號道路,１０８ばんすいどう,rsefrlg,24
+457,3,Route 109,109号水路,109號道路,１０９ばんすいどう,rsefrlg,25
+458,3,Route 110,110号道路,110號道路,１１０ばんどうろ,rsefrlg,26
+459,3,Route 111,111号道路,111號道路,１１１ばんどうろ,rsefrlg,27
+460,3,Route 112,112号道路,112號道路,１１２ばんどうろ,rsefrlg,28
+461,3,Route 113,113号道路,113號道路,１１３ばんどうろ,rsefrlg,29
+462,3,Route 114,114号道路,114號道路,１１４ばんどうろ,rsefrlg,30
+463,3,Route 115,115号道路,115號道路,１１５ばんどうろ,rsefrlg,31
+464,3,Route 116,116号道路,116號道路,１１６ばんどうろ,rsefrlg,32
+465,3,Route 117,117号道路,117號道路,１１７ばんどうろ,rsefrlg,33
+466,3,Route 118,118号道路,118號道路,１１８ばんどうろ,rsefrlg,34
+467,3,Route 119,119号道路,119號道路,１１９ばんどうろ,rsefrlg,35
+468,3,Route 120,120号道路,120號道路,１２０ばんどうろ,rsefrlg,36
+469,3,Route 121,121号道路,121號道路,１２１ばんどうろ,rsefrlg,37
+470,3,Route 122,122号水路,122號道路,１２２ばんすいどう,rsefrlg,38
+471,3,Route 123,123号道路,123號道路,１２３ばんどうろ,rsefrlg,39
+472,3,Route 124,124号水路,124號道路,１２４ばんすいどう,rsefrlg,40
+473,3,Route 125,125号水路,125號道路,１２５ばんすいどう,rsefrlg,41
+474,3,Route 126,126号水路,126號道路,１２６ばんすいどう,rsefrlg,42
+475,3,Route 127,127号水路,127號道路,１２７ばんすいどう,rsefrlg,43
+476,3,Route 128,128号水路,128號道路,１２８ばんすいどう,rsefrlg,44
+477,3,Route 129,129号水路,129號道路,１２９ばんすいどう,rsefrlg,45
+478,3,Route 130,130号水路,130號道路,１３０ばんすいどう,rsefrlg,46
+479,3,Route 131,131号水路,131號道路,１３１ばんすいどう,rsefrlg,47
+480,3,Route 132,132号水路,132號道路,１３２ばんすいどう,rsefrlg,48
+481,3,Route 133,133号水路,133號道路,１３３ばんすいどう,rsefrlg,49
+482,3,Route 134,134号水路,134號道路,１３４ばんすいどう,rsefrlg,50
+483,3,Safari Zone,狩猎地带,野生原野區,サファリゾーン,xy,325
+484,3,Dewford Town,武斗镇,武鬥鎮,ムロタウン,rsefrlg,3
+485,3,Pacifidlog Town,暮水镇,暮水鎮,キナギタウン,rsefrlg,7
+486,3,Magma Hideout,熔岩队基地,火岩隊本部,マグマだん アジト,rsefrlg,199
+487,3,Mirage Tower,幻影之塔,幻影之塔,げんえいのとう,rsefrlg,200
+488,3,Desert Underpass,沙漠的地下道,沙漠的地下道,さばくのちかどう,rsefrlg,210
+489,3,Artisan Cave,工匠之穴,工匠之穴,アトリエのあな,rsefrlg,203
+491,1,Monean Chamber,伊莱斯石室,伊萊斯石室,イレスのせきしつ,rsefrlg,189
+492,1,Liptoo Chamber,那藏石室,那藏石室,ナザンのせきしつ,rsefrlg,190
+493,1,Weepth Chamber,由格石室,由格石室,ユゴのせきしつ,rsefrlg,191
+494,1,Dilford Chamber,阿利波卡石室,阿利波卡石室,アレボカのせきしつ,rsefrlg,192
+495,1,Scufib Chamber,科斗石室,科鬥石室,コトーのせきしつ,rsefrlg,193
+496,1,Rixy Chamber,阿努泽石室,阿努澤石室,アヌザのせきしつ,rsefrlg,194
+498,1,S.S. Anne,圣特安努号,聖特安努號,サント・アンヌごう,gg,49
+500,1,Mt. Ember,灯火山,燈火山,ともしびやま,rsefrlg,176
+501,1,Berry Forest,果实森林,果實森林,きのみのもり,rsefrlg,177
+502,1,Icefall Cave,冻瀑洞窟,凍瀑洞窟,いてだきのどうくつ,rsefrlg,178
+503,1,Pattern Bush,标志之林,記號樹林,しるしのはやし,rsefrlg,183
+504,1,Lost Cave,不归之穴,不歸之穴,かえらずのあな,rsefrlg,182
+505,1,Kindle Road,热气之路,火照山道,ほてりのみち,rsefrlg,151
+506,1,Treasure Beach,宝物海滩,珍寶海灘,たからのはま,rsefrlg,152
+507,1,Cape Brink,边缘海岬,歧波海灣,きわのみさき,rsefrlg,153
+508,1,Bond Bridge,索桥,索橋,きずなばし,rsefrlg,154
+509,1,Three Isle Port,第3岛码头,三島渡口,３のしま みなと,rsefrlg,155
+510,1,Resort Gorgeous,豪华度假区,高級度假村,ゴージャスリゾート,rsefrlg,160
+511,1,Water Labyrinth,水之迷宫,水之迷宮,みずのめいろ,rsefrlg,161
+512,1,Five Isle Meadow,第５岛空地,五之島空地,５のしま　あきち,rsefrlg,162
+513,1,Memorial Pillar,回忆之塔,回憶之塔,おもいでのとう,rsefrlg,163
+514,1,Outcast Island,外岛,外島,はずれのしま,rsefrlg,164
+515,1,Green Path,绿之步道,綠之步道,みどりのさんぽみち,rsefrlg,165
+516,1,Water Path,水之步道,水之步道,みずのさんぽみち,rsefrlg,166
+517,1,Ruin Valley,遗迹山谷,遺跡山谷,いせきのたに,rsefrlg,167
+518,1,Trainer Tower,训练家之塔,訓練家之塔,トレーナータワー,rsefrlg,180
+519,1,Canyon Entrance,溪谷入口,溪穀入口,けいこくいりぐち,rsefrlg,169
+520,1,Sevault Canyon,七宝溪谷,七寶溪穀,しっぽうけいこく,rsefrlg,170
+521,1,Tanoby Ruins,阿斯卡纳遗迹,阿斯卡納遺跡,アスカナいせき,rsefrlg,171
+526,1,One Island,第1岛,一之島,１のしま,rsefrlg,144
+527,1,Four Island,第4岛,四之島,４のしま,rsefrlg,147
+528,1,Five Island,第5岛,五之島,５のしま,rsefrlg,148
+531,5,Aspertia City,桧扇市,檜扇市,ヒオウギシティ,bw2,118
+532,5,Virbank City,立涌市,立湧市,タチワキシティ,bw2,119
+533,5,Humilau City,青海波市,青海波市,セイガイハシティ,bw2,120
+534,5,PokéStar Studios,宝可梦好莱坞,寶可塢,ポケウッド,bw2,121
+535,5,Join Avenue,汇合大道,加盟大道,ジョインアベニュー,bw2,122
+536,5,Floccesy Town,算木镇,算木鎮,サンギタウン,bw2,123
+537,5,Lentimas Town,山路镇,山路鎮,ヤマジタウン,bw2,124
+538,5,Route 19,19号道路,19號道路,１９ばんどうろ,bw2,125
+539,5,Route 20,20号道路,20號道路,２０ばんどうろ,bw2,126
+540,5,Route 21,21号水路,21號水路,２１ばんすいどう,bw2,127
+541,5,Route 22,22号道路,22號道路,２２ばんどうろ,bw2,128
+542,5,Route 23,23号道路,23號道路,２３ばんどうろ,bw2,129
+543,5,Castelia Sewers,飞云下水道,飛雲下水道,ヒウンげすいどう,bw2,130
+544,5,Floccesy Ranch,算木牧场,算木牧場,サンギぼくじょう,bw2,131
+545,5,Virbank Complex,立涌联合工业区,立湧聯合工業區,タチワキコンビナート,bw2,132
+546,5,Reversal Mountain,反转山,反轉山,リバースマウンテン,bw2,133
+547,5,Strange House,陌生人之家,外人之屋,ストレンジャーハウス,bw2,134
+548,5,Victory Road,冠军之路,冠軍之路,チャンピオンロード,bw2,41
+549,5,Plasma Frigate,等离子驱逐舰,等離子驅逐艦,プラズマフリゲート,bw2,136
+550,5,Relic Passage,古代秘道,古代的秘道,こだいのぬけみち,bw2,137
+551,5,Clay Tunnel,菊老大之路,菊老大路,ヤーコンロード,bw2,138
+552,5,White Treehollow,白色树洞,白色樹洞,しろのじゅどう,bw2,140
+553,5,Black Tower,黑色摩天楼,黑色摩天樓,くろのまてんろう,bw2,141
+554,5,Seaside Cave,海边洞穴,海邊的洞穴,うみべのどうけつ,bw2,142
+555,5,Cave of Being,心之空洞,心之空洞,こころのくうどう,bw2,143
+556,5,Hidden Grotto,隐藏洞穴,隱藏洞穴,かくしあな,bw2,144
+557,5,Marine Tube,海洋隧道,海洋隧道,マリンチューブ,bw2,145
+558,5,Virbank Gate,立涌闸口,立湧大門,タチワキゲート,bw2,146
+559,5,Aspertia Gate,桧扇闸口,檜扇大門,ヒオウギゲート,bw2,147
+562,5,Underground Ruins,地底遗迹,地底遺跡,ちていいせき,bw2,150
+566,5,Pledge Grove,誓约之林,誓約森林,ちかいのはやし,bw2,154
+567,3,Littleroot Town,未白镇,未白鎮,ミシロタウン,rsefrlg,1
+568,3,Oldale Town,古玫镇,古玫鎮,コトキタウン,rsefrlg,2
+569,3,Lavaridge Town,釜炎镇,釜炎鎮,フエンタウン,rsefrlg,4
+570,3,Fallarbor Town,秋叶镇,秋葉鎮,ハジツゲタウン,rsefrlg,5
+571,3,Verdanturf Town,绿茵镇,綠蔭鎮,シダケタウン,rsefrlg,6
+572,3,Mauville City,紫堇市,紫堇市,キンセツシティ,rsefrlg,10
+573,3,Rustboro City,卡那兹市,卡那茲市,カナズミシティ,rsefrlg,11
+574,3,Fortree City,茵郁市,茵鬱市,ヒワマキシティ,rsefrlg,12
+576,3,Mt. Chimney,烟囱山,煙囪山,えんとつやま,rsefrlg,57
+577,3,Mirage Island,幻之岛,夢幻島,まぼろしじま,rsefrlg,72
+578,3,Southern Island,南方孤岛,南方孤島,みなみのことう,rsefrlg,74
+579,3,Sealed Chamber,布告石室,佈告石室,おふれのせきしつ,rsefrlg,79
+580,3,Scorched Slab,天旱石窟,天旱焦岩,ひでりのいわと,rsefrlg,81
+581,3,Island Cave,小岛洞穴,小島橫穴,こじまのよこあな,rsefrlg,82
+582,3,Desert Ruins,沙漠遗迹,沙漠遗迹,さばくいせき,rsefrlg,83
+583,3,Ancient Tomb,古代坟墓,古代墳墓,こだいづか,rsefrlg,84
+585,3,Secret Base,秘密基地,秘密基地,ひみつきち,rsefrlg,87
+587,6,Vaniville Town,朝香镇,朝香鎮,アサメタウン,xy,7
+588,6,Route 1,1号道路,1號道路,１ばんどうろ,xy,9
+589,6,Vaniville Pathway,朝香小径,卡洛斯,アサメのこみち,xy,10
+590,6,Aquacorde Town,美川镇,美川鎮,メイスイタウン,xy,11
+591,6,Route 2,2号道路,2號道路,２ばんどうろ,xy,13
+592,6,Avance Trail,前进通道,前進通道,アバンセどおり,xy,14
+593,6,Santalune Forest,白檀森林,白檀森林,ハクダンのもり,xy,15
+594,6,Route 3,3号道路,3號道路,３ばんどうろ,xy,17
+595,6,Ouvert Way,开阔道路,開展通道,ウベールどおり,xy,18
+596,6,Santalune City,白檀市,白檀市,ハクダンシティ,xy,19
+597,6,Route 4,4号道路,4號道路,４ばんどうろ,xy,21
+598,6,Parterre Way,庭园街道,花壇街道,パルテールかいどう,xy,22
+599,6,Lumiose City,密阿雷市,密阿雷市,ミアレシティ,xy,23
+600,6,Prism Tower,密阿雷道馆,密阿雷道館,プリズムタワー,xy,25
+601,6,Lysandre Labs,弗拉达利研究所,弗拉達利實驗室,フラダリラボ,xy,27
+602,6,Route 5,5号道路,5號道路,５ばんどうろ,xy,29
+603,6,Versant Road,斜坡道路,斜坡通道,ベルサンどおり,xy,30
+604,6,Camphrier Town,古木镇,古木鎮,コボクタウン,xy,31
+605,6,Shabboneau Castle,逊毕勒城,休波努城堡,ショボンヌじょう,xy,33
+606,6,Route 6,6号道路,6號道路,６ばんどうろ,xy,35
+607,6,Palais Lane,宫殿林荫道,宮殿林蔭道,パレのなみきみち,xy,36
+608,6,Parfum Palace,巴尔法姆香殿,香水宮殿,パルファムきゅうでん,xy,37
+609,6,Route 7,7号道路,7號道路,７ばんどうろ,xy,39
+610,6,Rivière Walk,环河小径,河川直路,リビエールライン,xy,40
+611,6,Cyllage City,遥香市,遙香市,ショウヨウシティ,xy,41
+612,6,Route 8,8号道路,8號道路,８ばんどうろ,xy,43
+613,6,Muraille Coast,岩壁海岸,城牆海岸,ミュライユかいがん,xy,44
+614,6,Ambrette Town,古香镇,古香鎮,コウジンタウン,xy,45
+615,6,Route 9,9号道路,9號道路,９ばんどうろ,xy,47
+616,6,Spikes Passage,尖尖山道,刺刺山道,トゲトゲさんどう,xy,48
+617,6,Battle Chateau,对战城塞,對戰古堡,バトルシャトー,xy,49
+618,6,Route 10,10号道路,10號道路,１０ばんどうろ,xy,51
+619,6,Menhir Trail,巨石之路,石柱之路,メンヒルロード,xy,52
+620,6,Geosenge Town,石香镇,石林鎮,セキタイタウン,xy,53
+621,6,Route 11,11号道路,11號道路,１１ばんどうろ,xy,55
+622,6,Miroir Way,明镜道路,明鏡通道,ミロワールどおり,xy,56
+623,6,Reflection Cave,镜穴,映身洞窟,うつしみのどうくつ,xy,57
+624,6,Shalour City,娑罗市,娑羅市,シャラシティ,xy,59
+625,6,Tower of Mastery,精练之塔,精通塔,マスタータワー,xy,61
+626,6,Route 12,12号道路,12號道路,１２ばんどうろ,xy,63
+627,6,Fourrage Road,牧场道路,牧草通道,フラージュどおり,xy,64
+628,6,Coumarine City,比翼市,海翼市,ヒヨクシティ,xy,65
+629,6,Route 13,13号道路,13號道路,１３ばんどうろ,xy,67
+630,6,Lumiose Badlands,密阿雷荒野,密阿雷荒野,ミアレのこうや,xy,68
+631,6,Route 14,14号道路,14號道路,１４ばんどうろ,xy,69
+632,6,Laverre Nature Trail,香薰林道,香薰林道,クノエのりんどう,xy,70
+633,6,Laverre City,香薰市,香薰市,クノエシティ,xy,71
+634,6,Poké Ball Factory,精灵球工厂,寶貝球工廠,ボールこうじょう,xy,73
+635,6,Route 15,15号道路,15號道路,１５ばんどうろ,xy,75
+636,6,Brun Way,褐棕道路,褐棕通道,ブランどおり,xy,76
+637,6,Dendemille Town,风絮镇,雪風鎮,フウジョタウン,xy,77
+638,6,Route 16,16号道路,16號道路,１６ばんどうろ,xy,79
+639,6,Mélancolie Path,忧郁道路,憂鬱通道,トリストどおり,xy,80
+640,6,Frost Cavern,冰结洞窟,冰霜洞穴,フロストケイブ,xy,83
+641,6,Route 17,17号道路,17號道路,１７ばんどうろ,xy,85
+642,6,Mamoswine Road,象牙猪路,象牙豬路,マンムーロード,xy,86
+643,6,Anistar City,百刻市,百刻市,ヒャッコクシティ,xy,87
+644,6,Route 18,18号道路,18號道路,１８ばんどうろ,xy,89
+645,6,Vallée Étroite Way,峡谷道路,狹穀通道,エトロワ・バレどおり,xy,90
+646,6,Couriway Town,连理镇,水漣鎮,レンリタウン,xy,91
+647,6,Route 19,19号道路,19號道路,１９ばんどうろ,xy,93
+648,6,Grande Vallée Way,巨谷道路,巨穀通道,ラルジュ・バレどおり,xy,94
+649,6,Snowbelle City,映雪市,映雪市,エイセツシティ,xy,95
+650,6,Route 20,20号道路,20號道路,２０ばんどうろ,xy,97
+651,6,Winding Woods,迷幻之森,迷幻森林,まよいのもり,xy,98
+652,6,Pokémon Village,宝可梦村,神奇寶貝村莊,ポケモンのむら,xy,99
+653,6,Route 21,21号道路,21號道路,２１ばんどうろ,xy,101
+654,6,Dernière Way,最后道路,最後通道,デルニエどおり,xy,102
+655,6,Route 22,22号道路,22號道路,２２ばんどうろ,xy,103
+656,6,Détourner Way,绕行道路,繞行之路,デトルネどおり,xy,104
+657,6,Victory Road,冠军之路,冠軍之路,チャンピオンロード,xy,105
+659,6,Kiloude City,奇楠市,奇楠市,キナンシティ,xy,109
+660,6,Battle Maison,对战屋,對戰宅第,バトルハウス,xy,111
+661,6,Azure Bay,蔚蓝湾,蔚藍灣,アズールわん,xy,113
+662,6,Dendemille Gate,风絮闸口,雪風入口,フウジョゲート,xy,115
+663,6,Couriway Gate,连理闸口,水漣入口,レンリゲート,xy,117
+664,6,Ambrette Gate,古香闸口,古香入口,コウジンゲート,xy,119
+665,6,Lumiose Gate,密阿雷闸口,密阿雷入口,ミアレゲート,xy,121
+666,6,Shalour Gate,娑罗闸口,娑羅入口,シャラゲート,xy,123
+667,6,Coumarine Gate,比翼闸口,海翼入口,ヒヨクゲート,xy,125
+668,6,Laverre Gate,香薰闸口,香薰入口,クノエゲート,xy,127
+669,6,Anistar Gate,百刻闸口,百刻入口,ヒャッコクゲート,xy,129
+670,6,Snowbelle Gate,映雪闸口,映雪入口,エイセツゲート,xy,131
+671,6,Glittering Cave,闪耀洞窟,閃耀洞窟,かがやきのどうくつ,xy,133
+672,6,Connecting Cave,串连地洞,連地洞穴,じつなぎのどうけつ,xy,135
+673,6,Zubat Roost,超音蝠的巢穴,超音蝠的巢穴,ズバットたちのすみか,xy,136
+674,6,Kalos Power Plant,卡洛斯发电厂,卡洛斯發電所,カロスはつでんしょ,xy,137
+675,6,Team Flare Secret HQ,闪焰队秘密基地,閃焰隊秘密基地,フレアだんひみつきち,xy,139
+676,6,Terminus Cave,终结洞窟,終端洞窟,ついのどうくつ,xy,141
+677,6,Lost Hotel,荒废酒店,荒廢旅館,あれはてホテル,xy,143
+678,6,Chamber of Emptiness,虚空之室,虛空之間,うつろのま,xy,145
+679,6,Sea Spirit’s Den,海神之穴,海神之穴,わだつみのあな,xy,147
+680,6,Friend Safari,朋友狩猎,朋友原野區,フレンドサファリ,xy,149
+681,6,Blazing Chamber,火炎之室,火焰房間,かえんのま,xy,151
+682,6,Flood Chamber,水门之室,水房間,すいもんのま,xy,153
+683,6,Ironworks Chamber,钢铁之室,鋼房間,こうてつのま,xy,155
+684,6,Dragonmark Chamber,龙章之室,龍房間,りゅうしょうのま,xy,157
+685,6,Radiant Chamber,光芒之室,光房間,ひかりのま,xy,159
+686,6,Pokémon League Gate,宝可梦联盟大门,寶可夢聯盟大門,ポケモンリーグゲート,xy,161
+687,6,Lumiose Station,密阿雷车站,密阿雷車站,ミアレステーション,xy,163
+688,6,Kiloude Station,奇楠车站,奇楠車站,キナンステーション,xy,165
+689,6,Ambrette Aquarium,古香水族馆,古香水族館,コウジンすいぞくかん,xy,167
+690,6,Unknown Dungeon,无名洞窟,無名洞窟,ななしのどうくつ,xy,169
+691,3,Pokémon League,宝可梦联盟,寶可夢聯盟,ポケモンリーグ,rsefrlg,138
+692,3,Team Aqua Hideout,海洋队基地,海洋隊本部,アクアだんアジト,xy,293
+693,3,Sea Mauville,海紫堇,海紫菫,シーキンセツ,xy,305
+694,3,Team Magma Hideout,熔岩队基地,火岩隊本部,マグマだんアジト,xy,315
+695,3,Battle Resort,对战度假地,對戰名勝區,バトルリゾート,xy,319
+696,3,S.S. Tidal,破浪号,破浪號,タイドリップごう,xy,323
+697,3,Mirage Forest,幻之森林,幻之森林,マボロシもり,xy,327
+698,3,Mirage Cave,幻之洞窟,幻之洞穴,マボロシどうくつ,xy,329
+699,3,Mirage Mountain,幻之山脉,幻之大地,マボロシやま,xy,333
+700,3,Trackless Forest,原始森林,未拓森林,みかいのもり,xy,335
+701,3,Pathless Plain,无名平原,無名平原,なもなきへいげん,xy,337
+702,3,Nameless Cavern,未知洞窟,陸之窟,みちのどうくつ,xy,339
+703,3,Fabled Cave,朦胧洞窟,朦朧洞窟,おぼろのどうくつ,xy,341
+704,3,Gnarled Den,歪曲洞穴,歪穴,いびつなあな,xy,343
+705,3,Crescent Isle,弓形岛,弓形之島,ゆみなりのしま,xy,345
+706,3,Secret Islet,秘密小岛,秘密小島,ひみつのこじま,xy,347
+707,3,Soaring in the sky,高空,天空,おおぞら,xy,349
+708,3,Secret Shore,秘密海滨,秘密海濱,ひみつのいそべ,xy,351
+709,3,Secret Meadow,秘密花圃,秘密花田,ひみつのはなばたけ,xy,353
+803,3,Terra Cave,陆之窟,陸之窟,りくのどうくつ,rsefrlg,206
+804,3,Marine Cave,海之窟,海之窟,うみのどうくつ,rsefrlg,204
+805,1,Two Island,第2岛,二之島,２のしま,rsefrlg,145
+806,1,Three Island,第3岛,三之島,３のしま,rsefrlg,146
+807,1,Three Isle Path,第3岛隧道,三之島隧道,３のしま よこあな,rsefrlg,186
+808,1,Six Island,第6岛,六之島,６のしま,rsefrlg,150
+809,1,Seven Island,第7岛,七之島,７のしま,rsefrlg,149
+812,3,Faraway Island,边境的小岛,邊境的小島,さいはてのことう,rsefrlg,202
+815,10,Cabo Poco,小匙镇,小匙鎮,コサジタウン,sv,81
+816,10,Los Platos,平碟镇,平碟鎮,プラトタウン,sv,83
+817,10,Mesagoza,桌台市,桌台市,テーブルシティ,sv,9
+818,10,Cortondo,圆模镇,圓模鎮,セルクルタウン,sv,85
+819,10,Alfornada,焙固镇,焙固鎮,ベイクタウン,sv,97
+820,10,Pokémon League,宝可梦联盟,寶可夢聯盟,ポケモンリーグ,sv,11
+821,10,Artazon,深钵镇,深缽鎮,ボウルタウン,sv,87
+822,10,Levincia,酿光市,釀光市,ハッコウシティ,sv,79
+823,10,Zapapico,穴扎镇,穴扎鎮,ピケタウン,sv,93
+824,10,Cascarrafa,玻瓶市,玻瓶市,カラフシティ,sv,77
+825,10,Porto Marinada,渍沁镇,漬沁鎮,マリナードタウン,sv,89
+826,10,Medali,锦汇镇,錦匯鎮,チャンプルタウン,sv,91
+827,10,Montenevera,冰柜镇,冰櫃鎮,フリッジタウン,sv,95
+828,10,South Province (Area One),南第１区,南第１區,南１番エリア,sv,7
+829,10,South Province (Area Two),南第２区,南第２區,南２番エリア,sv,13
+830,10,South Province (Area Three),南第３区,南第３區,南３番エリア,sv,21
+831,10,South Province (Area Four),南第４区,南第４區,南４番エリア,sv,15
+832,10,South Province (Area Five),南第５区,南第５區,南５番エリア,sv,19
+833,10,South Province (Area Six),南第６区,南第６區,南６番エリア,sv,17
+834,10,South Paldean Sea,南帕底亚海,南帕底亞海,南パルデア海,sv,57
+835,10,Poco Path,小匙小径,小匙小徑,コサジの小道,sv,71
+836,10,Inlet Grotto,海湾洞穴,海灣洞穴,入り江のほら穴,sv,65
+837,10,Naranja Academy,橘子学院,橘子學院,オレンジアカデミー,sv,131
+838,10,Alfornada Cavern,焙固空洞,焙固空洞,ベイク空洞,sv,68
+840,10,East Province (Area One),东第１区,東第１區,東１番エリア,sv,35
+841,10,East Province (Area Two),东第２区,東第２區,東２番エリア,sv,37
+842,10,East Province (Area Three),东第３区,東第３區,東３番エリア,sv,33
+843,10,East Paldean Sea,东帕底亚海,東帕底亞海,東パルデア海,sv,61
+844,10,Tagtree Thicket,印记树林,印記樹林,しるしの木立ち,sv,31
+845,10,Schedar Squad's Base,王良四小队基地,王良四小隊基地,チーム・シェダルのアジト,sv,106
+846,10,Navi Squad's Base,策星小队基地,策星小隊基地,チーム・シーのアジト,sv,108
+847,10,West Province (Area One),西第１区,西第１區,西１番エリア,sv,23
+848,10,West Province (Area Two),西第２区,西第２區,西２番エリア,sv,27
+849,10,West Province (Area Three),西第３区,西第３區,西３番エリア,sv,29
+850,10,Asado Desert,烘烘沙漠,烘烘沙漠,ロースト砂漠,sv,25
+851,10,West Paldean Sea,西帕底亚海,西帕底亞海,西パルデア海,sv,59
+852,10,Segin Squad's Base,阁道二小队基地,閣道二小隊基地,チーム・セギンのアジト,sv,102
+854,10,North Province (Area One),北第１区,北第１區,北１番エリア,sv,47
+855,10,North Province (Area Two),北第２区,北第２區,北２番エリア,sv,49
+856,10,North Province (Area Three),北第３区,北第３區,北３番エリア,sv,45
+857,10,Casseroya Lake,大锅湖,大鍋湖,オージャの湖,sv,41
+858,10,Dalizapa Passage,锦穴山道,錦穴山道,プルピケ山道,sv,70
+859,10,Glaseado Mountain,霜抹山,霜抹山,ナッペ山,sv,39
+860,10,Socarrat Trail,锅巴林道,鍋巴林道,オコゲ林道,sv,110
+863,10,North Paldean Sea,北帕底亚海,北帕底亞海,北パルデア海,sv,63
+864,10,Ruchbah Squad's Base,阁道三小队基地,閣道三小隊基地,チーム・ルクバーのアジト,sv,104
+865,10,Caph Squad's Base,王良一小队基地,王良一小隊基地,チーム・カーフのアジト,sv,100
+866,10,Area Zero,第零区,第零區,エリアゼロ,sv,111
+867,10,Zero Lab,零区研究所,零區研究所,ゼロラボ,sv,119
+868,8,Route 1,１号道路,１號道路,１ばんどうろ,swsh,13
+869,8,Route 2,２号道路,２號道路,２ばんどうろ,swsh,19
+870,8,Route 3,３号道路,３號道路,３ばんどうろ,swsh,29
+871,8,Route 4,４号道路,４號道路,４ばんどうろ,swsh,33
+872,8,Route 5,５号道路,５號道路,５ばんどうろ,swsh,41
+873,8,Route 6,６号道路,６號道路,６ばんどうろ,swsh,69
+874,8,Route 7,７号道路,７號道路,７ばんどうろ,swsh,85
+875,8,Route 8,８号道路,８號道路,８ばんどうろ,swsh,87
+876,8,Route 9,９号道路,９號道路,９ばんどうろ,swsh,91
+877,8,Route 10,１０号道路,１０號道路,１０ばんどうろ,swsh,107
+878,8,Axew's Eye,牙牙湖之眼,牙牙湖之眼,キバこのひとみ,swsh,133
+879,8,Ballimere Lake,球湖湖畔,球湖湖畔,ボールレイクのこはん,swsh,231
+880,8,Ballonlea,舞姿镇,舞姿鎮,アラベスクタウン,swsh,79
+881,8,Battle Tower,对战塔,對戰塔,バトルタワー,swsh,159
+882,8,Brawlers' Cave,战斗洞窟,戰鬥洞窟,ファイトケイブ,swsh,173
+883,8,Bridge Field,桥间空地,橋間空地,ハシノマはらっぱ,swsh,143
+884,8,Challenge Beach,挑战海滩,挑戰海灘,チャレンジビーチ,swsh,171
+885,8,Challenge Road,挑战之路,挑戰之路,チャレンジロード,swsh,175
+886,8,Circhester,战竞镇,戰競鎮,キルクスタウン,swsh,97
+887,8,Courageous Cavern,斗志洞窟,鬥志洞窟,とうしんのどうくつ,swsh,177
+888,8,Crown Shrine,王冠神殿,王冠神殿,カンムリしんでん,swsh,221
+889,8,Dappled Grove,沐光森林,沐光森林,こもれびばやし,swsh,125
+890,8,Dusty Bowl,沙尘洼地,沙塵窪地,さじんのくぼち,swsh,147
+891,8,Dyna Tree Hill,巨树丘陵,巨樹丘陵,ダイぼくのおか,swsh,235
+892,8,East Lake Axewell,牙牙湖东岸,牙牙湖東岸,キバこ・ひがし,swsh,129
+893,8,Fields of Honor,揖礼原野,揖禮原野,いちれいのはら,swsh,165
+894,8,Forest of Focus,专注森林,專注森林,しゅうちゅうのもり,swsh,169
+895,8,Freezington,冻凝村,凍凝村,フリーズむら,swsh,207
+896,8,Frigid Sea,冻海,凍海,いてつきのうみ,swsh,227
+897,8,Frostpoint Field,冰点雪原,冰點雪原,ひょうてんせつげん,swsh,209
+898,8,Galar Mine,伽勒尔矿山,伽勒爾礦山,ガラルこうざん,swsh,31
+899,8,Galar Mine No. 2,第二矿山,第二礦山,だいにこうざん,swsh,55
+900,8,Giant's Bed,巨人睡榻,巨人睡榻,きょじんのねどこ,swsh,211
+901,8,Giant's Foot,巨人鞋底,巨人鞋底,きょじんのくつぞこ,swsh,223
+902,8,Giant's Mirror,巨人镜池,巨人鏡池,きょじんのかがみいけ,swsh,149
+903,8,Giant's Seat,巨人凳岩,巨人凳岩,きょじんのこしかけ,swsh,137
+904,8,Glimwood Tangle,迷光森林,迷光森林,ルミナスメイズのもり,swsh,77
+905,8,Hammerlocke,拳关市,拳關市,ナックルシティ,swsh,57
+906,8,Hammerlocke Hills,拳关丘陵,拳關丘陵,ナックルきゅうりょう,swsh,151
+907,8,Honeycalm Island,蜂巢岛,蜂巢島,ハニカームじま,swsh,195
+908,8,Honeycalm Sea,蜂巢海,蜂巢海,ハニカームのうみ,swsh,193
+909,8,Hulbury,水舟镇,水舟鎮,バウタウン,swsh,45
+910,8,Iceberg Ruins,冰山遗迹,冰山遺跡,ひょうざんのいせき,swsh,239
+911,8,Insular Sea,离岛海域,離島海域,はなれじまかいいき,swsh,191
+912,8,Iron Ruins,黑金遗迹,黑金遺跡,くろがねのいせき,swsh,241
+913,8,Lake of Outrage,逆鳞湖,逆鱗湖,げきりんのみずうみ,swsh,155
+914,8,Lakeside Cave,湖畔洞窟,湖畔洞窟,こはんのどうくつ,swsh,233
+915,8,Loop Lagoon,圆环海湾,圓環海灣,えんかんのいりえ,swsh,179
+916,8,Master Dojo,马师傅武馆,馬師傅武館,マスターどうじょう,swsh,197
+917,8,Max Lair,极巨巢穴,極巨巢穴,マックスダイすあな,swsh,245
+918,8,Motostoke,机擎市,機擎市,エンジンシティ,swsh,21
+919,8,Motostoke Outskirts,机擎市郊外,機擎市郊外,エンジンシティはずれ,swsh,53
+920,8,Motostoke Riverbank,机擎河岸,機擎河岸,エンジンリバーサイド,swsh,141
+921,8,North Lake Miloch,美纳斯湖北岸,美納斯湖北岸,ミロカロこ・きた,swsh,139
+922,8,Old Cemetery,远古墓地,遠古墓地,いにしえのぼち,swsh,213
+923,8,Path to the Peak,通顶雪道,通頂雪道,いただきへのゆきみち,swsh,219
+924,8,Postwick,化朗镇,化朗鎮,ハロンタウン,swsh,7
+925,8,Potbottom Desert,锅底沙漠,鍋底沙漠,なべぞこさばく,swsh,185
+926,8,Roaring-Sea Caves,海鸣洞窟,海鳴洞窟,うみなりのどうくつ,swsh,225
+927,8,Rock Peak Ruins,岩山遗迹,岩山遺跡,いわやまのいせき,swsh,237
+928,8,Rolling Fields,煦丽草原,煦麗草原,うららかそうげん,swsh,123
+929,8,Slippery Slope,起橇雪原,起橇雪原,すべりだしせつげん,swsh,205
+930,8,Slumbering Weald,微寐森林,微寐森林,まどろみのもり,swsh,9
+931,8,Snowslide Slope,雪中溪谷,雪中溪谷,せっちゅうけいこく,swsh,215
+932,8,Soothing Wetlands,清凉湿原,清涼濕原,せいりょうしつげん,swsh,167
+933,8,South Lake Miloch,美纳斯湖南岸,美納斯湖南岸,ミロカロこ・みなみ,swsh,135
+934,8,Spikemuth,尖钉镇,尖釘鎮,スパイクタウン,swsh,103
+935,8,Split-Decision Ruins,抉择遗迹,抉擇遺跡,さだめのいせき,swsh,243
+936,8,Route 8,８号道路,８號道路,８ばんどうろ,swsh,87
+937,8,Stepping-Stone Sea,列岛海域,列島海域,ならぶじまのうみ,swsh,189
+938,8,Stony Wilderness,巨石原野,巨石原野,ストーンズげんや,swsh,145
+939,8,Stow-on-Side,溯传镇,溯傳鎮,ラテラルタウン,swsh,71
+940,8,Three-Point Pass,三岔平原,三岔平原,みつまたがはら,swsh,229
+941,8,Tower of Darkness,恶之塔,惡之塔,あくのとう,swsh,199
+942,8,Tower of Waters,水之塔,水之塔,みずのとう,swsh,201
+943,8,Training Lowlands,锻炼平原,鍛鍊平原,たんれんへいげん,swsh,181
+944,8,Tunnel to the Top,登顶隧道,登頂隧道,とうちょうトンネル,swsh,217
+945,8,Turffield,草路镇,草路鎮,ターフタウン,swsh,35
+946,8,Warm-Up Tunnel,热身洞穴,熱身洞穴,ならしのほらあな,swsh,183
+947,8,Watchtower Ruins,瞭望塔旧址,瞭望塔舊址,みはりとうあとち,swsh,127
+948,8,Wedgehurst,木杆镇,木桿鎮,ブラッシータウン,swsh,15
+949,8,West Lake Axewell,牙牙湖西岸,牙牙湖西岸,キバこ・にし,swsh,131
+950,8,Workout Sea,健身之海,健身之海,ワークアウトのうみ,swsh,187
+951,8,Wyndon,宫门市,宮門市,シュートシティ,swsh,111
+952,9,Aipom Hill,长尾怪手山,長尾怪手山,エイパムやま,la,150
+953,9,Ancient Quarry,古代采石场,古代採石場,こだいのいしきりば,la,73
+954,9,Arena's Approach,往战场的路,往戰場的路,いくさばへのみち,la,100
+955,9,Aspiration Hill,大志坡,大志坡,たいしざか,la,14
+956,9,Avalanche Slopes,雪崩坡,雪崩坡,なだれざか,la,99
+957,9,Avalugg's Legacy,冰岩块,冰岩塊,クレベースひょうかい,la,93
+958,9,Bathers' Lagoon,戏水潟湖,戲水潟湖,みずあびがた,la,151
+959,9,Bolderoll Ravine,隆隆山地,隆隆山地,ゴロゴロさんち,la,77
+960,9,Bolderoll Slope,隆隆坡,隆隆坡,ゴロゴロざか,la,40
+961,9,Bonechill Wastes,酷寒荒地,酷寒荒地,ごっかんのあれち,la,91
+962,9,Brava Arena,舞台战场,舞台戰場,ぶたいのいくさば,la,140
+963,9,Castaway Shore,离散石滩,離散石灘,まいごのいそべ  ,la,129
+964,9,Celestica Ruins,神阖寺院遗址,神闔寺院遺址,カミナギじいんあと,la,82
+965,9,Celestica Trail,神阖山道,神闔山道,カミナギさんどう,la,74
+966,9,Clamberclaw Cliffs,攀崖崖,攀崖崖,がけのぼりがけ,la,81
+967,9,Cloudcap Pass,笠云锥道,笠雲錐道,かさぐものきりとおし,la,85
+968,9,Cloudpool Ridge,云海山道,雲海山道,うんかいとうげ,la,43
+970,9,Cottonsedge Prairie,羊胡草原,羊鬍草原,けやりのそうげん,la,107
+971,9,Crossing Slope,通海坡,通海坡,わたりのなぞえ,la,50
+972,9,Deadwood Haunt,鬼枯原,鬼枯原,オバケワラ,la,52
+973,9,Deertrack Heights,角鹿高岗,角鹿高崗,シシのたかだい,la,17
+974,9,Deertrack Path,角鹿山道,角鹿山道,シシのやまみち,la,16
+975,9,Diamond Heath,金刚后山,金剛後山,コンゴウのさとやま,la,149
+976,9,Diamond Settlement,金刚聚落,金剛聚落,コンゴウしゅうらく,la,41
+977,9,Droning Meadow,羽音原野,羽音原野,はおとのはら,la,47
+978,9,Fabled Spring,妖精之泉,妖精之泉,フェアリーのいずみ,la,76
+979,9,Firespit Island,吹火岛,吹火島,ひふきじま,la,57
+980,9,Floaro Gardens,荒园开垦地,荒園開墾地,そのおのかいこんち,la,27
+981,9,Gapejaw Bog,大嘴沼泽,大嘴沼澤,おおぐちのぬま,la,37
+982,9,Ginkgo Landing,银杏沙滩,銀杏沙灘,イチョウのはまべ,la,51
+983,9,Glacier Terrace,冰河阶坡,冰河階坡,ひょうがのだんきゅう,la,94
+984,9,Golden Lowlands,金色平野,金色平野,こんじきのへいや,la,35
+985,9,Grandtree Arena,巨木战场,巨木戰場,きょぼくのいくさば,la,22
+986,9,Grueling Grove,险林,險林,けわしばやし,la,23
+987,9,Heart's Crag,心形岩山,心形岩山,しんぎょういわやま,la,102
+988,9,Heavenward Lookout,神前高岗,神前高崗,しんぜんのたかだい,la,71
+990,9,Hideaway Bay,后浦,後浦,うらのはま,la,53
+991,9,Holm of Trials,试炼沙洲,試煉沙洲,しれんのなかす,la,46
+992,9,Horseshoe Plains,蹄铁草原,蹄鐵草原,ていてつがはら,la,15
+993,9,Ice Column Chamber,冰柱窟,冰柱窟,ひょうちゅうのま,la,103
+994,9,Icebound Falls,冰鬼瀑,冰鬼瀑,おにごおりたき,la,98
+995,9,Icepeak Arena,冰山战场,冰山戰場,ひょうざんのいくさば,la,142
+996,9,Icepeak Cavern,冰山地道,冰山地道,ひょうざんのちかどう,la,113
+997,9,Islespy Shore,望岛滩,望島灘,しまなみはま,la,61
+998,9,Jubilife Village,祝庆村,祝慶村,コトブキムラ,la,7
+999,9,Lake Acuity,睿智湖,睿智湖,エイチこ,la,95
+1000,9,Lake Valor,立志湖,立志湖,リッシこ,la,42
+1001,9,Lake Verity,心齐湖,心齊湖,シンジこ,la,24
+1002,9,Lonely Spring,离泉,離泉,はなれゆうすい,la,75
+1003,9,Lunker's Lair,大鱼隐岩,大魚隱岩,おおうおのかくれいわ,la,60
+1004,9,Molten Arena,熔岩战场,熔岩戰場,ようがんのいくさば,la,141
+1005,9,Moonview Arena,迎月战场,迎月戰場,げいげつのいくさば,la,83
+1006,9,Nature's Pantry,森林膳房,森林膳房,もりのだいどころ,la,20
+1007,9,Obsidian Falls,黑曜瀑布,黑曜瀑布,こくようのたき,la,18
+1008,9,Oreburrow Tunnel,黑金隧道,黑金隧道,くろがねトンネル,la,19
+1009,9,Pearl Settlement,珍珠聚落,珍珠聚落,シンジュしゅうらく,la,101
+1010,9,Primeval Grotto,太古洞穴,太古洞穴,たいこのほらあな,la,80
+1011,9,Ramanas Island,玫瑰岛,玫瑰島,ハマナスのしま,la,28
+1012,9,Sacred Plaza,祈祷广场,祈禱廣場,いのりのひろば,la,132
+1013,9,Sand's Reach,沙手,沙手,すなのて,la,130
+1014,9,Sandgem Flats,真砂平原,真砂平原,マサゴへいげん,la,25
+1015,9,Scarlet Bog,绯红沼,緋紅沼,しんくぬま,la,39
+1016,9,Seagrass Haven,海草乐园,海草樂園,うみくさのらくえん,la,56
+1017,9,Seaside Hollow,海边小洞,海邊小洞,うみべのこあな,la,65
+1018,9,Shrouded Ruins,云雾遗迹,雲霧遺跡,きりのいせき,la,44
+1019,9,Sludge Mound,泥炭台地,泥炭台地,ヘドロだいち,la,38
+1020,9,Snowfall Hot Spring,观雪温泉,觀雪溫泉,ゆきみのいでゆ,la,143
+1021,9,Snowpoint Temple,雪峰神殿,雪峰神殿,キッサキしんでん,la,96
+1022,9,Solaceon Ruins,随意遗迹,隨意遺跡,ズイのいせき,la,36
+1023,9,Sonorous Path,巡礼者之路,巡禮者之路,じゅんれいしゃのみち,la,131
+1025,9,Spring Path,隐泉之路,隱泉之路,かくれいずみへのみち,la,59
+1026,9,Stonetooth Rows,列石山道,列石山道,れっせきとうげ,la,78
+1027,9,Temple of Sinnoh,神奥神殿,神奧神殿,シンオウしんでん,la,110
+1028,9,The Heartwood,深幽森林,深幽森林,おくのもり,la,21
+1029,9,Tidewater Dam,河口堤堰,河口堤堰,かこうのえんてい,la,26
+1030,9,Tombolo Walk,沙洲道,沙洲道,トンボロみち,la,54
+1031,9,Tranquility Cove,宁静湾,寧靜灣,しずかなうちうみ,la,152
+1032,9,Turnback Cave,归途洞窟,歸途洞窟,もどりのどうくつ,la,68
+1033,9,Ursa's Ring,熊的比武场,熊的比武場,クマのけいこば,la,148
+1034,9,Veilstone Cape,帷幕海角,帷幕海角,とばりみさき,la,55
+1035,9,Wayward Cave,迷幻洞窟,迷幻洞窟,まよいのどうくつ,la,87
+1036,9,Wayward Wood,迷失山林,迷失山林,まよいのさんりん,la,72
+1037,9,Whiteout Valley,雪涛谷,雪濤谷,ごうせつだに,la,89
+1038,9,Windbreak Stand,迎风林,迎風林,かぜさらしのもり,la,62
+1039,9,Windswept Run,驰风道,馳風道,かぜぬけみち,la,31
+1040,9,Worn Bridge,削石桥,削石橋,けずらればし,la,33
+1041,8,Giant's Cap,巨人帽岩,巨人帽岩,きょじんのぼうし,swsh,153
+1042,7,Hau'oli City,好奥乐市,好奧樂市,ハウオリシティ,sm,19
+1043,7,Verdant Cavern,葱郁洞窟,蔥郁洞窟,しげみのどうくつ,sm,47
+1044,7,Royal Avenue,皇家大道,皇家大道,ロイヤルアベニュー,sm,75
+1045,7,Malie City,马利埃静市,馬利埃靜市,マリエシティ,sm,133
+1046,7,Dividing Peak Tunnel,分隔岭隧道,分隔嶺隧道,ワカツダケトンネル,sm,233
+1047,7,Heahea Beach,慷待海滩,慷待海灘,カンタイビーチ,sm,203
+1048,7,Sandy Cave,海滩洞穴,海灘洞穴,はまべのほらあな,sm,201
+1049,7,Ula'ula Beach,乌拉乌拉海滩,烏拉烏拉海灘,ウラウラうらかいがん (SM) / ウラウラビーチ (USUM),sm,111
+1050,7,Ultra Megalopolis,究极大都会,究極大都會,ウルトラメガロポリス,sm,207
+1051,7,Ultra Space Wilds,究极空间零地带,究極空間零地帶,ウルトラスペースゼロ,sm,223
+1053,7,Team Rocket's Castle,火箭队城堡,火箭隊城堡,ロケットだんのしろ,sm,225
+1057,10,Uva Academy,葡萄学院,葡萄學院,グレープアカデミー,sv,132
+1058,10,Apple Hills,苹果之丘,蘋果之丘,アップルヒルズ,sv,137
+1059,10,Chilling Waterhead,冷水洞,冷水洞,ひやみず洞,sv,171
+1060,10,Crystal Pool,晶光池,晶光池,てらす池,sv,153
+1061,10,Dreaded Den,恐洞,恐洞,恐れ穴,sv,147
+1062,10,Fellhorn Gorge,鬼角峡谷,鬼角峽谷,鬼角峡谷,sv,161
+1063,10,Infernal Pass,地狱谷,地獄谷,地獄谷,sv,169
+1064,10,Kitakami Hall,北上中心,北上中心,キタカミセンター,sv,143
+1065,10,Kitakami Road,北上街道,北上街道,キタカミ街道,sv,133
+1066,10,Kitakami Wilds,北上原生区,北上原生區,キタカミ原生地域,sv,165
+1067,10,Loyalty Plaza,宝伴广场,寶伴廣場,ともっこプラザ,sv,139
+1068,10,Mossfell Confluence,汇流河滩,匯流河灘,落合川原,sv,159
+1069,10,Mossui Town,翠绿镇,翠綠鎮,スイリョクタウン,sv,135
+1070,10,Oni Mountain,鬼山,鬼山,鬼が山,sv,145
+1071,10,Oni's Maw,鬼齿洞,鬼齒洞,鬼歯空洞,sv,149
+1072,10,Paradise Barrens,乐土荒地,樂土荒地,楽土の荒地,sv,163
+1073,10,Reveler's Road,起舞山道,起舞山道,舞出山道,sv,141
+1074,10,Timeless Woods,永久森林,永久森林,とこしえの森,sv,167
+1075,10,Wistful Fields,藤花原,藤花原,フジが原,sv,157
+1076,10,Canyon Biome,峡谷区,峽谷區,キャニオンエリア,sv,179
+1077,10,Canyon Plaza,峡谷广场,峽谷廣場,キャニオンスクエア,sv,189
+1078,10,Central Plaza,中心广场,中心廣場,センタースクエア,sv,183
+1079,10,Chargestone Cavern,电气石岩窟,電氣石岩窟,電気石の岩窟,sv,193
+1080,10,Coastal Biome,海岸区,海岸區,コーストエリア,sv,177
+1081,10,Coastal Plaza,海岸广场,海岸廣場,コーストスクエア,sv,187
+1083,10,Polar Biome,极地区,極地區,ポーラエリア,sv,181
+1084,10,Polar Plaza,极地广场,極地廣場,ポーラスクエア,sv,191
+1085,10,Savanna Biome,草原区,草原區,サバンナエリア,sv,175
+1086,10,Savanna Plaza,草原广场,草原廣場,サバンナスクエア,sv,185
+1087,10,Torchlit Labyrinth,火光迷宫,火光迷宮,ともしびの迷路,sv,195
+1114,8,Energy Plant,能源工厂,能源工廠,エネルギープラント,swsh,65
+1115,8,Meetup Spot,集汇空地,集匯空地,つどいのあきち,swsh,121

@@ -12,7 +12,7 @@ window.Book.search = (function () {
      * 按标题切成小节建索引。已安装离线包时直接使用包内正文，避免跨版本命中旧索引。
      * 中文不做分词——直接子串匹配，多个词之间是「与」的关系。
      * ========================================================== */
-    var SEARCH_CACHE_KEY = 'poke-trpg-search-v5:' + location.pathname.replace(/index\.html$/, '');
+    var SEARCH_CACHE_KEY = 'poke-trpg-search-v6:' + location.pathname.replace(/index\.html$/, '');
     var indexRequest;
     var SEARCH_TTL = 60 * 60 * 1000;
 
@@ -89,11 +89,14 @@ window.Book.search = (function () {
         return out;
     }
 
-    function loadCachedIndex() {
+    function loadCachedIndex(links) {
         if (navigator.serviceWorker?.controller) return null;
         try {
             var obj = JSON.parse(localStorage.getItem(SEARCH_CACHE_KEY) || 'null');
             if (!obj || !obj.t || Date.now() - obj.t > SEARCH_TTL) return null;
+            // 新增或改名的章节应立即可搜，即使旧索引尚未过期。
+            var paths = new Set(obj.items.map(item => item.path));
+            if (paths.size !== links.size || [...links.keys()].some(path => !paths.has(path))) return null;
             return obj.items;
         } catch (e) { return null; }
     }
@@ -116,12 +119,12 @@ window.Book.search = (function () {
     function buildSearchIndex(done) {
         if (searchLoading) { indexRequest.then(done); return; }
         if (searchIndex) { done(); return; }
-        var cached = loadCachedIndex();
-        if (cached && cached.length) { prepareIndex(cached); indexRequest = Promise.resolve(); done(); return; }
         var links = new Map();
         getSidebarLinks().forEach(function (l) {
             if (/^[a-z0-9-]+$/i.test(l.href)) links.set(l.href, l);
         });
+        var cached = loadCachedIndex(links);
+        if (cached && cached.length) { prepareIndex(cached); indexRequest = Promise.resolve(); done(); return; }
         searchLoading = true;
         indexRequest = Promise.all(Array.from(links.values(), async function (link) {
             try {

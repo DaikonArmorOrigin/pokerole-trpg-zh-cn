@@ -1,0 +1,16 @@
+table,id,en,zh,status,url
+abilities,9,Static,静电,官网核对,https://dex.pokemon.cn/play/pokedex/0100
+abilities,43,Soundproof,隔音,官网核对,https://dex.pokemon.cn/play/pokedex/0100
+abilities,26,Levitate,飘浮,官网核对,https://dex.pokemon.cn/play/pokedex/0480
+abilities,30,Natural Cure,自然回复,官网核对,https://dex.pokemon.cn/play/pokedex/0113
+abilities,32,Serene Grace,天恩,官网核对,https://dex.pokemon.cn/play/pokedex/0113
+moves,119,Mirror Move,鹦鹉学舌,百科对照,https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+moves,243,Mirror Coat,镜面反射,百科对照,https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+moves,154,Fury Swipes,乱抓,百科对照,https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+moves,234,Morning Sun,晨光,百科对照,https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+moves,403,Air Slash,空气之刃,百科对照,https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+items,27,Full Heal,万灵药,百科对照,https://wiki.52poke.com/zh-hans/道具列表
+items,28,Revive,活力碎片,百科对照,https://wiki.52poke.com/zh-hans/道具列表
+items,37,Revival Herb,复活草,百科对照,https://wiki.52poke.com/zh-hans/道具列表
+items,211,Leftovers,吃剩的东西,百科对照,https://wiki.52poke.com/wiki/吃剩的东西（道具）
+items,271,Power Weight,力量负重,百科对照,https://wiki.52poke.com/wiki/力量负重（道具）

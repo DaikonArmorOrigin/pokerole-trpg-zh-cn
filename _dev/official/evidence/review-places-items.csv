@@ -1,0 +1,204 @@
+table,id,en,zh,zh_hant,ja,status,source,note
+items,114,Grass Mail,青草邮件,青草郵件,グラスメール,旧作参考,PKHeX/Mail4:1,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,115,Flame Mail,火焰邮件,火焰郵件,フレイムメール,旧作参考,PKHeX/Mail4:2,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,116,Bubble Mail,水蓝邮件,水藍郵件,ブルーメール,旧作参考,PKHeX/Mail4:3,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,117,Bloom Mail,绽放邮件,綻放郵件,ブルームメール,旧作参考,PKHeX/Mail4:4,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,118,Tunnel Mail,隧道邮件,隧道郵件,トンネルメール,旧作参考,PKHeX/Mail4:5,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,119,Steel Mail,钢铁邮件,鋼鐵郵件,スチールメール,旧作参考,PKHeX/Mail4:6,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,120,Heart Mail,甜蜜邮件,甜蜜郵件,ラブラブメール,旧作参考,PKHeX/Mail4:7,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,121,Snow Mail,暴雪邮件,暴雪郵件,ブリザードメール,旧作参考,PKHeX/Mail4:8,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,122,Space Mail,空间邮件,空間郵件,スペースメール,旧作参考,PKHeX/Mail4:9,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,123,Air Mail,天空邮件,天空郵件,エアメール,旧作参考,PKHeX/Mail4:10,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,124,Mosaic Mail,彩嵌邮件,彩嵌郵件,モザイクメール,旧作参考,PKHeX/Mail4:11,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,125,Brick Mail,砖块邮件,磚塊郵件,ブリックメール,旧作参考,PKHeX/Mail4:12,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,404,HM08,秘传学习器０８,秘傳學習器０８,ひでんマシン０８,旧作参考,PKHeX/ItemsG3:347,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,427,Bicycle,自行车,自行車,じてんしゃ,旧作参考,PKHeX/ItemsG3:361,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,515,Orange Mail,橙色邮件,橙色郵件,オレンジメール,旧作参考,PKHeX/ItemsG3:122,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,516,Harbor Mail,港口邮件,港口郵件,ハーバーメール,旧作参考,PKHeX/ItemsG3:123,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,517,Glitter Mail,闪亮邮件,閃亮郵件,キラキラメール,旧作参考,PKHeX/ItemsG3:124,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,518,Mech Mail,机械邮件,機械郵件,メカニカルメール,旧作参考,PKHeX/ItemsG3:125,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,519,Wood Mail,木纹邮件,木紋郵件,ウッディメール,旧作参考,PKHeX/ItemsG3:126,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,520,Wave Mail,波涛邮件,波濤郵件,クロスメール,旧作参考,PKHeX/ItemsG3:127,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,521,Bead Mail,珠宝邮件,珠寶郵件,トレジャーメール,旧作参考,PKHeX/ItemsG3:128,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,522,Shadow Mail,影子邮件,影子郵件,シャドーメール,旧作参考,PKHeX/ItemsG3:129,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,523,Tropic Mail,热带邮件,熱帶郵件,トロピカルメール,旧作参考,PKHeX/ItemsG3:130,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,524,Dream Mail,梦境邮件,夢境郵件,ドリームメール,旧作参考,PKHeX/ItemsG3:131,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,525,Fab Mail,奇迹邮件,奇跡郵件,ミラクルメール,旧作参考,PKHeX/ItemsG3:132,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,526,Retro Mail,复古邮件,復古郵件,レトロメール,旧作参考,PKHeX/ItemsG3:133,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,530,Devon Goods,得文的物品,得文公司的貨物,デボンのにもつ,旧作参考,PKHeX/ItemsG3:270,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,532,Pokéblock Case,宝可方块盒,寶可方塊盒,ポロックケース,旧作参考,PKHeX/ItemsG3:274,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,538,Rm. 1 Key,１号客房的钥匙,１號客房的鑰匙,１ごうしつのカギ,旧作参考,PKHeX/ItemsG3:282,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,539,Rm. 2 Key,２号客房的钥匙,２號客房的鑰匙,２ごうしつのカギ,旧作参考,PKHeX/ItemsG3:283,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,540,Rm. 4 Key,４号客房的钥匙,４號客房的鑰匙,４ごうしつのカギ,旧作参考,PKHeX/ItemsG3:284,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,541,Rm. 6 Key,６号客房的钥匙,６號客房的鑰匙,６ごうしつのカギ,旧作参考,PKHeX/ItemsG3:285,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,543,Oak’s Parcel,包裹,包裹,おとどけもの,旧作参考,PKHeX/ItemsG3:350,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,545,Bike Voucher,兑换券,兌換券,ひきかえけん,旧作参考,PKHeX/ItemsG3:353,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,549,Fame Checker,声音记录器,聲音記錄器,ボイスチェッカー,旧作参考,PKHeX/ItemsG3:364,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,551,Berry Pouch,树果袋,果實袋,きのみぶくろ,旧作参考,PKHeX/ItemsG3:366,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,552,Teachy TV,教学电视,教學電視,おしえテレビ,旧作参考,PKHeX/ItemsG3:367,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,553,Tri-Pass,三岛通行船券,三島通行證,トライパス,旧作参考,PKHeX/ItemsG3:368,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,554,Rainbow Pass,七彩通行船券,七島通行證,レインボーパス,旧作参考,PKHeX/ItemsG3:369,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,556,MysticTicket,神秘船票,神秘船票,しんぴのチケット,旧作参考,PKHeX/ItemsG3:371,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,557,AuroraTicket,极光船票,極光船票,オーロラチケット,旧作参考,PKHeX/ItemsG3:372,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,558,Powder Jar,粉末收集瓶,粉末收集瓶,こないれ,旧作参考,PKHeX/ItemsG3:373,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,559,Ruby,红宝石,紅寶石,ルビー,旧作参考,PKHeX/ItemsG3:374,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,560,Sapphire,蓝宝石,藍寶石,サファイア,旧作参考,PKHeX/ItemsG3:375,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,561,Magma Emblem,熔岩标志,火岩標誌,マグマのしるし,旧作参考,PKHeX/ItemsG3:376,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,562,Old Sea Map,古航海图,古航海圖,ふるびたかいず,旧作参考,PKHeX/ItemsG3:377,按旧世代道具英文匹配。第三方旧版文本，非官方核验。
+items,663,god stone,神石,神石,ゴッドストーン,百科参考,https://wiki.52poke.com/zh-hans/神石（道具）,未正常投放的道具。英文沿用底表，日文ゴッドストーン。
+items,2064,Exercise Ball,瑜珈球,,,有分歧,https://wiki.52poke.com/zh-hans/道具列表,PokeAPI 与百科写「瑜珈球」，PKHeX 写「瑜伽球」。未见官方简中截图，保留分歧。
+regions,11,Orre,欧雷,,オーレ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,40,Lost Tower,迷失塔,迷失塔,ロストタワー,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,71,Cinnabar Island,红莲镇,紅蓮鎮,グレンタウン,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,同一地点旧作亦写红莲岛，按现行关都资料。
+locations,148,Unknown; all Poliwag,,,,内部标识,PokeAPI/locations#148,无法确定具体地点的遇敌占位符。
+locations,149,Unknown; all Rattata,,,,内部标识,PokeAPI/locations#149,无法确定具体地点的遇敌占位符。
+locations,150,Unknown; all bugs,,,,内部标识,PokeAPI/locations#150,无法确定具体地点的遇敌占位符。
+locations,158,Kanto Power Plant,无人发电厂,無人發電廠,むじんはつでんしょ,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,现行关都资料。旧作亦写无人发电站。 另见 Power Plant。
+locations,253,Day-Care Couple,培育屋夫妇,飼育屋夫婦,そだてやふうふ,来源标签,PKHeX/hgss_02000:1,第四世代获得来源或配信标签，不作地图地名。
+locations,254,Link trade (arrive),连接交换,連接交換,つうしんこうかん,来源标签,PKHeX/hgss_02000:2,第四世代获得来源或配信标签，不作地图地名。原文记录到达，游戏文字相同。
+locations,255,Link trade (met),连接交换,連接交換,つうしんこうかん,来源标签,PKHeX/hgss_02000:3,第四世代获得来源或配信标签，不作地图地名。原文记录相遇，游戏文字相同。
+locations,256,Kanto,关都地区,關都地區,カントーちほう,来源标签,PKHeX/hgss_02000:4,第四世代获得来源或配信标签，不作地图地名。
+locations,257,Johto,城都地区,城都地區,ジョウトちほう,来源标签,PKHeX/hgss_02000:5,第四世代获得来源或配信标签，不作地图地名。
+locations,258,Hoenn,丰缘地区,豐緣地區,ホウエンちほう,来源标签,PKHeX/hgss_02000:6,第四世代获得来源或配信标签，不作地图地名。
+locations,259,Sinnoh,神奥地区,神奧地區,シンオウちほう,来源标签,PKHeX/hgss_02000:7,第四世代获得来源或配信标签，不作地图地名。
+locations,260,Distant land,遥远的土地,遙遠的土地,とおくはなれたとち,来源标签,PKHeX/hgss_02000:9,第四世代获得来源或配信标签，不作地图地名。
+locations,261,Traveling Man,旅行大叔,旅行大叔,たびのおじさん,来源标签,PKHeX/hgss_02000:10,第四世代获得来源或配信标签，不作地图地名。
+locations,262,Riley,亚玄,亞玄,ゲン,来源标签,PKHeX/hgss_02000:11,第四世代获得来源或配信标签，不作地图地名。
+locations,263,Cynthia,竹兰,竹蘭,シロナ,来源标签,PKHeX/hgss_02000:12,第四世代获得来源或配信标签，不作地图地名。
+locations,264,Mystery Zone,神秘的地方,神秘的地方,なぞのばしょ,来源标签,PKHeX/hgss_02000:13,第四世代获得来源或配信标签，不作地图地名。
+locations,265,Lovely place,美丽的地方,美麗的地方,すてきなばしょ,来源标签,PKHeX/hgss_03000:1,第四世代获得来源或配信标签，不作地图地名。
+locations,266,Pokémon Ranger,宝可梦巡护员,寶可夢保育家,ポケモンレンジャー,来源标签,PKHeX/hgss_03000:2,第四世代获得来源或配信标签，不作地图地名。
+locations,267,Faraway place,遥远的地方,遙遠的地方,とおいばしょ,来源标签,PKHeX/hgss_03000:3,第四世代获得来源或配信标签，不作地图地名。
+locations,268,Pokémon Movie,宝可梦电影,寶可夢電影,ポケモンえいが,来源标签,PKHeX/hgss_03000:4,第四世代获得来源或配信标签，不作地图地名。
+locations,269,Pokémon Movie 06,宝可梦电影06,寶可夢電影06,ポケモンえいが０６,来源标签,PKHeX/hgss_03000:5,第四世代获得来源或配信标签，不作地图地名。
+locations,270,Pokémon Movie 07,宝可梦电影07,寶可夢電影07,ポケモンえいが０７,来源标签,PKHeX/hgss_03000:6,第四世代获得来源或配信标签，不作地图地名。
+locations,271,Pokémon Movie 08,宝可梦电影08,寶可夢電影08,ポケモンえいが０８,来源标签,PKHeX/hgss_03000:7,第四世代获得来源或配信标签，不作地图地名。
+locations,272,Pokémon Movie 09,宝可梦电影09,寶可夢電影09,ポケモンえいが０９,来源标签,PKHeX/hgss_03000:8,第四世代获得来源或配信标签，不作地图地名。
+locations,273,Pokémon Movie 10,宝可梦电影10,寶可夢電影10,ポケモンえいが１０,来源标签,PKHeX/hgss_03000:9,第四世代获得来源或配信标签，不作地图地名。
+locations,274,Pokémon Movie 11,宝可梦电影11,寶可夢電影11,ポケモンえいが１１,来源标签,PKHeX/hgss_03000:10,第四世代获得来源或配信标签，不作地图地名。
+locations,275,Pokémon Movie 12,宝可梦电影12,寶可夢電影12,ポケモンえいが１２,来源标签,PKHeX/hgss_03000:11,第四世代获得来源或配信标签，不作地图地名。
+locations,276,Pokémon Movie 13,宝可梦电影13,寶可夢電影13,ポケモンえいが１３,来源标签,PKHeX/hgss_03000:12,第四世代获得来源或配信标签，不作地图地名。
+locations,277,Pokémon Movie 14,宝可梦电影14,寶可夢電影14,ポケモンえいが１４,来源标签,PKHeX/hgss_03000:13,第四世代获得来源或配信标签，不作地图地名。
+locations,278,Pokémon Movie 15,宝可梦电影15,寶可夢電影15,ポケモンえいが１５,来源标签,PKHeX/hgss_03000:14,第四世代获得来源或配信标签，不作地图地名。
+locations,279,Pokémon Movie 16,宝可梦电影16,寶可夢電影16,ポケモンえいが１６,来源标签,PKHeX/hgss_03000:15,第四世代获得来源或配信标签，不作地图地名。
+locations,280,Pokémon Cartoon,宝可梦动画片,寶可夢動畫片,ポケモンアニメ,来源标签,PKHeX/hgss_03000:16,第四世代获得来源或配信标签，不作地图地名。
+locations,281,Space World,太空世界,太空世界,スペースワールド,来源标签,PKHeX/hgss_03000:17,第四世代获得来源或配信标签，不作地图地名。
+locations,282,Space World 06,太空世界06,太空世界06,スペースワールド０６,来源标签,PKHeX/hgss_03000:18,第四世代获得来源或配信标签，不作地图地名。
+locations,283,Space World 07,太空世界07,太空世界07,スペースワールド０７,来源标签,PKHeX/hgss_03000:19,第四世代获得来源或配信标签，不作地图地名。
+locations,284,Space World 08,太空世界08,太空世界08,スペースワールド０８,来源标签,PKHeX/hgss_03000:20,第四世代获得来源或配信标签，不作地图地名。
+locations,285,Space World 09,太空世界09,太空世界09,スペースワールド０９,来源标签,PKHeX/hgss_03000:21,第四世代获得来源或配信标签，不作地图地名。
+locations,286,Space World 10,太空世界10,太空世界10,スペースワールド１０,来源标签,PKHeX/hgss_03000:22,第四世代获得来源或配信标签，不作地图地名。
+locations,287,Space World 11,太空世界11,太空世界11,スペースワールド１１,来源标签,PKHeX/hgss_03000:23,第四世代获得来源或配信标签，不作地图地名。
+locations,288,Space World 12,太空世界12,太空世界12,スペースワールド１２,来源标签,PKHeX/hgss_03000:24,第四世代获得来源或配信标签，不作地图地名。
+locations,289,Space World 13,太空世界13,太空世界13,スペースワールド１３,来源标签,PKHeX/hgss_03000:25,第四世代获得来源或配信标签，不作地图地名。
+locations,290,Space World 14,太空世界14,太空世界14,スペースワールド１４,来源标签,PKHeX/hgss_03000:26,第四世代获得来源或配信标签，不作地图地名。
+locations,291,Space World 15,太空世界15,太空世界15,スペースワールド１５,来源标签,PKHeX/hgss_03000:27,第四世代获得来源或配信标签，不作地图地名。
+locations,292,Space World 16,太空世界16,太空世界16,スペースワールド１６,来源标签,PKHeX/hgss_03000:28,第四世代获得来源或配信标签，不作地图地名。
+locations,293,Pokémon Festa,宝可梦庆典,寶可夢慶典,ポケモンフェスタ,来源标签,PKHeX/hgss_03000:29,第四世代获得来源或配信标签，不作地图地名。
+locations,294,Pokémon Festa 06,宝可梦庆典06,寶可夢慶典06,ポケモンフェスタ０６,来源标签,PKHeX/hgss_03000:30,第四世代获得来源或配信标签，不作地图地名。
+locations,295,Pokémon Festa 07,宝可梦庆典07,寶可夢慶典07,ポケモンフェスタ０７,来源标签,PKHeX/hgss_03000:31,第四世代获得来源或配信标签，不作地图地名。
+locations,296,Pokémon Festa 08,宝可梦庆典08,寶可夢慶典08,ポケモンフェスタ０８,来源标签,PKHeX/hgss_03000:32,第四世代获得来源或配信标签，不作地图地名。
+locations,297,Pokémon Festa 09,宝可梦庆典09,寶可夢慶典09,ポケモンフェスタ０９,来源标签,PKHeX/hgss_03000:33,第四世代获得来源或配信标签，不作地图地名。
+locations,298,Pokémon Festa 10,宝可梦庆典10,寶可夢慶典10,ポケモンフェスタ１０,来源标签,PKHeX/hgss_03000:34,第四世代获得来源或配信标签，不作地图地名。
+locations,299,Pokémon Festa 11,宝可梦庆典11,寶可夢慶典11,ポケモンフェスタ１１,来源标签,PKHeX/hgss_03000:35,第四世代获得来源或配信标签，不作地图地名。
+locations,300,Pokémon Festa 12,宝可梦庆典12,寶可夢慶典12,ポケモンフェスタ１２,来源标签,PKHeX/hgss_03000:36,第四世代获得来源或配信标签，不作地图地名。
+locations,301,Pokémon Festa 13,宝可梦庆典13,寶可夢慶典13,ポケモンフェスタ１３,来源标签,PKHeX/hgss_03000:37,第四世代获得来源或配信标签，不作地图地名。
+locations,302,Pokémon Festa 14,宝可梦庆典14,寶可夢慶典14,ポケモンフェスタ１４,来源标签,PKHeX/hgss_03000:38,第四世代获得来源或配信标签，不作地图地名。
+locations,303,Pokémon Festa 15,宝可梦庆典15,寶可夢慶典15,ポケモンフェスタ１５,来源标签,PKHeX/hgss_03000:39,第四世代获得来源或配信标签，不作地图地名。
+locations,304,Pokémon Festa 16,宝可梦庆典16,寶可夢慶典16,ポケモンフェスタ１６,来源标签,PKHeX/hgss_03000:40,第四世代获得来源或配信标签，不作地图地名。
+locations,305,POKéPARK,宝可公园,寶可公園,ポケパーク,来源标签,PKHeX/hgss_03000:41,第四世代获得来源或配信标签，不作地图地名。
+locations,306,POKéPARK 06,宝可公园06,寶可公園06,ポケパーク０６,来源标签,PKHeX/hgss_03000:42,第四世代获得来源或配信标签，不作地图地名。
+locations,307,POKéPARK 07,宝可公园07,寶可公園07,ポケパーク０７,来源标签,PKHeX/hgss_03000:43,第四世代获得来源或配信标签，不作地图地名。
+locations,308,POKéPARK 08,宝可公园08,寶可公園08,ポケパーク０８,来源标签,PKHeX/hgss_03000:44,第四世代获得来源或配信标签，不作地图地名。
+locations,309,POKéPARK 09,宝可公园09,寶可公園09,ポケパーク０９,来源标签,PKHeX/hgss_03000:45,第四世代获得来源或配信标签，不作地图地名。
+locations,310,POKéPARK 10,宝可公园10,寶可公園10,ポケパーク１０,来源标签,PKHeX/hgss_03000:46,第四世代获得来源或配信标签，不作地图地名。
+locations,311,POKéPARK 11,宝可公园11,寶可公園11,ポケパーク１１,来源标签,PKHeX/hgss_03000:47,第四世代获得来源或配信标签，不作地图地名。
+locations,312,POKéPARK 12,宝可公园12,寶可公園12,ポケパーク１２,来源标签,PKHeX/hgss_03000:48,第四世代获得来源或配信标签，不作地图地名。
+locations,313,POKéPARK 13,宝可公园13,寶可公園13,ポケパーク１３,来源标签,PKHeX/hgss_03000:49,第四世代获得来源或配信标签，不作地图地名。
+locations,314,POKéPARK 14,宝可公园14,寶可公園14,ポケパーク１４,来源标签,PKHeX/hgss_03000:50,第四世代获得来源或配信标签，不作地图地名。
+locations,315,POKéPARK 15,宝可公园15,寶可公園15,ポケパーク１５,来源标签,PKHeX/hgss_03000:51,第四世代获得来源或配信标签，不作地图地名。
+locations,316,POKéPARK 16,宝可公园16,寶可公園16,ポケパーク１６,来源标签,PKHeX/hgss_03000:52,第四世代获得来源或配信标签，不作地图地名。
+locations,317,Pokémon Center,宝可梦中心,寶可夢中心,ポケモンセンター,来源标签,PKHeX/hgss_03000:53,第四世代获得来源或配信标签，不作地图地名。
+locations,318,PC Tokyo,东京PC,東京PC,ＰＣトウキョー,来源标签,PKHeX/hgss_03000:54,第四世代获得来源或配信标签，不作地图地名。
+locations,319,PC Osaka,大阪PC,大阪PC,ＰＣオーサカ,来源标签,PKHeX/hgss_03000:55,第四世代获得来源或配信标签，不作地图地名。
+locations,320,PC Fukuoka,福冈PC,福岡PC,ＰＣフクオカ,来源标签,PKHeX/hgss_03000:56,第四世代获得来源或配信标签，不作地图地名。
+locations,321,PC Nagoya,名古屋PC,名古屋PC,ＰＣナゴヤ,来源标签,PKHeX/hgss_03000:57,第四世代获得来源或配信标签，不作地图地名。
+locations,322,PC Sapporo,札幌PC,札幌PC,ＰＣサッポロ,来源标签,PKHeX/hgss_03000:58,第四世代获得来源或配信标签，不作地图地名。
+locations,323,PC Yokohama,横滨PC,橫濱PC,ＰＣヨコハマ,来源标签,PKHeX/hgss_03000:59,第四世代获得来源或配信标签，不作地图地名。
+locations,324,Nintendo World,纽约PC,紐約PC,ＰＣニューヨーク,来源标签,PKHeX/hgss_03000:60,第四世代获得来源或配信标签，不作地图地名。该语言的显示为纽约PC，不据此翻译独立机构名称。
+locations,325,Pokémon Event,宝可梦活动,寶可夢活動,ポケモンイベント,来源标签,PKHeX/hgss_03000:61,第四世代获得来源或配信标签，不作地图地名。
+locations,326,Pokémon Event 06,宝可梦活动06,寶可夢活動06,ポケモンイベント０６,来源标签,PKHeX/hgss_03000:62,第四世代获得来源或配信标签，不作地图地名。
+locations,327,Pokémon Event 07,宝可梦活动07,寶可夢活動07,ポケモンイベント０７,来源标签,PKHeX/hgss_03000:63,第四世代获得来源或配信标签，不作地图地名。
+locations,328,Pokémon Event 08,宝可梦活动08,寶可夢活動08,ポケモンイベント０８,来源标签,PKHeX/hgss_03000:64,第四世代获得来源或配信标签，不作地图地名。
+locations,329,Pokémon Event 09,宝可梦活动09,寶可夢活動09,ポケモンイベント０９,来源标签,PKHeX/hgss_03000:65,第四世代获得来源或配信标签，不作地图地名。
+locations,330,Pokémon Event 10,宝可梦活动10,寶可夢活動10,ポケモンイベント１０,来源标签,PKHeX/hgss_03000:66,第四世代获得来源或配信标签，不作地图地名。
+locations,331,Pokémon Event 11,宝可梦活动11,寶可夢活動11,ポケモンイベント１１,来源标签,PKHeX/hgss_03000:67,第四世代获得来源或配信标签，不作地图地名。
+locations,332,Pokémon Event 12,宝可梦活动12,寶可夢活動12,ポケモンイベント１２,来源标签,PKHeX/hgss_03000:68,第四世代获得来源或配信标签，不作地图地名。
+locations,333,Pokémon Event 13,宝可梦活动13,寶可夢活動13,ポケモンイベント１３,来源标签,PKHeX/hgss_03000:69,第四世代获得来源或配信标签，不作地图地名。
+locations,334,Pokémon Event 14,宝可梦活动14,寶可夢活動14,ポケモンイベント１４,来源标签,PKHeX/hgss_03000:70,第四世代获得来源或配信标签，不作地图地名。
+locations,335,Pokémon Event 15,宝可梦活动15,寶可夢活動15,ポケモンイベント１５,来源标签,PKHeX/hgss_03000:71,第四世代获得来源或配信标签，不作地图地名。
+locations,336,Pokémon Event 16,宝可梦活动16,寶可夢活動16,ポケモンイベント１６,来源标签,PKHeX/hgss_03000:72,第四世代获得来源或配信标签，不作地图地名。
+locations,337,Wi-Fi Event,Wi-Fi活动,Wi-Fi活動,Ｗｉ－Ｆｉイベント,来源标签,PKHeX/hgss_03000:73,第四世代获得来源或配信标签，不作地图地名。
+locations,338,Wi-Fi Gift,Wi-Fi礼物,Wi-Fi禮物,Ｗｉ－Ｆｉプレゼント,来源标签,PKHeX/hgss_03000:74,第四世代获得来源或配信标签，不作地图地名。
+locations,339,Pokémon Fan Club,发烧友俱乐部,發燒友俱樂部,だいすきクラブ,来源标签,PKHeX/hgss_03000:75,第四世代获得来源或配信标签，不作地图地名。
+locations,340,Event Site,活动会场,活動會場,イベントかいじょう,来源标签,PKHeX/hgss_03000:76,第四世代获得来源或配信标签，不作地图地名。
+locations,341,Concert Event,音乐会,音樂會,コンサートかいじょう,来源标签,PKHeX/hgss_03000:77,第四世代获得来源或配信标签，不作地图地名。
+locations,342,Mr. Pokémon,宝可梦爷爷,寶可夢爺爺,ポケモンじいさん,来源标签,PKHeX/hgss_02000:14,第四世代获得来源或配信标签，不作地图地名。
+locations,343,Primo,阿始,大哥哥,おにいさん,来源标签,PKHeX/hgss_02000:15,第四世代获得来源或配信标签，不作地图地名。
+locations,490,Altering Cave,变幻洞窟,變幻洞窟,へんげのどうくつ,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,497,Viapos Chamber,庚罗石室,奧利夫石室,オリフのせきしつ,有分歧,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,PKHeX 旧译为澳利弗石室，百科作庚罗石室。 另见 Viapois Chamber。
+locations,529,Altering Cave,变幻洞窟,變化洞窟,変化の洞窟,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,560,Nature Sanctuary,自然保护区,自然保護區,自然保護区,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Nature Preserve。
+locations,561,Medal Secretariat,奖牌事务局,獎牌事務局,メダル事務局,有分歧,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,百科为奖牌事务局，PKHeX 作奖牌事务所。 另见 Medal Office。
+locations,563,Rocky Mountain Room,岩山之室,岩山之室,岩山の間,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Rock Peak Chamber。
+locations,564,Glacier Room,冰山之室,冰山之室,氷山の間,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Iceberg Chamber。
+locations,565,Iron Room,黑金之室,黑金之室,鉄の間,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Iron Chamber。
+locations,575,Underwater,水下,,,旧作参考,PKHeX/rsefrlg_00000:51,泛指各水路的水下区域，未限定单一水路。
+locations,584,???,,,,内部标识,PokeAPI/locations#584,无法确定具体地点的遇敌占位符。
+locations,586,Battle Tower,对战塔,對戰塔,バトルタワー,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,658,Pokémon League,宝可梦联盟,寶可夢聯盟,ポケモンリーグ,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,卡洛斯。PKHeX 的 xy 第107行误作宝可梦乐园，对照联盟名称及日文。
+locations,799,Roaming Kanto,,,,内部标识,PokeAPI/locations#799,描述游走或随机出现范围，并非单一地点名称。
+locations,800,Roaming Johto,,,,内部标识,PokeAPI/locations#800,描述游走或随机出现范围，并非单一地点名称。
+locations,801,Roaming Hoenn,,,,内部标识,PokeAPI/locations#801,描述游走或随机出现范围，并非单一地点名称。
+locations,802,Roaming Sinnoh,,,,内部标识,PokeAPI/locations#802,描述游走或随机出现范围，并非单一地点名称。
+locations,810,Birth Island,诞生之岛,誕生之島,誕生の島,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,811,Navel Rock,肚脐岩,肚臍岩,臍の岩,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,813,Hoenn Battle Frontier,对战开拓区,對戰開拓區,バトルフロンティア,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Battle Frontier。
+locations,814,Johto Safari Zone,狩猎地带,狩獵地帶,サファリゾーン,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Safari Zone。
+locations,839,Grasswither Shrine,朽木之祠,,,百科对照,https://wiki.52poke.com/zh-hans/祠,帕底亚封印灾祸之宝的祠。
+locations,853,Icerend Shrine,冻裂之祠,,,百科对照,https://wiki.52poke.com/zh-hans/祠,帕底亚封印灾祸之宝的祠。
+locations,861,Groundblight Shrine,尘土之祠,,,百科对照,https://wiki.52poke.com/zh-hans/祠,帕底亚封印灾祸之宝的祠。
+locations,862,Firescourge Shrine,火难之祠,,,百科对照,https://wiki.52poke.com/zh-hans/祠,帕底亚封印灾祸之宝的祠。
+locations,969,Coastlands Base Camp,海岸基地,海岸基地,海岸ベース,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Coastlands Camp。
+locations,989,Heights Base Camp,高岗基地,高崗基地,高台ベース,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Heights Camp。
+locations,1024,Space-time distortion,时空歪曲,,,百科对照,https://wiki.52poke.com/zh-hans/时空歪曲,洗翠的现象，沿用来源表分类。
+locations,1052,Poké Pelago,宝可度假地,寶可度假地,ポケリゾート,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,1054,Unova (Roaming),,,,内部标识,PokeAPI/locations#1054,描述游走或随机出现范围，并非单一地点名称。
+locations,1055,Mossdeep Space Center,绿岭宇宙中心,綠嶺宇宙中心,トクサネ宇宙センター,百科对照,https://wiki.52poke.com/zh-hans/绿岭宇宙中心,按所在地区及英文地名对照。
+locations,1056,Kalos (Roaming),,,,内部标识,PokeAPI/locations#1056,描述游走或随机出现范围，并非单一地点名称。
+locations,1082,League Club Room,联盟社,聯盟社,リーグ部,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,按所在地区及英文地名对照。
+locations,1095,Outskirt Stand,郊外站,,,有分歧,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,百科作郊外站，PKHeX 的 cxd_00000 第3行作郊外休息站。
+locations,1096,Phenac City,硅铍市,,フェナスシティ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1097,Snagem Hideout,夺取队基地,,スナッチ団のアジト,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1098,Shadow Pokémon Lab,暗影研究所,,ダークポケモン研究所,百科参考,https://bulbapedia.bulbagarden.net/wiki/Cipher_Lab,与旁支地点表交叉核实。欧雷同一设施，圆形竞技场用 Shadow Pokémon Lab，暗之旋风用 Cipher Lab。保留两个编号。
+locations,1099,Pyrite Town,黄铁镇,,パイラタウン,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1100,Pyrite Bldg,黄铁大楼,,パイラのビル,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1101,Pyrite Cave,黄铁洞窟,,パイラのどうくつ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1102,Realgam Tower,雄黄塔,,,旧作参考,PKHeX/cxd_00000:103,来自圆形竞技场的记录。
+locations,1103,Agate Village,玛瑙村,,アゲトビレッジ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1104,The Under,地下城,,アンダー,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1105,Mt. Battle,对战山,,バトル山,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1106,Pokemon Hq Lab,宝可梦综合研究所,,ポケモン総合研究所,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1107,Gateon Port,堇青港,,アイオポート,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1108,Cipher Lab,暗影研究所,,シャドーのラボ,百科参考,https://bulbapedia.bulbagarden.net/wiki/Cipher_Lab,与旁支地点表交叉核实。欧雷同一设施，圆形竞技场用 Shadow Pokémon Lab，暗之旋风用 Cipher Lab。保留两个编号。
+locations,1109,Pokespot,宝可场所,,ポケスポット,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1110,ONBS,ONBS,,ＯＮＢＳ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1111,Cipher Key Lair,暗影秘密工厂,,シャドーの秘密工场,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1112,Citadark Isle,镍暗岛,,ニケルダーク岛,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。
+locations,1113,Kanto Underground Path,地下通道,地下通道,ちかつうろ,百科对照,https://wiki.52poke.com/zh-hans/地点列表（在其他语言中）,另见 Underground Path。
+locations,1116,Random caves across the Isle of Armor,,,,内部标识,PokeAPI/locations#1116,描述游走或随机出现范围，并非单一地点名称。
+locations,1117,Roaming Galar Wild Areas,,,,内部标识,PokeAPI/locations#1117,描述游走或随机出现范围，并非单一地点名称。
+locations,1118,Roaming the Isle of Armor,,,,内部标识,PokeAPI/locations#1118,描述游走或随机出现范围，并非单一地点名称。
+locations,1119,Roaming the Crown Tundra,,,,内部标识,PokeAPI/locations#1119,描述游走或随机出现范围，并非单一地点名称。
+locations,1120,Max Dens in the Galar Wild Area,,,,内部标识,PokeAPI/locations#1120,描述游走或随机出现范围，并非单一地点名称。
+locations,1121,Berry Fields,树果园,樹果園,きのみ畑,百科对照,https://wiki.52poke.com/zh-hans/树果园（卡洛斯）,原表仅有标识。名称据卡洛斯树果园条目。 另见 Berry Fields。

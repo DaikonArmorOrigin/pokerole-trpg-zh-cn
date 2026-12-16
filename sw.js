@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = 'db95d2d252f35167';
+const RELEASE = '180d18121e449a0b';
 const FILES = [
     'assets/app.js',
     'assets/art-sizes.js',
@@ -44,6 +44,7 @@ const FILES = [
     '04-pokemon-battles.md',
     '05-catching.md',
     '06-training.md',
+    '07-items.md',
     'gm-screen.md',
     'dice.md',
     'typechart.md',

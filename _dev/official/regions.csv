@@ -1,0 +1,12 @@
+id,en,zh,zh_hant,ja,status,source,note
+1,Kanto,关都,關都,カントー,第三方,PokeAPI,
+2,Johto,城都,城都,ジョウト,第三方,PokeAPI,
+3,Hoenn,丰缘,豐緣,ホウエン,第三方,PokeAPI,
+4,Sinnoh,神奥,神奧,シンオウ,第三方,PokeAPI,
+5,Unova,合众,合眾,イッシュ,第三方,PokeAPI,
+6,Kalos,卡洛斯,卡洛斯,カロス,第三方,PokeAPI,
+7,Alola,阿罗拉,阿羅拉,アローラ,第三方,PokeAPI,
+8,Galar,伽勒尔,伽勒爾,ガラル,第三方,PokeAPI,
+9,Hisui,洗翠,洗翠,ヒスイ,第三方,PokeAPI,
+10,Paldea,帕底亚,帕底亞,パルデア,第三方,PokeAPI,
+11,Orre,欧雷,,オーレ,百科参考,https://wiki.52poke.com/zh-hans/地点列表（旁支系列）,欧雷地区旁支游戏，资料含暂译。

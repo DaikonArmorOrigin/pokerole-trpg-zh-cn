@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>宝可梦 TRPG · 译名查询</title>
+<style>
+*{box-sizing:border-box}body{border-top:6px solid #205849;background:#f6f3ea;color:#253e37;margin:0;font:16px/1.65 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1000px;margin:auto;padding:30px 16px 70px}
+h1{margin:0;font:700 32px/1.55 SimSun,serif}small,.muted{color:#596961;font-size:14px}p{margin:6px 0 14px}input,select,button{border:1px solid #bac9c1;background:white;border-radius:7px;padding:10px;color:inherit;font:inherit;min-width:0}input{flex:1 1 320px}select{flex:auto}nav{display:flex;gap:8px;flex-wrap:wrap}
+#count{margin:14px 0}#results{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(350px,100%),1fr))}
+article{border:1px solid #dbdcd1;border-radius:10px;background:#fffefa;padding:15px 19px;overflow-wrap:anywhere}h2{font-size:21px;margin:4px 0 8px;line-height:1.45}b,a{color:#186351}strong{color:#9a4822}article[data-project=true]{border-left:4px solid #c78e48}
+button{margin:20px auto;cursor:pointer;background:#165748;color:white}button:not([hidden]){display:block}
+</style><main>
+<b>POKÉMON TRPG　 /　翻译组</b>
+<h1>译名查询</h1>
+<p class="muted">先确认所指，再按语境查看项目裁定。「官网核对」指简中名称。参考译名与组合标签不能直接当作官译。</p>
+<nav><input type="search" aria-label="查询词" placeholder="中、英、日文或编号，例如 Mirror Move">
+<select id="kind" aria-label="类别"><option value="">全部类别</option></select>
+<select id="level" aria-label="核验状态"><option value="">全部状态</option></select></nav>
+<div id="count" aria-live="polite"></div><section id="results"></section><button hidden>显示更多</button></main>
+<script>
+const [titles,rows]=/*DATA*/;
+const $=x=>document.querySelector(x), field=$('input'),kind=$('#kind'),level=$('#level'),more=$('button');
+const norm=x=>(x||'').normalize('NFKC').toLowerCase().trim().replace(/\s+/g,' ').replaceAll('’',"'");
+for(const [k,v] of Object.entries(titles))kind.add(new Option(v,k));
+for(const k of ['人物','组织'])kind.add(new Option('仅'+k,k));
+level.add(new Option('首版 432 条复核','reviewed'));
+level.add(new Option('专名库待核','pending'));
+for(const s of new Set(rows.map(r=>r.status)))level.add(new Option(s,s));
+if(!rows.some(r=>r.status==='缺简中'))level.add(new Option('缺简中','缺简中'));
+level.add(new Option('缺英文','no-en'));
+for(const r of rows)r.terms=[r.id,r.en,r.zh,r.ja,r.zh_hant,r.slug,r.species_zh,r.species_en,(r.species_zh||'')+r.zh,r.kind,r.area,(r.species_en||'')+' '+r.en].map(norm);
+let found=[],start=0;
+function add(parent,tag,text){let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function show(){
+ for(const r of found.slice(start,start+40)){
+  const el=add($('#results'),'article','');el.dataset.project=r.table==='project';
+  add(el,'small',(r.kind||titles[r.table])+' · '+r.id+'　');
+  add(el,['缺简中','有分歧','暂用'].includes(r.status)?'strong':'b',r.status);
+  if(r.area)add(el,'div',r.area);
+  if(r.species_zh)add(el,'div','#'+r.species_id+' '+r.species_zh+'　'+r.species_en);
+  add(el,'h2',r.status==='内部标识'?(r.en||r.slug||r.id):(r.zh||'简中待核')+' / '+(r.en||'英文待核'));
+  if(r.zh_hant||r.ja)add(el,'div','繁　'+(r.zh_hant||'—')+'　 日　'+(r.ja||'—'));
+  if(r.region_id)add(el,'div','地区　'+(rows.find(x=>x.table==='regions'&&x.id===r.region_id)?.zh||r.region_id));
+  if(r.slug&&(r.zh||r.en))add(el,'div',r.slug).className='muted';
+  if(r.note)add(el,'p',r.note.replaceAll('**','')).className='muted';
+  const links=r.source.match(/https:\/\/\S+/g);
+  if(links)links.forEach((url,i)=>{
+   const a=add(el,'a',(r.status==='官网核对'?'查看官网':'查看来源')+(links.length>1?' '+(i+1)+'　':''));
+   a.href=url;a.target='_blank';a.rel='noopener'
+  });
+  else add(el,'small',r.source)
+ }
+ start+=40;more.hidden=start>=found.length
+}
+function search(){
+ const q=norm(field.value),num=/^\d+$/.test(q)?String(+q):null;
+ const groups=[[],[],[],[]];
+ for(const r of rows){
+  if(kind.value&&kind.value!==r.table&&kind.value!==r.kind)continue;
+  if(level.value==='no-en'?r.en:level.value==='缺简中'?r.zh:
+     level.value==='reviewed'?!r.reviewed:level.value==='pending'?!r.pending:
+     level.value&&level.value!==r.status)continue;
+  const exact=r.terms.includes(q)||num===r.id;
+  if(!q||exact||r.terms.some(x=>x.includes(q)))groups[exact?(r.table==='project'?0:1):2].push(r)
+  else if((r.status==='有分歧'||r.note?.startsWith('旧译'))&&norm(r.note).includes(q))groups[3].push(r)
+ }
+ found=groups.flat();start=0;$('#results').replaceChildren();
+ $('#count').textContent=found.length?'找到 '+found.length+' 条记录（含符合条件的项目裁定）':'未找到。请确认类别或检查原书拼写。';
+ show()
+}
+field.oninput=kind.onchange=level.onchange=search;more.onclick=show;search()
+</script></html>

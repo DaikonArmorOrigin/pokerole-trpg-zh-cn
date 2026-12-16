@@ -1,0 +1,939 @@
+id,en,zh,zh_hant,ja,status,source
+1,Pound,拍击,拍擊,はたく,双源一致,PokeAPI PKHeX
+2,Karate Chop,空手劈,空手劈,からてチョップ,双源一致,PokeAPI PKHeX
+3,Double Slap,连环巴掌,連環巴掌,おうふくビンタ,双源一致,PokeAPI PKHeX
+4,Comet Punch,连续拳,連續拳,れんぞくパンチ,双源一致,PokeAPI PKHeX
+5,Mega Punch,百万吨重拳,百萬噸重拳,メガトンパンチ,双源一致,PokeAPI PKHeX
+6,Pay Day,聚宝功,聚寶功,ネコにこばん,双源一致,PokeAPI PKHeX
+7,Fire Punch,火焰拳,火焰拳,ほのおのパンチ,双源一致,PokeAPI PKHeX
+8,Ice Punch,冰冻拳,冰凍拳,れいとうパンチ,双源一致,PokeAPI PKHeX
+9,Thunder Punch,雷电拳,雷電拳,かみなりパンチ,双源一致,PokeAPI PKHeX
+10,Scratch,抓,抓,ひっかく,双源一致,PokeAPI PKHeX
+11,Vise Grip,夹住,夾住,はさむ,双源一致,PokeAPI PKHeX
+12,Guillotine,极落钳,斷頭鉗,ハサミギロチン,双源一致,PokeAPI PKHeX
+13,Razor Wind,旋风刀,旋風刀,かまいたち,双源一致,PokeAPI PKHeX
+14,Swords Dance,剑舞,劍舞,つるぎのまい,双源一致,PokeAPI PKHeX
+15,Cut,居合劈,居合斬,いあいぎり,双源一致,PokeAPI PKHeX
+16,Gust,起风,起風,かぜおこし,双源一致,PokeAPI PKHeX
+17,Wing Attack,翅膀攻击,翅膀攻擊,つばさでうつ,双源一致,PokeAPI PKHeX
+18,Whirlwind,吹飞,吹飛,ふきとばし,双源一致,PokeAPI PKHeX
+19,Fly,飞翔,飛翔,そらをとぶ,双源一致,PokeAPI PKHeX
+20,Bind,绑紧,綁緊,しめつける,双源一致,PokeAPI PKHeX
+21,Slam,摔打,摔打,たたきつける,双源一致,PokeAPI PKHeX
+22,Vine Whip,藤鞭,藤鞭,つるのムチ,双源一致,PokeAPI PKHeX
+23,Stomp,踩踏,踩踏,ふみつけ,双源一致,PokeAPI PKHeX
+24,Double Kick,二连踢,二連踢,にどげり,双源一致,PokeAPI PKHeX
+25,Mega Kick,百万吨重踢,百萬噸重踢,メガトンキック,双源一致,PokeAPI PKHeX
+26,Jump Kick,飞踢,飛踢,とびげり,双源一致,PokeAPI PKHeX
+27,Rolling Kick,回旋踢,迴旋踢,まわしげり,双源一致,PokeAPI PKHeX
+28,Sand Attack,泼沙,潑沙,すなかけ,双源一致,PokeAPI PKHeX
+29,Headbutt,头锤,頭錘,ずつき,双源一致,PokeAPI PKHeX
+30,Horn Attack,角撞,角撞,つのでつく,双源一致,PokeAPI PKHeX
+31,Fury Attack,乱击,亂擊,みだれづき,双源一致,PokeAPI PKHeX
+32,Horn Drill,角钻,角鑽,つのドリル,双源一致,PokeAPI PKHeX
+33,Tackle,撞击,撞擊,たいあたり,双源一致,PokeAPI PKHeX
+34,Body Slam,泰山压顶,泰山壓頂,のしかかり,双源一致,PokeAPI PKHeX
+35,Wrap,紧束,緊束,まきつく,双源一致,PokeAPI PKHeX
+36,Take Down,猛撞,猛撞,とっしん,双源一致,PokeAPI PKHeX
+37,Thrash,大闹一番,大鬧一番,あばれる,双源一致,PokeAPI PKHeX
+38,Double-Edge,舍身冲撞,捨身衝撞,すてみタックル,双源一致,PokeAPI PKHeX
+39,Tail Whip,摇尾巴,搖尾巴,しっぽをふる,双源一致,PokeAPI PKHeX
+40,Poison Sting,毒针,毒針,どくばり,双源一致,PokeAPI PKHeX
+41,Twineedle,双针,雙針,ダブルニードル,双源一致,PokeAPI PKHeX
+42,Pin Missile,飞弹针,飛彈針,ミサイルばり,双源一致,PokeAPI PKHeX
+43,Leer,瞪眼,瞪眼,にらみつける,双源一致,PokeAPI PKHeX
+44,Bite,咬住,咬住,かみつく,双源一致,PokeAPI PKHeX
+45,Growl,叫声,叫聲,なきごえ,双源一致,PokeAPI PKHeX
+46,Roar,吼叫,吼叫,ほえる,双源一致,PokeAPI PKHeX
+47,Sing,唱歌,唱歌,うたう,双源一致,PokeAPI PKHeX
+48,Supersonic,超音波,超音波,ちょうおんぱ,双源一致,PokeAPI PKHeX
+49,Sonic Boom,音爆,音爆,ソニックブーム,双源一致,PokeAPI PKHeX
+50,Disable,定身法,定身法,かなしばり,双源一致,PokeAPI PKHeX
+51,Acid,溶解液,溶解液,ようかいえき,双源一致,PokeAPI PKHeX
+52,Ember,火花,火花,ひのこ,双源一致,PokeAPI PKHeX
+53,Flamethrower,喷射火焰,噴射火焰,かえんほうしゃ,双源一致,PokeAPI PKHeX
+54,Mist,白雾,白霧,しろいきり,双源一致,PokeAPI PKHeX
+55,Water Gun,水枪,水槍,みずでっぽう,双源一致,PokeAPI PKHeX
+56,Hydro Pump,水炮,水炮,ハイドロポンプ,双源一致,PokeAPI PKHeX
+57,Surf,冲浪,衝浪,なみのり,双源一致,PokeAPI PKHeX
+58,Ice Beam,冰冻光束,冰凍光束,れいとうビーム,双源一致,PokeAPI PKHeX
+59,Blizzard,暴风雪,暴風雪,ふぶき,双源一致,PokeAPI PKHeX
+60,Psybeam,幻象光线,幻象光線,サイケこうせん,双源一致,PokeAPI PKHeX
+61,Bubble Beam,泡沫光线,泡沫光線,バブルこうせん,双源一致,PokeAPI PKHeX
+62,Aurora Beam,极光束,極光束,オーロラビーム,双源一致,PokeAPI PKHeX
+63,Hyper Beam,破坏光线,破壞光線,はかいこうせん,双源一致,PokeAPI PKHeX
+64,Peck,啄,啄,つつく,双源一致,PokeAPI PKHeX
+65,Drill Peck,啄钻,啄鑽,ドリルくちばし,双源一致,PokeAPI PKHeX
+66,Submission,深渊翻滚,地獄翻滾,じごくぐるま,双源一致,PokeAPI PKHeX
+67,Low Kick,踢倒,踢倒,けたぐり,双源一致,PokeAPI PKHeX
+68,Counter,双倍奉还,雙倍奉還,カウンター,双源一致,PokeAPI PKHeX
+69,Seismic Toss,地球上投,地球上投,ちきゅうなげ,双源一致,PokeAPI PKHeX
+70,Strength,怪力,怪力,かいりき,双源一致,PokeAPI PKHeX
+71,Absorb,吸取,吸取,すいとる,双源一致,PokeAPI PKHeX
+72,Mega Drain,超级吸取,超級吸取,メガドレイン,双源一致,PokeAPI PKHeX
+73,Leech Seed,寄生种子,寄生種子,やどりぎのタネ,双源一致,PokeAPI PKHeX
+74,Growth,生长,生長,せいちょう,双源一致,PokeAPI PKHeX
+75,Razor Leaf,飞叶快刀,飛葉快刀,はっぱカッター,双源一致,PokeAPI PKHeX
+76,Solar Beam,日光束,日光束,ソーラービーム,双源一致,PokeAPI PKHeX
+77,Poison Powder,毒粉,毒粉,どくのこな,双源一致,PokeAPI PKHeX
+78,Stun Spore,麻痹粉,麻痺粉,しびれごな,双源一致,PokeAPI PKHeX
+79,Sleep Powder,催眠粉,催眠粉,ねむりごな,双源一致,PokeAPI PKHeX
+80,Petal Dance,花瓣舞,花瓣舞,はなびらのまい,双源一致,PokeAPI PKHeX
+81,String Shot,吐丝,吐絲,いとをはく,双源一致,PokeAPI PKHeX
+82,Dragon Rage,龙之怒,龍之怒,りゅうのいかり,双源一致,PokeAPI PKHeX
+83,Fire Spin,火焰旋涡,火焰旋渦,ほのおのうず,双源一致,PokeAPI PKHeX
+84,Thunder Shock,电击,電擊,でんきショック,双源一致,PokeAPI PKHeX
+85,Thunderbolt,十万伏特,十萬伏特,１０まんボルト,双源一致,PokeAPI PKHeX
+86,Thunder Wave,电磁波,電磁波,でんじは,双源一致,PokeAPI PKHeX
+87,Thunder,打雷,打雷,かみなり,双源一致,PokeAPI PKHeX
+88,Rock Throw,落石,落石,いわおとし,双源一致,PokeAPI PKHeX
+89,Earthquake,地震,地震,じしん,双源一致,PokeAPI PKHeX
+90,Fissure,地裂,地裂,じわれ,双源一致,PokeAPI PKHeX
+91,Dig,挖洞,挖洞,あなをほる,双源一致,PokeAPI PKHeX
+92,Toxic,剧毒,劇毒,どくどく,双源一致,PokeAPI PKHeX
+93,Confusion,念力,念力,ねんりき,双源一致,PokeAPI PKHeX
+94,Psychic,精神强念,精神強念,サイコキネシス,双源一致,PokeAPI PKHeX
+95,Hypnosis,催眠术,催眠術,さいみんじゅつ,双源一致,PokeAPI PKHeX
+96,Meditate,瑜伽姿势,瑜伽姿勢,ヨガのポーズ,双源一致,PokeAPI PKHeX
+97,Agility,高速移动,高速移動,こうそくいどう,双源一致,PokeAPI PKHeX
+98,Quick Attack,电光一闪,電光一閃,でんこうせっか,双源一致,PokeAPI PKHeX
+99,Rage,愤怒,憤怒,いかり,双源一致,PokeAPI PKHeX
+100,Teleport,瞬间移动,瞬間移動,テレポート,双源一致,PokeAPI PKHeX
+101,Night Shade,黑夜魔影,黑夜魔影,ナイトヘッド,双源一致,PokeAPI PKHeX
+102,Mimic,模仿,模仿,ものまね,双源一致,PokeAPI PKHeX
+103,Screech,刺耳声,刺耳聲,いやなおと,双源一致,PokeAPI PKHeX
+104,Double Team,影子分身,影子分身,かげぶんしん,双源一致,PokeAPI PKHeX
+105,Recover,自我再生,自我再生,じこさいせい,双源一致,PokeAPI PKHeX
+106,Harden,变硬,變硬,かたくなる,双源一致,PokeAPI PKHeX
+107,Minimize,变小,變小,ちいさくなる,双源一致,PokeAPI PKHeX
+108,Smokescreen,烟幕,煙幕,えんまく,双源一致,PokeAPI PKHeX
+109,Confuse Ray,奇异之光,奇異之光,あやしいひかり,双源一致,PokeAPI PKHeX
+110,Withdraw,缩入壳中,縮入殼中,からにこもる,双源一致,PokeAPI PKHeX
+111,Defense Curl,变圆,變圓,まるくなる,双源一致,PokeAPI PKHeX
+112,Barrier,屏障,屏障,バリアー,双源一致,PokeAPI PKHeX
+113,Light Screen,光墙,光牆,ひかりのかべ,双源一致,PokeAPI PKHeX
+114,Haze,黑雾,黑霧,くろいきり,双源一致,PokeAPI PKHeX
+115,Reflect,反射壁,反射壁,リフレクター,双源一致,PokeAPI PKHeX
+116,Focus Energy,聚气,聚氣,きあいだめ,双源一致,PokeAPI PKHeX
+117,Bide,忍耐,忍耐,がまん,双源一致,PokeAPI PKHeX
+118,Metronome,挥指,揮指,ゆびをふる,双源一致,PokeAPI PKHeX
+119,Mirror Move,鹦鹉学舌,鸚鵡學舌,オウムがえし,百科对照,PokeAPI https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+120,Self-Destruct,玉石俱碎,自爆,じばく,双源一致,PokeAPI PKHeX
+121,Egg Bomb,炸蛋,炸蛋,タマゴばくだん,双源一致,PokeAPI PKHeX
+122,Lick,舌舔,舌舔,したでなめる,双源一致,PokeAPI PKHeX
+123,Smog,浊雾,濁霧,スモッグ,双源一致,PokeAPI PKHeX
+124,Sludge,污泥攻击,污泥攻擊,ヘドロこうげき,双源一致,PokeAPI PKHeX
+125,Bone Club,骨棒,骨棒,ホネこんぼう,双源一致,PokeAPI PKHeX
+126,Fire Blast,大字爆炎,大字爆炎,だいもんじ,双源一致,PokeAPI PKHeX
+127,Waterfall,攀瀑,攀瀑,たきのぼり,双源一致,PokeAPI PKHeX
+128,Clamp,贝壳夹击,貝殼夾擊,からではさむ,双源一致,PokeAPI PKHeX
+129,Swift,高速星星,高速星星,スピードスター,双源一致,PokeAPI PKHeX
+130,Skull Bash,火箭头锤,火箭頭錘,ロケットずつき,双源一致,PokeAPI PKHeX
+131,Spike Cannon,尖刺加农炮,尖刺加農炮,とげキャノン,双源一致,PokeAPI PKHeX
+132,Constrict,缠绕,纏繞,からみつく,双源一致,PokeAPI PKHeX
+133,Amnesia,瞬间失忆,瞬間失憶,ドわすれ,双源一致,PokeAPI PKHeX
+134,Kinesis,折弯汤匙,折彎湯匙,スプーンまげ,双源一致,PokeAPI PKHeX
+135,Soft-Boiled,生蛋,生蛋,タマゴうみ,双源一致,PokeAPI PKHeX
+136,High Jump Kick,飞膝踢,飛膝踢,とびひざげり,双源一致,PokeAPI PKHeX
+137,Glare,大蛇瞪眼,大蛇瞪眼,へびにらみ,双源一致,PokeAPI PKHeX
+138,Dream Eater,食梦,食夢,ゆめくい,双源一致,PokeAPI PKHeX
+139,Poison Gas,毒瓦斯,毒瓦斯,どくガス,双源一致,PokeAPI PKHeX
+140,Barrage,投球,投球,たまなげ,双源一致,PokeAPI PKHeX
+141,Leech Life,汲取,吸血,きゅうけつ,双源一致,PokeAPI PKHeX
+142,Lovely Kiss,恶魔之吻,惡魔之吻,あくまのキッス,双源一致,PokeAPI PKHeX
+143,Sky Attack,神鸟猛击,神鳥猛擊,ゴッドバード,双源一致,PokeAPI PKHeX
+144,Transform,变身,變身,へんしん,双源一致,PokeAPI PKHeX
+145,Bubble,泡沫,泡沫,あわ,双源一致,PokeAPI PKHeX
+146,Dizzy Punch,迷昏拳,迷昏拳,ピヨピヨパンチ,双源一致,PokeAPI PKHeX
+147,Spore,蘑菇孢子,蘑菇孢子,キノコのほうし,双源一致,PokeAPI PKHeX
+148,Flash,闪光,閃光,フラッシュ,双源一致,PokeAPI PKHeX
+149,Psywave,精神波,精神波,サイコウェーブ,双源一致,PokeAPI PKHeX
+150,Splash,跃起,躍起,はねる,双源一致,PokeAPI PKHeX
+151,Acid Armor,溶化,溶化,とける,双源一致,PokeAPI PKHeX
+152,Crabhammer,蟹钳锤,蟹鉗錘,クラブハンマー,双源一致,PokeAPI PKHeX
+153,Explosion,大爆炸,大爆炸,だいばくはつ,双源一致,PokeAPI PKHeX
+154,Fury Swipes,乱抓,亂抓,みだれひっかき,百科对照,PokeAPI https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+155,Bonemerang,骨头回力镖,骨頭回力鏢,ホネブーメラン,双源一致,PokeAPI PKHeX
+156,Rest,睡觉,睡覺,ねむる,双源一致,PokeAPI PKHeX
+157,Rock Slide,岩崩,岩崩,いわなだれ,双源一致,PokeAPI PKHeX
+158,Hyper Fang,终结门牙,必殺門牙,ひっさつまえば,双源一致,PokeAPI PKHeX
+159,Sharpen,棱角化,稜角化,かくばる,双源一致,PokeAPI PKHeX
+160,Conversion,纹理,紋理,テクスチャー,双源一致,PokeAPI PKHeX
+161,Tri Attack,三重攻击,三重攻擊,トライアタック,双源一致,PokeAPI PKHeX
+162,Super Fang,愤怒门牙,憤怒門牙,いかりのまえば,双源一致,PokeAPI PKHeX
+163,Slash,劈开,劈開,きりさく,双源一致,PokeAPI PKHeX
+164,Substitute,替身,替身,みがわり,双源一致,PokeAPI PKHeX
+165,Struggle,挣扎,掙扎,わるあがき,双源一致,PokeAPI PKHeX
+166,Sketch,写生,寫生,スケッチ,双源一致,PokeAPI PKHeX
+167,Triple Kick,三连踢,三連踢,トリプルキック,双源一致,PokeAPI PKHeX
+168,Thief,小偷,小偷,どろぼう,双源一致,PokeAPI PKHeX
+169,Spider Web,蛛网,蛛網,クモのす,双源一致,PokeAPI PKHeX
+170,Mind Reader,心之眼,心之眼,こころのめ,双源一致,PokeAPI PKHeX
+171,Nightmare,恶梦,惡夢,あくむ,双源一致,PokeAPI PKHeX
+172,Flame Wheel,火焰轮,火焰輪,かえんぐるま,双源一致,PokeAPI PKHeX
+173,Snore,打鼾,打鼾,いびき,双源一致,PokeAPI PKHeX
+174,Curse,咒术,詛咒,のろい,双源一致,PokeAPI PKHeX
+175,Flail,抓狂,抓狂,じたばた,双源一致,PokeAPI PKHeX
+176,Conversion 2,纹理２,紋理２,テクスチャー２,双源一致,PokeAPI PKHeX
+177,Aeroblast,气旋攻击,氣旋攻擊,エアロブラスト,双源一致,PokeAPI PKHeX
+178,Cotton Spore,棉孢子,棉孢子,わたほうし,双源一致,PokeAPI PKHeX
+179,Reversal,绝处逢生,起死回生,きしかいせい,双源一致,PokeAPI PKHeX
+180,Spite,怨恨,怨恨,うらみ,双源一致,PokeAPI PKHeX
+181,Powder Snow,细雪,細雪,こなゆき,双源一致,PokeAPI PKHeX
+182,Protect,守住,守住,まもる,双源一致,PokeAPI PKHeX
+183,Mach Punch,音速拳,音速拳,マッハパンチ,双源一致,PokeAPI PKHeX
+184,Scary Face,可怕面孔,鬼面,こわいかお,双源一致,PokeAPI PKHeX
+185,Feint Attack,出奇一击,出奇一擊,だましうち,双源一致,PokeAPI PKHeX
+186,Sweet Kiss,天使之吻,天使之吻,てんしのキッス,双源一致,PokeAPI PKHeX
+187,Belly Drum,腹鼓,腹鼓,はらだいこ,双源一致,PokeAPI PKHeX
+188,Sludge Bomb,污泥炸弹,污泥炸彈,ヘドロばくだん,双源一致,PokeAPI PKHeX
+189,Mud-Slap,掷泥,擲泥,どろかけ,双源一致,PokeAPI PKHeX
+190,Octazooka,章鱼桶炮,章魚桶炮,オクタンほう,双源一致,PokeAPI PKHeX
+191,Spikes,撒菱,撒菱,まきびし,双源一致,PokeAPI PKHeX
+192,Zap Cannon,电磁炮,電磁炮,でんじほう,双源一致,PokeAPI PKHeX
+193,Foresight,识破,識破,みやぶる,双源一致,PokeAPI PKHeX
+194,Destiny Bond,同命,同命,みちづれ,双源一致,PokeAPI PKHeX
+195,Perish Song,终焉之歌,滅亡之歌,ほろびのうた,双源一致,PokeAPI PKHeX
+196,Icy Wind,冰冻之风,冰凍之風,こごえるかぜ,双源一致,PokeAPI PKHeX
+197,Detect,看穿,看穿,みきり,双源一致,PokeAPI PKHeX
+198,Bone Rush,骨棒乱打,骨棒亂打,ボーンラッシュ,双源一致,PokeAPI PKHeX
+199,Lock-On,锁定,鎖定,ロックオン,双源一致,PokeAPI PKHeX
+200,Outrage,逆鳞,逆鱗,げきりん,双源一致,PokeAPI PKHeX
+201,Sandstorm,沙暴,沙暴,すなあらし,双源一致,PokeAPI PKHeX
+202,Giga Drain,终极吸取,終極吸取,ギガドレイン,双源一致,PokeAPI PKHeX
+203,Endure,挺住,挺住,こらえる,双源一致,PokeAPI PKHeX
+204,Charm,撒娇,撒嬌,あまえる,双源一致,PokeAPI PKHeX
+205,Rollout,滚动,滾動,ころがる,双源一致,PokeAPI PKHeX
+206,False Swipe,点到为止,點到為止,みねうち,双源一致,PokeAPI PKHeX
+207,Swagger,虚张声势,虛張聲勢,いばる,双源一致,PokeAPI PKHeX
+208,Milk Drink,喝牛奶,喝牛奶,ミルクのみ,双源一致,PokeAPI PKHeX
+209,Spark,电光,電光,スパーク,双源一致,PokeAPI PKHeX
+210,Fury Cutter,连斩,連斬,れんぞくぎり,双源一致,PokeAPI PKHeX
+211,Steel Wing,钢翼,鋼翼,はがねのつばさ,双源一致,PokeAPI PKHeX
+212,Mean Look,黑色目光,黑色目光,くろいまなざし,双源一致,PokeAPI PKHeX
+213,Attract,迷人,迷人,メロメロ,双源一致,PokeAPI PKHeX
+214,Sleep Talk,梦话,夢話,ねごと,双源一致,PokeAPI PKHeX
+215,Heal Bell,治愈铃声,治癒鈴聲,いやしのすず,双源一致,PokeAPI PKHeX
+216,Return,报恩,報恩,おんがえし,双源一致,PokeAPI PKHeX
+217,Present,礼物,禮物,プレゼント,双源一致,PokeAPI PKHeX
+218,Frustration,迁怒,遷怒,やつあたり,双源一致,PokeAPI PKHeX
+219,Safeguard,神秘守护,神秘守護,しんぴのまもり,双源一致,PokeAPI PKHeX
+220,Pain Split,分担痛楚,分擔痛楚,いたみわけ,双源一致,PokeAPI PKHeX
+221,Sacred Fire,神圣之火,神聖之火,せいなるほのお,双源一致,PokeAPI PKHeX
+222,Magnitude,震级,震級,マグニチュード,双源一致,PokeAPI PKHeX
+223,Dynamic Punch,爆裂拳,爆裂拳,ばくれつパンチ,双源一致,PokeAPI PKHeX
+224,Megahorn,超级角击,超級角擊,メガホーン,双源一致,PokeAPI PKHeX
+225,Dragon Breath,龙息,龍息,りゅうのいぶき,双源一致,PokeAPI PKHeX
+226,Baton Pass,接棒,接棒,バトンタッチ,双源一致,PokeAPI PKHeX
+227,Encore,再来一次,再來一次,アンコール,双源一致,PokeAPI PKHeX
+228,Pursuit,追打,追打,おいうち,双源一致,PokeAPI PKHeX
+229,Rapid Spin,高速旋转,高速旋轉,こうそくスピン,双源一致,PokeAPI PKHeX
+230,Sweet Scent,甜甜香气,甜甜香氣,あまいかおり,双源一致,PokeAPI PKHeX
+231,Iron Tail,铁尾,鐵尾,アイアンテール,双源一致,PokeAPI PKHeX
+232,Metal Claw,金属爪,金屬爪,メタルクロー,双源一致,PokeAPI PKHeX
+233,Vital Throw,借力摔,借力摔,あてみなげ,双源一致,PokeAPI PKHeX
+234,Morning Sun,晨光,晨光,あさのひざし,百科对照,PokeAPI https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+235,Synthesis,光合作用,光合作用,こうごうせい,双源一致,PokeAPI PKHeX
+236,Moonlight,月光,月光,つきのひかり,双源一致,PokeAPI PKHeX
+237,Hidden Power,觉醒力量,覺醒力量,めざめるパワー,双源一致,PokeAPI PKHeX
+238,Cross Chop,十字劈,十字劈,クロスチョップ,双源一致,PokeAPI PKHeX
+239,Twister,龙卷风,龍捲風,たつまき,双源一致,PokeAPI PKHeX
+240,Rain Dance,求雨,求雨,あまごい,双源一致,PokeAPI PKHeX
+241,Sunny Day,大晴天,大晴天,にほんばれ,双源一致,PokeAPI PKHeX
+242,Crunch,咬碎,咬碎,かみくだく,双源一致,PokeAPI PKHeX
+243,Mirror Coat,镜面反射,鏡面反射,ミラーコート,百科对照,PokeAPI https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+244,Psych Up,自我暗示,自我暗示,じこあんじ,双源一致,PokeAPI PKHeX
+245,Extreme Speed,神速,神速,しんそく,双源一致,PokeAPI PKHeX
+246,Ancient Power,原始之力,原始之力,げんしのちから,双源一致,PokeAPI PKHeX
+247,Shadow Ball,暗影球,暗影球,シャドーボール,双源一致,PokeAPI PKHeX
+248,Future Sight,预知未来,預知未來,みらいよち,双源一致,PokeAPI PKHeX
+249,Rock Smash,碎岩,碎岩,いわくだき,双源一致,PokeAPI PKHeX
+250,Whirlpool,潮旋,潮旋,うずしお,双源一致,PokeAPI PKHeX
+251,Beat Up,围攻,圍攻,ふくろだたき,双源一致,PokeAPI PKHeX
+252,Fake Out,击掌奇袭,擊掌奇襲,ねこだまし,双源一致,PokeAPI PKHeX
+253,Uproar,吵闹,吵鬧,さわぐ,双源一致,PokeAPI PKHeX
+254,Stockpile,蓄力,蓄力,たくわえる,双源一致,PokeAPI PKHeX
+255,Spit Up,喷出,噴出,はきだす,双源一致,PokeAPI PKHeX
+256,Swallow,吞下,吞下,のみこむ,双源一致,PokeAPI PKHeX
+257,Heat Wave,热风,熱風,ねっぷう,双源一致,PokeAPI PKHeX
+258,Hail,冰雹,冰雹,あられ,双源一致,PokeAPI PKHeX
+259,Torment,无理取闹,無理取鬧,いちゃもん,双源一致,PokeAPI PKHeX
+260,Flatter,吹捧,吹捧,おだてる,双源一致,PokeAPI PKHeX
+261,Will-O-Wisp,磷火,鬼火,おにび,双源一致,PokeAPI PKHeX
+262,Memento,临别礼物,臨別禮物,おきみやげ,双源一致,PokeAPI PKHeX
+263,Facade,硬撑,硬撐,からげんき,双源一致,PokeAPI PKHeX
+264,Focus Punch,真气拳,真氣拳,きあいパンチ,双源一致,PokeAPI PKHeX
+265,Smelling Salts,清醒,清醒,きつけ,双源一致,PokeAPI PKHeX
+266,Follow Me,看我嘛,看我嘛,このゆびとまれ,双源一致,PokeAPI PKHeX
+267,Nature Power,自然之力,自然之力,しぜんのちから,双源一致,PokeAPI PKHeX
+268,Charge,充电,充電,じゅうでん,双源一致,PokeAPI PKHeX
+269,Taunt,挑衅,挑釁,ちょうはつ,双源一致,PokeAPI PKHeX
+270,Helping Hand,帮助,幫助,てだすけ,双源一致,PokeAPI PKHeX
+271,Trick,戏法,戲法,トリック,双源一致,PokeAPI PKHeX
+272,Role Play,扮演,扮演,なりきり,双源一致,PokeAPI PKHeX
+273,Wish,祈愿,祈願,ねがいごと,双源一致,PokeAPI PKHeX
+274,Assist,借助,借助,ねこのて,双源一致,PokeAPI PKHeX
+275,Ingrain,扎根,扎根,ねをはる,双源一致,PokeAPI PKHeX
+276,Superpower,蛮力,蠻力,ばかぢから,双源一致,PokeAPI PKHeX
+277,Magic Coat,魔法反射,魔法反射,マジックコート,双源一致,PokeAPI PKHeX
+278,Recycle,回收利用,回收利用,リサイクル,双源一致,PokeAPI PKHeX
+279,Revenge,报复,報復,リベンジ,双源一致,PokeAPI PKHeX
+280,Brick Break,劈瓦,劈瓦,かわらわり,双源一致,PokeAPI PKHeX
+281,Yawn,哈欠,哈欠,あくび,双源一致,PokeAPI PKHeX
+282,Knock Off,拍落,拍落,はたきおとす,双源一致,PokeAPI PKHeX
+283,Endeavor,蛮干,蠻幹,がむしゃら,双源一致,PokeAPI PKHeX
+284,Eruption,喷火,噴火,ふんか,双源一致,PokeAPI PKHeX
+285,Skill Swap,特性互换,特性互換,スキルスワップ,双源一致,PokeAPI PKHeX
+286,Imprison,封印,封印,ふういん,双源一致,PokeAPI PKHeX
+287,Refresh,焕然一新,煥然一新,リフレッシュ,双源一致,PokeAPI PKHeX
+288,Grudge,怨念,怨念,おんねん,双源一致,PokeAPI PKHeX
+289,Snatch,化为己用,搶奪,よこどり,双源一致,PokeAPI PKHeX
+290,Secret Power,秘密之力,秘密之力,ひみつのちから,双源一致,PokeAPI PKHeX
+291,Dive,潜水,潛水,ダイビング,双源一致,PokeAPI PKHeX
+292,Arm Thrust,猛推,猛推,つっぱり,双源一致,PokeAPI PKHeX
+293,Camouflage,保护色,保護色,ほごしょく,双源一致,PokeAPI PKHeX
+294,Tail Glow,萤火,螢火,ほたるび,双源一致,PokeAPI PKHeX
+295,Luster Purge,洁净光芒,潔淨光芒,ラスターパージ,双源一致,PokeAPI PKHeX
+296,Mist Ball,薄雾球,薄霧球,ミストボール,双源一致,PokeAPI PKHeX
+297,Feather Dance,羽毛舞,羽毛舞,フェザーダンス,双源一致,PokeAPI PKHeX
+298,Teeter Dance,摇晃舞,搖晃舞,フラフラダンス,双源一致,PokeAPI PKHeX
+299,Blaze Kick,火焰踢,火焰踢,ブレイズキック,双源一致,PokeAPI PKHeX
+300,Mud Sport,玩泥巴,玩泥巴,どろあそび,双源一致,PokeAPI PKHeX
+301,Ice Ball,冰球,冰球,アイスボール,双源一致,PokeAPI PKHeX
+302,Needle Arm,尖刺臂,尖刺臂,ニードルアーム,双源一致,PokeAPI PKHeX
+303,Slack Off,偷懒,偷懶,なまける,双源一致,PokeAPI PKHeX
+304,Hyper Voice,巨声,巨聲,ハイパーボイス,双源一致,PokeAPI PKHeX
+305,Poison Fang,剧毒牙,劇毒牙,どくどくのキバ,双源一致,PokeAPI PKHeX
+306,Crush Claw,撕裂爪,撕裂爪,ブレイククロー,双源一致,PokeAPI PKHeX
+307,Blast Burn,爆炸烈焰,爆炸烈焰,ブラストバーン,双源一致,PokeAPI PKHeX
+308,Hydro Cannon,加农水炮,加農水炮,ハイドロカノン,双源一致,PokeAPI PKHeX
+309,Meteor Mash,彗星拳,彗星拳,コメットパンチ,双源一致,PokeAPI PKHeX
+310,Astonish,惊吓,驚嚇,おどろかす,双源一致,PokeAPI PKHeX
+311,Weather Ball,气象球,氣象球,ウェザーボール,双源一致,PokeAPI PKHeX
+312,Aromatherapy,芳香治疗,芳香治療,アロマセラピー,双源一致,PokeAPI PKHeX
+313,Fake Tears,假哭,假哭,うそなき,双源一致,PokeAPI PKHeX
+314,Air Cutter,空气利刃,空氣利刃,エアカッター,双源一致,PokeAPI PKHeX
+315,Overheat,过热,過熱,オーバーヒート,双源一致,PokeAPI PKHeX
+316,Odor Sleuth,气味侦测,氣味偵測,かぎわける,双源一致,PokeAPI PKHeX
+317,Rock Tomb,岩石封锁,岩石封鎖,がんせきふうじ,双源一致,PokeAPI PKHeX
+318,Silver Wind,银色旋风,銀色旋風,ぎんいろのかぜ,双源一致,PokeAPI PKHeX
+319,Metal Sound,金属音,金屬音,きんぞくおん,双源一致,PokeAPI PKHeX
+320,Grass Whistle,草笛,草笛,くさぶえ,双源一致,PokeAPI PKHeX
+321,Tickle,挠痒,搔癢,くすぐる,双源一致,PokeAPI PKHeX
+322,Cosmic Power,宇宙力量,宇宙力量,コスモパワー,双源一致,PokeAPI PKHeX
+323,Water Spout,喷水,噴水,しおふき,双源一致,PokeAPI PKHeX
+324,Signal Beam,信号光束,信號光束,シグナルビーム,双源一致,PokeAPI PKHeX
+325,Shadow Punch,暗影拳,暗影拳,シャドーパンチ,双源一致,PokeAPI PKHeX
+326,Extrasensory,神通力,神通力,じんつうりき,双源一致,PokeAPI PKHeX
+327,Sky Uppercut,冲天拳,衝天拳,スカイアッパー,双源一致,PokeAPI PKHeX
+328,Sand Tomb,流沙深渊,流沙地獄,すなじごく,双源一致,PokeAPI PKHeX
+329,Sheer Cold,绝对零度,絕對零度,ぜったいれいど,双源一致,PokeAPI PKHeX
+330,Muddy Water,浊流,濁流,だくりゅう,双源一致,PokeAPI PKHeX
+331,Bullet Seed,种子机关枪,種子機關槍,タネマシンガン,双源一致,PokeAPI PKHeX
+332,Aerial Ace,燕返,燕返,つばめがえし,双源一致,PokeAPI PKHeX
+333,Icicle Spear,冰锥,冰錐,つららばり,双源一致,PokeAPI PKHeX
+334,Iron Defense,铁壁,鐵壁,てっぺき,双源一致,PokeAPI PKHeX
+335,Block,挡路,擋路,とおせんぼう,双源一致,PokeAPI PKHeX
+336,Howl,长嚎,長嚎,とおぼえ,双源一致,PokeAPI PKHeX
+337,Dragon Claw,龙爪,龍爪,ドラゴンクロー,双源一致,PokeAPI PKHeX
+338,Frenzy Plant,疯狂植物,瘋狂植物,ハードプラント,双源一致,PokeAPI PKHeX
+339,Bulk Up,健美,健美,ビルドアップ,双源一致,PokeAPI PKHeX
+340,Bounce,弹跳,彈跳,とびはねる,双源一致,PokeAPI PKHeX
+341,Mud Shot,泥巴射击,泥巴射擊,マッドショット,双源一致,PokeAPI PKHeX
+342,Poison Tail,毒尾,毒尾,ポイズンテール,双源一致,PokeAPI PKHeX
+343,Covet,渴望,渴望,ほしがる,双源一致,PokeAPI PKHeX
+344,Volt Tackle,伏特攻击,伏特攻擊,ボルテッカー,双源一致,PokeAPI PKHeX
+345,Magical Leaf,魔法叶,魔法葉,マジカルリーフ,双源一致,PokeAPI PKHeX
+346,Water Sport,玩水,玩水,みずあそび,双源一致,PokeAPI PKHeX
+347,Calm Mind,冥想,冥想,めいそう,双源一致,PokeAPI PKHeX
+348,Leaf Blade,叶刃,葉刃,リーフブレード,双源一致,PokeAPI PKHeX
+349,Dragon Dance,龙之舞,龍之舞,りゅうのまい,双源一致,PokeAPI PKHeX
+350,Rock Blast,岩石爆击,岩石爆擊,ロックブラスト,双源一致,PokeAPI PKHeX
+351,Shock Wave,电击波,電擊波,でんげきは,双源一致,PokeAPI PKHeX
+352,Water Pulse,水之波动,水之波動,みずのはどう,双源一致,PokeAPI PKHeX
+353,Doom Desire,破灭之愿,破滅之願,はめつのねがい,双源一致,PokeAPI PKHeX
+354,Psycho Boost,精神突进,精神突進,サイコブースト,双源一致,PokeAPI PKHeX
+355,Roost,羽栖,羽棲,はねやすめ,双源一致,PokeAPI PKHeX
+356,Gravity,重力,重力,じゅうりょく,双源一致,PokeAPI PKHeX
+357,Miracle Eye,奇迹之眼,奇跡之眼,ミラクルアイ,双源一致,PokeAPI PKHeX
+358,Wake-Up Slap,唤醒巴掌,喚醒巴掌,めざましビンタ,双源一致,PokeAPI PKHeX
+359,Hammer Arm,臂锤,臂錘,アームハンマー,双源一致,PokeAPI PKHeX
+360,Gyro Ball,陀螺球,陀螺球,ジャイロボール,双源一致,PokeAPI PKHeX
+361,Healing Wish,治愈之愿,治癒之願,いやしのねがい,双源一致,PokeAPI PKHeX
+362,Brine,盐水,鹽水,しおみず,双源一致,PokeAPI PKHeX
+363,Natural Gift,自然之恩,自然之恩,しぜんのめぐみ,双源一致,PokeAPI PKHeX
+364,Feint,佯攻,佯攻,フェイント,双源一致,PokeAPI PKHeX
+365,Pluck,啄食,啄食,ついばむ,双源一致,PokeAPI PKHeX
+366,Tailwind,顺风,順風,おいかぜ,双源一致,PokeAPI PKHeX
+367,Acupressure,点穴,點穴,つぼをつく,双源一致,PokeAPI PKHeX
+368,Metal Burst,金属爆炸,金屬爆炸,メタルバースト,双源一致,PokeAPI PKHeX
+369,U-turn,急速折返,急速折返,とんぼがえり,双源一致,PokeAPI PKHeX
+370,Close Combat,近身战,近身戰,インファイト,双源一致,PokeAPI PKHeX
+371,Payback,以牙还牙,以牙還牙,しっぺがえし,双源一致,PokeAPI PKHeX
+372,Assurance,恶意追击,惡意追擊,ダメおし,双源一致,PokeAPI PKHeX
+373,Embargo,查封,查封,さしおさえ,双源一致,PokeAPI PKHeX
+374,Fling,投掷,投擲,なげつける,双源一致,PokeAPI PKHeX
+375,Psycho Shift,精神转移,精神轉移,サイコシフト,双源一致,PokeAPI PKHeX
+376,Trump Card,王牌,王牌,きりふだ,双源一致,PokeAPI PKHeX
+377,Heal Block,回复封锁,回復封鎖,かいふくふうじ,双源一致,PokeAPI PKHeX
+378,Wring Out,绞紧,絞緊,しぼりとる,双源一致,PokeAPI PKHeX
+379,Power Trick,力量戏法,力量戲法,パワートリック,双源一致,PokeAPI PKHeX
+380,Gastro Acid,胃液,胃液,いえき,双源一致,PokeAPI PKHeX
+381,Lucky Chant,幸运咒语,幸運咒語,おまじない,双源一致,PokeAPI PKHeX
+382,Me First,抢先一步,搶先一步,さきどり,双源一致,PokeAPI PKHeX
+383,Copycat,仿效,仿效,まねっこ,双源一致,PokeAPI PKHeX
+384,Power Swap,力量互换,力量互換,パワースワップ,双源一致,PokeAPI PKHeX
+385,Guard Swap,防守互换,防守互換,ガードスワップ,双源一致,PokeAPI PKHeX
+386,Punishment,惩罚,懲罰,おしおき,双源一致,PokeAPI PKHeX
+387,Last Resort,珍藏,珍藏,とっておき,双源一致,PokeAPI PKHeX
+388,Worry Seed,烦恼种子,煩惱種子,なやみのタネ,双源一致,PokeAPI PKHeX
+389,Sucker Punch,突袭,突襲,ふいうち,双源一致,PokeAPI PKHeX
+390,Toxic Spikes,毒菱,毒菱,どくびし,双源一致,PokeAPI PKHeX
+391,Heart Swap,心灵互换,心靈互換,ハートスワップ,双源一致,PokeAPI PKHeX
+392,Aqua Ring,水流环,水流環,アクアリング,双源一致,PokeAPI PKHeX
+393,Magnet Rise,电磁飘浮,電磁飄浮,でんじふゆう,双源一致,PokeAPI PKHeX
+394,Flare Blitz,闪焰冲锋,閃焰衝鋒,フレアドライブ,双源一致,PokeAPI PKHeX
+395,Force Palm,发劲,發勁,はっけい,双源一致,PokeAPI PKHeX
+396,Aura Sphere,波导弹,波導彈,はどうだん,双源一致,PokeAPI PKHeX
+397,Rock Polish,岩石打磨,岩石打磨,ロックカット,双源一致,PokeAPI PKHeX
+398,Poison Jab,毒击,毒擊,どくづき,双源一致,PokeAPI PKHeX
+399,Dark Pulse,恶之波动,惡之波動,あくのはどう,双源一致,PokeAPI PKHeX
+400,Night Slash,暗袭要害,暗襲要害,つじぎり,双源一致,PokeAPI PKHeX
+401,Aqua Tail,水流尾,水流尾,アクアテール,双源一致,PokeAPI PKHeX
+402,Seed Bomb,种子炸弹,種子炸彈,タネばくだん,双源一致,PokeAPI PKHeX
+403,Air Slash,空气之刃,空氣斬,エアスラッシュ,百科对照,PokeAPI https://wiki.52poke.com/zh-hans/招式列表（在其他语言中）
+404,X-Scissor,十字剪,十字剪,シザークロス,双源一致,PokeAPI PKHeX
+405,Bug Buzz,虫鸣,蟲鳴,むしのさざめき,双源一致,PokeAPI PKHeX
+406,Dragon Pulse,龙之波动,龍之波動,りゅうのはどう,双源一致,PokeAPI PKHeX
+407,Dragon Rush,龙之俯冲,龍之俯衝,ドラゴンダイブ,双源一致,PokeAPI PKHeX
+408,Power Gem,力量宝石,力量寶石,パワージェム,双源一致,PokeAPI PKHeX
+409,Drain Punch,吸取拳,吸取拳,ドレインパンチ,双源一致,PokeAPI PKHeX
+410,Vacuum Wave,真空波,真空波,しんくうは,双源一致,PokeAPI PKHeX
+411,Focus Blast,真气弹,真氣彈,きあいだま,双源一致,PokeAPI PKHeX
+412,Energy Ball,能量球,能量球,エナジーボール,双源一致,PokeAPI PKHeX
+413,Brave Bird,勇鸟猛攻,勇鳥猛攻,ブレイブバード,双源一致,PokeAPI PKHeX
+414,Earth Power,大地之力,大地之力,だいちのちから,双源一致,PokeAPI PKHeX
+415,Switcheroo,掉包,掉包,すりかえ,双源一致,PokeAPI PKHeX
+416,Giga Impact,终极冲击,終極衝擊,ギガインパクト,双源一致,PokeAPI PKHeX
+417,Nasty Plot,诡计,詭計,わるだくみ,双源一致,PokeAPI PKHeX
+418,Bullet Punch,子弹拳,子彈拳,バレットパンチ,双源一致,PokeAPI PKHeX
+419,Avalanche,雪崩,雪崩,ゆきなだれ,双源一致,PokeAPI PKHeX
+420,Ice Shard,冰砾,冰礫,こおりのつぶて,双源一致,PokeAPI PKHeX
+421,Shadow Claw,暗影爪,暗影爪,シャドークロー,双源一致,PokeAPI PKHeX
+422,Thunder Fang,雷电牙,雷電牙,かみなりのキバ,双源一致,PokeAPI PKHeX
+423,Ice Fang,冰冻牙,冰凍牙,こおりのキバ,双源一致,PokeAPI PKHeX
+424,Fire Fang,火焰牙,火焰牙,ほのおのキバ,双源一致,PokeAPI PKHeX
+425,Shadow Sneak,影子偷袭,影子偷襲,かげうち,双源一致,PokeAPI PKHeX
+426,Mud Bomb,泥巴炸弹,泥巴炸彈,どろばくだん,双源一致,PokeAPI PKHeX
+427,Psycho Cut,精神利刃,精神利刃,サイコカッター,双源一致,PokeAPI PKHeX
+428,Zen Headbutt,意念头锤,意念頭錘,しねんのずつき,双源一致,PokeAPI PKHeX
+429,Mirror Shot,镜光射击,鏡光射擊,ミラーショット,双源一致,PokeAPI PKHeX
+430,Flash Cannon,加农光炮,加農光炮,ラスターカノン,双源一致,PokeAPI PKHeX
+431,Rock Climb,攀岩,攀岩,ロッククライム,双源一致,PokeAPI PKHeX
+432,Defog,清除浓雾,清除濃霧,きりばらい,双源一致,PokeAPI PKHeX
+433,Trick Room,戏法空间,戲法空間,トリックルーム,双源一致,PokeAPI PKHeX
+434,Draco Meteor,流星群,流星群,りゅうせいぐん,双源一致,PokeAPI PKHeX
+435,Discharge,放电,放電,ほうでん,双源一致,PokeAPI PKHeX
+436,Lava Plume,喷烟,噴煙,ふんえん,双源一致,PokeAPI PKHeX
+437,Leaf Storm,飞叶风暴,飛葉風暴,リーフストーム,双源一致,PokeAPI PKHeX
+438,Power Whip,强力鞭打,強力鞭打,パワーウィップ,双源一致,PokeAPI PKHeX
+439,Rock Wrecker,岩石炮,岩石炮,がんせきほう,双源一致,PokeAPI PKHeX
+440,Cross Poison,十字毒刃,十字毒刃,クロスポイズン,双源一致,PokeAPI PKHeX
+441,Gunk Shot,垃圾射击,垃圾射擊,ダストシュート,双源一致,PokeAPI PKHeX
+442,Iron Head,铁头,鐵頭,アイアンヘッド,双源一致,PokeAPI PKHeX
+443,Magnet Bomb,磁铁炸弹,磁鐵炸彈,マグネットボム,双源一致,PokeAPI PKHeX
+444,Stone Edge,尖石攻击,尖石攻擊,ストーンエッジ,双源一致,PokeAPI PKHeX
+445,Captivate,诱惑,誘惑,ゆうわく,双源一致,PokeAPI PKHeX
+446,Stealth Rock,隐形岩,隱形岩,ステルスロック,双源一致,PokeAPI PKHeX
+447,Grass Knot,打草结,打草結,くさむすび,双源一致,PokeAPI PKHeX
+448,Chatter,喋喋不休,喋喋不休,おしゃべり,双源一致,PokeAPI PKHeX
+449,Judgment,制裁光砾,制裁光礫,さばきのつぶて,双源一致,PokeAPI PKHeX
+450,Bug Bite,虫咬,蟲咬,むしくい,双源一致,PokeAPI PKHeX
+451,Charge Beam,充电光束,充電光束,チャージビーム,双源一致,PokeAPI PKHeX
+452,Wood Hammer,木槌,木槌,ウッドハンマー,双源一致,PokeAPI PKHeX
+453,Aqua Jet,水流喷射,水流噴射,アクアジェット,双源一致,PokeAPI PKHeX
+454,Attack Order,攻击指令,攻擊指令,こうげきしれい,双源一致,PokeAPI PKHeX
+455,Defend Order,防御指令,防禦指令,ぼうぎょしれい,双源一致,PokeAPI PKHeX
+456,Heal Order,回复指令,回復指令,かいふくしれい,双源一致,PokeAPI PKHeX
+457,Head Smash,双刃头锤,雙刃頭錘,もろはのずつき,双源一致,PokeAPI PKHeX
+458,Double Hit,二连击,二連擊,ダブルアタック,双源一致,PokeAPI PKHeX
+459,Roar of Time,时光咆哮,時光咆哮,ときのほうこう,双源一致,PokeAPI PKHeX
+460,Spacial Rend,亚空裂斩,亞空裂斬,あくうせつだん,双源一致,PokeAPI PKHeX
+461,Lunar Dance,新月舞,新月舞,みかづきのまい,双源一致,PokeAPI PKHeX
+462,Crush Grip,捏碎,捏碎,にぎりつぶす,双源一致,PokeAPI PKHeX
+463,Magma Storm,熔岩风暴,熔岩風暴,マグマストーム,双源一致,PokeAPI PKHeX
+464,Dark Void,暗黑洞,暗黑洞,ダークホール,双源一致,PokeAPI PKHeX
+465,Seed Flare,种子闪光,種子閃光,シードフレア,双源一致,PokeAPI PKHeX
+466,Ominous Wind,奇异之风,奇異之風,あやしいかぜ,双源一致,PokeAPI PKHeX
+467,Shadow Force,暗影潜袭,暗影潛襲,シャドーダイブ,双源一致,PokeAPI PKHeX
+468,Hone Claws,磨爪,磨爪,つめとぎ,双源一致,PokeAPI PKHeX
+469,Wide Guard,广域防守,廣域防守,ワイドガード,双源一致,PokeAPI PKHeX
+470,Guard Split,防守平分,防守平分,ガードシェア,双源一致,PokeAPI PKHeX
+471,Power Split,力量平分,力量平分,パワーシェア,双源一致,PokeAPI PKHeX
+472,Wonder Room,奇妙空间,奇妙空間,ワンダールーム,双源一致,PokeAPI PKHeX
+473,Psyshock,精神冲击,精神衝擊,サイコショック,双源一致,PokeAPI PKHeX
+474,Venoshock,毒液冲击,毒液衝擊,ベノムショック,双源一致,PokeAPI PKHeX
+475,Autotomize,身体轻量化,身體輕量化,ボディパージ,双源一致,PokeAPI PKHeX
+476,Rage Powder,愤怒粉,憤怒粉,いかりのこな,双源一致,PokeAPI PKHeX
+477,Telekinesis,意念移物,意念移物,テレキネシス,双源一致,PokeAPI PKHeX
+478,Magic Room,魔法空间,魔法空間,マジックルーム,双源一致,PokeAPI PKHeX
+479,Smack Down,击落,擊落,うちおとす,双源一致,PokeAPI PKHeX
+480,Storm Throw,山岚摔,山嵐摔,やまあらし,双源一致,PokeAPI PKHeX
+481,Flame Burst,烈焰溅射,烈焰濺射,はじけるほのお,双源一致,PokeAPI PKHeX
+482,Sludge Wave,污泥波,污泥波,ヘドロウェーブ,双源一致,PokeAPI PKHeX
+483,Quiver Dance,蝶舞,蝶舞,ちょうのまい,双源一致,PokeAPI PKHeX
+484,Heavy Slam,重磅冲撞,重磅衝撞,ヘビーボンバー,双源一致,PokeAPI PKHeX
+485,Synchronoise,同步干扰,同步干擾,シンクロノイズ,双源一致,PokeAPI PKHeX
+486,Electro Ball,电球,電球,エレキボール,双源一致,PokeAPI PKHeX
+487,Soak,浸水,浸水,みずびたし,双源一致,PokeAPI PKHeX
+488,Flame Charge,蓄能焰袭,蓄能焰襲,ニトロチャージ,双源一致,PokeAPI PKHeX
+489,Coil,盘蜷,盤蜷,とぐろをまく,双源一致,PokeAPI PKHeX
+490,Low Sweep,下盘踢,下盤踢,ローキック,双源一致,PokeAPI PKHeX
+491,Acid Spray,酸液炸弹,酸液炸彈,アシッドボム,双源一致,PokeAPI PKHeX
+492,Foul Play,移花接木,欺詐,イカサマ,双源一致,PokeAPI PKHeX
+493,Simple Beam,单纯光束,單純光束,シンプルビーム,双源一致,PokeAPI PKHeX
+494,Entrainment,找伙伴,找夥伴,なかまづくり,双源一致,PokeAPI PKHeX
+495,After You,您先请,您先請,おさきにどうぞ,双源一致,PokeAPI PKHeX
+496,Round,轮唱,輪唱,りんしょう,双源一致,PokeAPI PKHeX
+497,Echoed Voice,回声,回聲,エコーボイス,双源一致,PokeAPI PKHeX
+498,Chip Away,逐步击破,逐步擊破,なしくずし,双源一致,PokeAPI PKHeX
+499,Clear Smog,清除之烟,清除之煙,クリアスモッグ,双源一致,PokeAPI PKHeX
+500,Stored Power,辅助力量,輔助力量,アシストパワー,双源一致,PokeAPI PKHeX
+501,Quick Guard,快速防守,快速防守,ファストガード,双源一致,PokeAPI PKHeX
+502,Ally Switch,交换场地,交換場地,サイドチェンジ,双源一致,PokeAPI PKHeX
+503,Scald,热水,熱水,ねっとう,双源一致,PokeAPI PKHeX
+504,Shell Smash,破壳,破殼,からをやぶる,双源一致,PokeAPI PKHeX
+505,Heal Pulse,治愈波动,治癒波動,いやしのはどう,双源一致,PokeAPI PKHeX
+506,Hex,祸不单行,禍不單行,たたりめ,双源一致,PokeAPI PKHeX
+507,Sky Drop,自由落体,自由落體,フリーフォール,双源一致,PokeAPI PKHeX
+508,Shift Gear,换档,換檔,ギアチェンジ,双源一致,PokeAPI PKHeX
+509,Circle Throw,巴投,巴投,ともえなげ,双源一致,PokeAPI PKHeX
+510,Incinerate,烧净,燒盡,やきつくす,双源一致,PokeAPI PKHeX
+511,Quash,延后,延後,さきおくり,双源一致,PokeAPI PKHeX
+512,Acrobatics,杂技,雜技,アクロバット,双源一致,PokeAPI PKHeX
+513,Reflect Type,镜面属性,鏡面屬性,ミラータイプ,双源一致,PokeAPI PKHeX
+514,Retaliate,报仇,報仇,かたきうち,双源一致,PokeAPI PKHeX
+515,Final Gambit,搏命,搏命,いのちがけ,双源一致,PokeAPI PKHeX
+516,Bestow,传递礼物,傳遞禮物,ギフトパス,双源一致,PokeAPI PKHeX
+517,Inferno,烈火深渊,煉獄,れんごく,双源一致,PokeAPI PKHeX
+518,Water Pledge,水之誓约,水之誓約,みずのちかい,双源一致,PokeAPI PKHeX
+519,Fire Pledge,火之誓约,火之誓約,ほのおのちかい,双源一致,PokeAPI PKHeX
+520,Grass Pledge,草之誓约,草之誓約,くさのちかい,双源一致,PokeAPI PKHeX
+521,Volt Switch,伏特替换,伏特替換,ボルトチェンジ,双源一致,PokeAPI PKHeX
+522,Struggle Bug,虫之抵抗,蟲之抵抗,むしのていこう,双源一致,PokeAPI PKHeX
+523,Bulldoze,重踏,重踏,じならし,双源一致,PokeAPI PKHeX
+524,Frost Breath,冰息,冰息,こおりのいぶき,双源一致,PokeAPI PKHeX
+525,Dragon Tail,龙尾,龍尾,ドラゴンテール,双源一致,PokeAPI PKHeX
+526,Work Up,自我激励,自我激勵,ふるいたてる,双源一致,PokeAPI PKHeX
+527,Electroweb,电网,電網,エレキネット,双源一致,PokeAPI PKHeX
+528,Wild Charge,疯狂伏特,瘋狂伏特,ワイルドボルト,双源一致,PokeAPI PKHeX
+529,Drill Run,直冲钻,直衝鑽,ドリルライナー,双源一致,PokeAPI PKHeX
+530,Dual Chop,二连劈,二連劈,ダブルチョップ,双源一致,PokeAPI PKHeX
+531,Heart Stamp,爱心印章,愛心印章,ハートスタンプ,双源一致,PokeAPI PKHeX
+532,Horn Leech,木角,木角,ウッドホーン,双源一致,PokeAPI PKHeX
+533,Sacred Sword,圣剑,聖劍,せいなるつるぎ,双源一致,PokeAPI PKHeX
+534,Razor Shell,贝壳刃,貝殼刃,シェルブレード,双源一致,PokeAPI PKHeX
+535,Heat Crash,高温重压,高溫重壓,ヒートスタンプ,双源一致,PokeAPI PKHeX
+536,Leaf Tornado,青草搅拌器,青草攪拌器,グラスミキサー,双源一致,PokeAPI PKHeX
+537,Steamroller,疯狂滚压,瘋狂滾壓,ハードローラー,双源一致,PokeAPI PKHeX
+538,Cotton Guard,棉花防守,棉花防守,コットンガード,双源一致,PokeAPI PKHeX
+539,Night Daze,暗黑爆破,暗黑爆破,ナイトバースト,双源一致,PokeAPI PKHeX
+540,Psystrike,精神击破,精神擊破,サイコブレイク,双源一致,PokeAPI PKHeX
+541,Tail Slap,扫尾拍打,掃尾拍打,スイープビンタ,双源一致,PokeAPI PKHeX
+542,Hurricane,暴风,暴風,ぼうふう,双源一致,PokeAPI PKHeX
+543,Head Charge,爆炸头突击,爆炸頭突擊,アフロブレイク,双源一致,PokeAPI PKHeX
+544,Gear Grind,齿轮飞盘,齒輪飛盤,ギアソーサー,双源一致,PokeAPI PKHeX
+545,Searing Shot,火焰弹,火焰彈,かえんだん,双源一致,PokeAPI PKHeX
+546,Techno Blast,高科技光炮,高科技光炮,テクノバスター,双源一致,PokeAPI PKHeX
+547,Relic Song,古老之歌,古老之歌,いにしえのうた,双源一致,PokeAPI PKHeX
+548,Secret Sword,神秘之剑,神秘之劍,しんぴのつるぎ,双源一致,PokeAPI PKHeX
+549,Glaciate,冰封世界,冰封世界,こごえるせかい,双源一致,PokeAPI PKHeX
+550,Bolt Strike,雷击,雷擊,らいげき,双源一致,PokeAPI PKHeX
+551,Blue Flare,青焰,青焰,あおいほのお,双源一致,PokeAPI PKHeX
+552,Fiery Dance,火之舞,火之舞,ほのおのまい,双源一致,PokeAPI PKHeX
+553,Freeze Shock,冰冻伏特,冰凍伏特,フリーズボルト,双源一致,PokeAPI PKHeX
+554,Ice Burn,极寒冷焰,極寒冷焰,コールドフレア,双源一致,PokeAPI PKHeX
+555,Snarl,大声咆哮,大聲咆哮,バークアウト,双源一致,PokeAPI PKHeX
+556,Icicle Crash,冰柱坠击,冰柱墜擊,つららおとし,双源一致,PokeAPI PKHeX
+557,V-create,Ｖ热焰,Ｖ熱焰,Ｖジェネレート,双源一致,PokeAPI PKHeX
+558,Fusion Flare,交错火焰,交錯火焰,クロスフレイム,双源一致,PokeAPI PKHeX
+559,Fusion Bolt,交错闪电,交錯閃電,クロスサンダー,双源一致,PokeAPI PKHeX
+560,Flying Press,飞身重压,飛身重壓,フライングプレス,双源一致,PokeAPI PKHeX
+561,Mat Block,掀榻榻米,掀榻榻米,たたみがえし,双源一致,PokeAPI PKHeX
+562,Belch,打嗝,打嗝,ゲップ,双源一致,PokeAPI PKHeX
+563,Rototiller,耕地,耕地,たがやす,双源一致,PokeAPI PKHeX
+564,Sticky Web,黏黏网,黏黏網,ねばねばネット,双源一致,PokeAPI PKHeX
+565,Fell Stinger,致命针刺,致命針刺,とどめばり,双源一致,PokeAPI PKHeX
+566,Phantom Force,潜灵奇袭,潛靈奇襲,ゴーストダイブ,双源一致,PokeAPI PKHeX
+567,Trick-or-Treat,万圣夜,萬聖夜,ハロウィン,双源一致,PokeAPI PKHeX
+568,Noble Roar,战吼,戰吼,おたけび,双源一致,PokeAPI PKHeX
+569,Ion Deluge,等离子浴,等離子浴,プラズマシャワー,双源一致,PokeAPI PKHeX
+570,Parabolic Charge,抛物面充电,拋物面充電,パラボラチャージ,双源一致,PokeAPI PKHeX
+571,Forest’s Curse,森林咒术,森林詛咒,もりののろい,双源一致,PokeAPI PKHeX
+572,Petal Blizzard,落英缤纷,落英繽紛,はなふぶき,双源一致,PokeAPI PKHeX
+573,Freeze-Dry,冷冻干燥,冷凍乾燥,フリーズドライ,双源一致,PokeAPI PKHeX
+574,Disarming Voice,魅惑之声,魅惑之聲,チャームボイス,双源一致,PokeAPI PKHeX
+575,Parting Shot,抛下狠话,拋下狠話,すてゼリフ,双源一致,PokeAPI PKHeX
+576,Topsy-Turvy,颠倒,顛倒,ひっくりかえす,双源一致,PokeAPI PKHeX
+577,Draining Kiss,吸取之吻,吸取之吻,ドレインキッス,双源一致,PokeAPI PKHeX
+578,Crafty Shield,戏法防守,戲法防守,トリックガード,双源一致,PokeAPI PKHeX
+579,Flower Shield,鲜花防守,鮮花防守,フラワーガード,双源一致,PokeAPI PKHeX
+580,Grassy Terrain,青草场地,青草場地,グラスフィールド,双源一致,PokeAPI PKHeX
+581,Misty Terrain,薄雾场地,薄霧場地,ミストフィールド,双源一致,PokeAPI PKHeX
+582,Electrify,输电,輸電,そうでん,双源一致,PokeAPI PKHeX
+583,Play Rough,嬉闹,嬉鬧,じゃれつく,双源一致,PokeAPI PKHeX
+584,Fairy Wind,妖精之风,妖精之風,ようせいのかぜ,双源一致,PokeAPI PKHeX
+585,Moonblast,月亮之力,月亮之力,ムーンフォース,双源一致,PokeAPI PKHeX
+586,Boomburst,爆音波,爆音波,ばくおんぱ,双源一致,PokeAPI PKHeX
+587,Fairy Lock,妖精之锁,妖精之鎖,フェアリーロック,双源一致,PokeAPI PKHeX
+588,King’s Shield,王者盾牌,王者盾牌,キングシールド,双源一致,PokeAPI PKHeX
+589,Play Nice,和睦相处,和睦相處,なかよくする,双源一致,PokeAPI PKHeX
+590,Confide,密语,密語,ないしょばなし,双源一致,PokeAPI PKHeX
+591,Diamond Storm,钻石风暴,鑽石風暴,ダイヤストーム,双源一致,PokeAPI PKHeX
+592,Steam Eruption,蒸汽爆炸,蒸汽爆炸,スチームバースト,双源一致,PokeAPI PKHeX
+593,Hyperspace Hole,异次元洞,異次元洞,いじげんホール,双源一致,PokeAPI PKHeX
+594,Water Shuriken,飞水手里剑,飛水手裡劍,みずしゅりけん,双源一致,PokeAPI PKHeX
+595,Mystical Fire,魔法火焰,魔法火焰,マジカルフレイム,双源一致,PokeAPI PKHeX
+596,Spiky Shield,尖刺防守,尖刺防守,ニードルガード,双源一致,PokeAPI PKHeX
+597,Aromatic Mist,芳香薄雾,芳香薄霧,アロマミスト,双源一致,PokeAPI PKHeX
+598,Eerie Impulse,怪异电波,怪異電波,かいでんぱ,双源一致,PokeAPI PKHeX
+599,Venom Drench,毒液陷阱,毒液陷阱,ベノムトラップ,双源一致,PokeAPI PKHeX
+600,Powder,粉尘,粉塵,ふんじん,双源一致,PokeAPI PKHeX
+601,Geomancy,大地掌控,大地掌控,ジオコントロール,双源一致,PokeAPI PKHeX
+602,Magnetic Flux,磁场操控,磁場操控,じばそうさ,双源一致,PokeAPI PKHeX
+603,Happy Hour,欢乐时光,歡樂時光,ハッピータイム,双源一致,PokeAPI PKHeX
+604,Electric Terrain,电气场地,電氣場地,エレキフィールド,双源一致,PokeAPI PKHeX
+605,Dazzling Gleam,魔法闪耀,魔法閃耀,マジカルシャイン,双源一致,PokeAPI PKHeX
+606,Celebrate,庆祝,慶祝,おいわい,双源一致,PokeAPI PKHeX
+607,Hold Hands,牵手,牽手,てをつなぐ,双源一致,PokeAPI PKHeX
+608,Baby-Doll Eyes,圆瞳,圓瞳,つぶらなひとみ,双源一致,PokeAPI PKHeX
+609,Nuzzle,蹭蹭脸颊,蹭蹭臉頰,ほっぺすりすり,双源一致,PokeAPI PKHeX
+610,Hold Back,手下留情,手下留情,てかげん,双源一致,PokeAPI PKHeX
+611,Infestation,纠缠不休,死纏爛打,まとわりつく,双源一致,PokeAPI PKHeX
+612,Power-Up Punch,增强拳,增強拳,グロウパンチ,双源一致,PokeAPI PKHeX
+613,Oblivion Wing,归天之翼,死亡之翼,デスウイング,双源一致,PokeAPI PKHeX
+614,Thousand Arrows,千箭齐发,千箭齊發,サウザンアロー,双源一致,PokeAPI PKHeX
+615,Thousand Waves,千波激荡,千波激盪,サウザンウェーブ,双源一致,PokeAPI PKHeX
+616,Land’s Wrath,大地神力,大地神力,グランドフォース,双源一致,PokeAPI PKHeX
+617,Light of Ruin,破灭之光,破滅之光,はめつのひかり,双源一致,PokeAPI PKHeX
+618,Origin Pulse,根源波动,根源波動,こんげんのはどう,双源一致,PokeAPI PKHeX
+619,Precipice Blades,断崖之剑,斷崖之劍,だんがいのつるぎ,双源一致,PokeAPI PKHeX
+620,Dragon Ascent,画龙点睛,畫龍點睛,ガリョウテンセイ,双源一致,PokeAPI PKHeX
+621,Hyperspace Fury,异次元猛攻,異次元猛攻,いじげんラッシュ,双源一致,PokeAPI PKHeX
+622,Breakneck Blitz,究极无敌大冲撞,究極無敵大衝撞,ウルトラダッシュアタック,双源一致,PokeAPI PKHeX
+623,Breakneck Blitz,究极无敌大冲撞,究極無敵大衝撞,ウルトラダッシュアタック,双源一致,PokeAPI PKHeX
+624,All-Out Pummeling,全力无双激烈拳,全力無雙激烈拳,ぜんりょくむそうげきれつけん,双源一致,PokeAPI PKHeX
+625,All-Out Pummeling,全力无双激烈拳,全力無雙激烈拳,ぜんりょくむそうげきれつけん,双源一致,PokeAPI PKHeX
+626,Supersonic Skystrike,极速俯冲轰烈撞,極速俯衝轟烈撞,ファイナルダイブクラッシュ,双源一致,PokeAPI PKHeX
+627,Supersonic Skystrike,极速俯冲轰烈撞,極速俯衝轟烈撞,ファイナルダイブクラッシュ,双源一致,PokeAPI PKHeX
+628,Acid Downpour,强酸剧毒灭绝雨,強酸劇毒滅絕雨,アシッドポイズンデリート,双源一致,PokeAPI PKHeX
+629,Acid Downpour,强酸剧毒灭绝雨,強酸劇毒滅絕雨,アシッドポイズンデリート,双源一致,PokeAPI PKHeX
+630,Tectonic Rage,地隆啸天大终结,地隆嘯天大終結,ライジングランドオーバー,双源一致,PokeAPI PKHeX
+631,Tectonic Rage,地隆啸天大终结,地隆嘯天大終結,ライジングランドオーバー,双源一致,PokeAPI PKHeX
+632,Continental Crush,毁天灭地巨岩坠,毀天滅地巨岩墜,ワールズエンドフォール,双源一致,PokeAPI PKHeX
+633,Continental Crush,毁天灭地巨岩坠,毀天滅地巨岩墜,ワールズエンドフォール,双源一致,PokeAPI PKHeX
+634,Savage Spin-Out,绝对捕食回旋斩,絕對捕食迴旋斬,ぜったいほしょくかいてんざん,双源一致,PokeAPI PKHeX
+635,Savage Spin-Out,绝对捕食回旋斩,絕對捕食迴旋斬,ぜったいほしょくかいてんざん,双源一致,PokeAPI PKHeX
+636,Never-Ending Nightmare,无尽暗夜之诱惑,無盡暗夜之誘惑,むげんあんやへのいざない,双源一致,PokeAPI PKHeX
+637,Never-Ending Nightmare,无尽暗夜之诱惑,無盡暗夜之誘惑,むげんあんやへのいざない,双源一致,PokeAPI PKHeX
+638,Corkscrew Crash,超绝螺旋连击,超絕螺旋連擊,ちょうぜつらせんれんげき,双源一致,PokeAPI PKHeX
+639,Corkscrew Crash,超绝螺旋连击,超絕螺旋連擊,ちょうぜつらせんれんげき,双源一致,PokeAPI PKHeX
+640,Inferno Overdrive,超强极限爆焰弹,超強極限爆焰彈,ダイナミックフルフレイム,双源一致,PokeAPI PKHeX
+641,Inferno Overdrive,超强极限爆焰弹,超強極限爆焰彈,ダイナミックフルフレイム,双源一致,PokeAPI PKHeX
+642,Hydro Vortex,超级水流大漩涡,超級水流大漩渦,スーパーアクアトルネード,双源一致,PokeAPI PKHeX
+643,Hydro Vortex,超级水流大漩涡,超級水流大漩渦,スーパーアクアトルネード,双源一致,PokeAPI PKHeX
+644,Bloom Doom,绚烂缤纷花怒放,絢爛繽紛花怒放,ブルームシャインエクストラ,双源一致,PokeAPI PKHeX
+645,Bloom Doom,绚烂缤纷花怒放,絢爛繽紛花怒放,ブルームシャインエクストラ,双源一致,PokeAPI PKHeX
+646,Gigavolt Havoc,终极伏特狂雷闪,終極伏特狂雷閃,スパーキングギガボルト,双源一致,PokeAPI PKHeX
+647,Gigavolt Havoc,终极伏特狂雷闪,終極伏特狂雷閃,スパーキングギガボルト,双源一致,PokeAPI PKHeX
+648,Shattered Psyche,至高精神破坏波,至高精神破壞波,マキシマムサイブレイカー,双源一致,PokeAPI PKHeX
+649,Shattered Psyche,至高精神破坏波,至高精神破壞波,マキシマムサイブレイカー,双源一致,PokeAPI PKHeX
+650,Subzero Slammer,激狂大地万里冰,激狂大地萬里冰,レイジングジオフリーズ,双源一致,PokeAPI PKHeX
+651,Subzero Slammer,激狂大地万里冰,激狂大地萬里冰,レイジングジオフリーズ,双源一致,PokeAPI PKHeX
+652,Devastating Drake,究极巨龙震天地,究極巨龍震天地,アルティメットドラゴンバーン,双源一致,PokeAPI PKHeX
+653,Devastating Drake,究极巨龙震天地,究極巨龍震天地,アルティメットドラゴンバーン,双源一致,PokeAPI PKHeX
+654,Black Hole Eclipse,黑洞吞噬万物灭,黑洞吞噬萬物滅,ブラックホールイクリプス,双源一致,PokeAPI PKHeX
+655,Black Hole Eclipse,黑洞吞噬万物灭,黑洞吞噬萬物滅,ブラックホールイクリプス,双源一致,PokeAPI PKHeX
+656,Twinkle Tackle,可爱星星飞天撞,可愛星星飛天撞,ラブリースターインパクト,双源一致,PokeAPI PKHeX
+657,Twinkle Tackle,可爱星星飞天撞,可愛星星飛天撞,ラブリースターインパクト,双源一致,PokeAPI PKHeX
+658,Catastropika,皮卡皮卡必杀击,皮卡皮卡必殺擊,ひっさつのピカチュート,双源一致,PokeAPI PKHeX
+659,Shore Up,集沙,集沙,すなあつめ,双源一致,PokeAPI PKHeX
+660,First Impression,迎头一击,迎頭一擊,であいがしら,双源一致,PokeAPI PKHeX
+661,Baneful Bunker,碉堡,碉堡,トーチカ,双源一致,PokeAPI PKHeX
+662,Spirit Shackle,缝影,縫影,かげぬい,双源一致,PokeAPI PKHeX
+663,Darkest Lariat,ＤＤ金勾臂,ＤＤ金勾臂,ＤＤラリアット,双源一致,PokeAPI PKHeX
+664,Sparkling Aria,泡影的咏叹调,泡影的詠歎調,うたかたのアリア,双源一致,PokeAPI PKHeX
+665,Ice Hammer,冰锤,冰錘,アイスハンマー,双源一致,PokeAPI PKHeX
+666,Floral Healing,花疗,花療,フラワーヒール,双源一致,PokeAPI PKHeX
+667,High Horsepower,十万马力,十萬馬力,１０まんばりき,双源一致,PokeAPI PKHeX
+668,Strength Sap,吸取力量,吸取力量,ちからをすいとる,双源一致,PokeAPI PKHeX
+669,Solar Blade,日光刃,日光刃,ソーラーブレード,双源一致,PokeAPI PKHeX
+670,Leafage,树叶,樹葉,このは,双源一致,PokeAPI PKHeX
+671,Spotlight,聚光灯,聚光燈,スポットライト,双源一致,PokeAPI PKHeX
+672,Toxic Thread,毒丝,毒絲,どくのいと,双源一致,PokeAPI PKHeX
+673,Laser Focus,磨砺,磨礪,とぎすます,双源一致,PokeAPI PKHeX
+674,Gear Up,辅助齿轮,輔助齒輪,アシストギア,双源一致,PokeAPI PKHeX
+675,Throat Chop,深渊突刺,地獄突刺,じごくづき,双源一致,PokeAPI PKHeX
+676,Pollen Puff,花粉团,花粉團,かふんだんご,双源一致,PokeAPI PKHeX
+677,Anchor Shot,掷锚,擲錨,アンカーショット,双源一致,PokeAPI PKHeX
+678,Psychic Terrain,精神场地,精神場地,サイコフィールド,双源一致,PokeAPI PKHeX
+679,Lunge,猛扑,猛撲,とびかかる,双源一致,PokeAPI PKHeX
+680,Fire Lash,火焰鞭,火焰鞭,ほのおのムチ,双源一致,PokeAPI PKHeX
+681,Power Trip,嚣张,囂張,つけあがる,双源一致,PokeAPI PKHeX
+682,Burn Up,燃尽,燃盡,もえつきる,双源一致,PokeAPI PKHeX
+683,Speed Swap,速度互换,速度互換,スピードスワップ,双源一致,PokeAPI PKHeX
+684,Smart Strike,修长之角,修長之角,スマートホーン,双源一致,PokeAPI PKHeX
+685,Purify,净化,淨化,じょうか,双源一致,PokeAPI PKHeX
+686,Revelation Dance,觉醒之舞,覺醒之舞,めざめるダンス,双源一致,PokeAPI PKHeX
+687,Core Enforcer,核心惩罚者,核心懲罰者,コアパニッシャー,双源一致,PokeAPI PKHeX
+688,Trop Kick,热带踢,熱帶踢,トロピカルキック,双源一致,PokeAPI PKHeX
+689,Instruct,号令,號令,さいはい,双源一致,PokeAPI PKHeX
+690,Beak Blast,鸟嘴加农炮,鳥嘴加農炮,くちばしキャノン,双源一致,PokeAPI PKHeX
+691,Clanging Scales,鳞片噪音,鱗片噪音,スケイルノイズ,双源一致,PokeAPI PKHeX
+692,Dragon Hammer,龙锤,龍錘,ドラゴンハンマー,双源一致,PokeAPI PKHeX
+693,Brutal Swing,狂舞挥打,狂舞揮打,ぶんまわす,双源一致,PokeAPI PKHeX
+694,Aurora Veil,极光幕,極光幕,オーロラベール,双源一致,PokeAPI PKHeX
+695,Sinister Arrow Raid,遮天蔽日暗影箭,遮天蔽日暗影箭,シャドーアローズストライク,双源一致,PokeAPI PKHeX
+696,Malicious Moonsault,极恶飞跃粉碎击,極惡飛躍粉碎擊,ハイパーダーククラッシャー,双源一致,PokeAPI PKHeX
+697,Oceanic Operetta,海神庄严交响乐,海神莊嚴交響樂,わだつみのシンフォニア,双源一致,PokeAPI PKHeX
+698,Guardian of Alola,巨人卫士・阿罗拉,巨人衛士・阿羅拉,ガーディアン・デ・アローラ,双源一致,PokeAPI PKHeX
+699,Soul-Stealing 7-Star Strike,七星夺魂腿,七星奪魂腿,しちせいだっこんたい,双源一致,PokeAPI PKHeX
+700,Stoked Sparksurfer,驾雷驭电戏冲浪,駕雷馭電戲衝浪,ライトニングサーフライド,双源一致,PokeAPI PKHeX
+701,Pulverizing Pancake,认真起来大爆击,認真起來大爆擊,ほんきをだす　こうげき,双源一致,PokeAPI PKHeX
+702,Extreme Evoboost,九彩升华齐聚顶,九彩昇華齊聚頂,ナインエボルブースト,双源一致,PokeAPI PKHeX
+703,Genesis Supernova,起源超新星大爆炸,起源超新星大爆炸,オリジンズスーパーノヴァ,双源一致,PokeAPI PKHeX
+704,Shell Trap,陷阱甲壳,陷阱甲殼,トラップシェル,双源一致,PokeAPI PKHeX
+705,Fleur Cannon,花朵加农炮,花朵加農炮,フルールカノン,双源一致,PokeAPI PKHeX
+706,Psychic Fangs,精神之牙,精神之牙,サイコファング,双源一致,PokeAPI PKHeX
+707,Stomping Tantrum,跺脚,跺腳,じだんだ,双源一致,PokeAPI PKHeX
+708,Shadow Bone,暗影之骨,暗影之骨,シャドーボーン,双源一致,PokeAPI PKHeX
+709,Accelerock,冲岩,衝岩,アクセルロック,双源一致,PokeAPI PKHeX
+710,Liquidation,水流裂破,水流裂破,アクアブレイク,双源一致,PokeAPI PKHeX
+711,Prismatic Laser,棱镜镭射,稜鏡鐳射,プリズムレーザー,双源一致,PokeAPI PKHeX
+712,Spectral Thief,暗影偷盗,暗影偷盜,シャドースチール,双源一致,PokeAPI PKHeX
+713,Sunsteel Strike,流星闪冲,流星閃衝,メテオドライブ,双源一致,PokeAPI PKHeX
+714,Moongeist Beam,暗影之光,暗影之光,シャドーレイ,双源一致,PokeAPI PKHeX
+715,Tearful Look,泪眼汪汪,淚眼汪汪,なみだめ,双源一致,PokeAPI PKHeX
+716,Zing Zap,麻麻刺刺,麻麻刺刺,びりびりちくちく,双源一致,PokeAPI PKHeX
+717,Nature’s Madness,自然之怒,自然之怒,しぜんのいかり,双源一致,PokeAPI PKHeX
+718,Multi-Attack,多属性攻击,多屬性攻擊,マルチアタック,双源一致,PokeAPI PKHeX
+719,"10,000,000 Volt Thunderbolt",千万伏特,千萬伏特,１０００まんボルト,双源一致,PokeAPI PKHeX
+720,Mind Blown,惊爆大头,驚爆大頭,ビックリヘッド,双源一致,PokeAPI PKHeX
+721,Plasma Fists,等离子闪电拳,等離子閃電拳,プラズマフィスト,双源一致,PokeAPI PKHeX
+722,Photon Geyser,光子喷涌,光子噴湧,フォトンゲイザー,双源一致,PokeAPI PKHeX
+723,Light That Burns the Sky,焚天灭世炽光爆,焚天滅世熾光爆,てんこがすめつぼうのひかり,双源一致,PokeAPI PKHeX
+724,Searing Sunraze Smash,日光回旋下苍穹,日光迴旋下蒼穹,サンシャインスマッシャー,双源一致,PokeAPI PKHeX
+725,Menacing Moonraze Maelstrom,月华飞溅落灵霄,月華飛濺落靈霄,ムーンライトブラスター,双源一致,PokeAPI PKHeX
+726,Let’s Snuggle Forever,亲密无间大乱揍,親密無間大亂揍,ぽかぼかフレンドタイム,双源一致,PokeAPI PKHeX
+727,Splintered Stormshards,狼啸石牙飓风暴,狼嘯石牙颶風暴,ラジアルエッジストーム,双源一致,PokeAPI PKHeX
+728,Clangorous Soulblaze,炽魂热舞烈音爆,熾魂熱舞烈音爆,ブレイジングソウルビート,双源一致,PokeAPI PKHeX
+729,Zippy Zap,电电加速,電電加速,ばちばちアクセル,双源一致,PokeAPI PKHeX
+730,Splishy Splash,滔滔冲浪,滔滔衝浪,ざぶざぶサーフ,双源一致,PokeAPI PKHeX
+731,Floaty Fall,飘飘坠落,飄飄墜落,ふわふわフォール,双源一致,PokeAPI PKHeX
+732,Pika Papow,闪闪雷光,閃閃雷光,ピカピカサンダー,双源一致,PokeAPI PKHeX
+733,Bouncy Bubble,活活气泡,活活氣泡,いきいきバブル,双源一致,PokeAPI PKHeX
+734,Buzzy Buzz,麻麻电击,麻麻電擊,びりびりエレキ,双源一致,PokeAPI PKHeX
+735,Sizzly Slide,熊熊火爆,熊熊火爆,めらめらバーン,双源一致,PokeAPI PKHeX
+736,Glitzy Glow,哗哗气场,嘩嘩氣場,どばどばオーラ,双源一致,PokeAPI PKHeX
+737,Baddy Bad,坏坏领域,壞壞領域,わるわるゾーン,双源一致,PokeAPI PKHeX
+738,Sappy Seed,茁茁炸弹,茁茁轟炸,すくすくボンバー,双源一致,PokeAPI PKHeX
+739,Freezy Frost,冰冰霜冻,冰冰霜凍,こちこちフロスト,双源一致,PokeAPI PKHeX
+740,Sparkly Swirl,亮亮风暴,亮亮風暴,きらきらストーム,双源一致,PokeAPI PKHeX
+741,Veevee Volley,砰砰击破,砰砰擊破,ブイブイブレイク,双源一致,PokeAPI PKHeX
+742,Double Iron Bash,钢拳双击,鋼拳雙擊,ダブルパンツァー,双源一致,PokeAPI PKHeX
+743,Max Guard,极巨防壁,極巨防壁,ダイウォール,双源一致,PokeAPI PKHeX
+744,Dynamax Cannon,极巨炮,極巨炮,ダイマックスほう,双源一致,PokeAPI PKHeX
+745,Snipe Shot,狙击,狙擊,ねらいうち,双源一致,PokeAPI PKHeX
+746,Jaw Lock,紧咬不放,緊咬不放,くらいつく,双源一致,PokeAPI PKHeX
+747,Stuff Cheeks,大快朵颐,大快朵頤,ほおばる,双源一致,PokeAPI PKHeX
+748,No Retreat,背水一战,背水一戰,はいすいのじん,双源一致,PokeAPI PKHeX
+749,Tar Shot,沥青射击,瀝青射擊,タールショット,双源一致,PokeAPI PKHeX
+750,Magic Powder,魔法粉,魔法粉,まほうのこな,双源一致,PokeAPI PKHeX
+751,Dragon Darts,龙箭,龍箭,ドラゴンアロー,双源一致,PokeAPI PKHeX
+752,Teatime,茶会,茶會,おちゃかい,双源一致,PokeAPI PKHeX
+753,Octolock,蛸固,蛸固,たこがため,双源一致,PokeAPI PKHeX
+754,Bolt Beak,电喙,電喙,でんげきくちばし,双源一致,PokeAPI PKHeX
+755,Fishious Rend,鳃咬,鰓咬,エラがみ,双源一致,PokeAPI PKHeX
+756,Court Change,换场,換場,コートチェンジ,双源一致,PokeAPI PKHeX
+757,Max Flare,极巨火爆,極巨火爆,ダイバーン,双源一致,PokeAPI PKHeX
+758,Max Flutterby,极巨虫蛊,極巨蟲蠱,ダイワーム,双源一致,PokeAPI PKHeX
+759,Max Lightning,极巨闪电,極巨閃電,ダイサンダー,双源一致,PokeAPI PKHeX
+760,Max Strike,极巨攻击,極巨攻擊,ダイアタック,双源一致,PokeAPI PKHeX
+761,Max Knuckle,极巨拳斗,極巨拳鬥,ダイナックル,双源一致,PokeAPI PKHeX
+762,Max Phantasm,极巨幽魂,極巨幽魂,ダイホロウ,双源一致,PokeAPI PKHeX
+763,Max Hailstorm,极巨寒冰,極巨寒冰,ダイアイス,双源一致,PokeAPI PKHeX
+764,Max Ooze,极巨酸毒,極巨酸毒,ダイアシッド,双源一致,PokeAPI PKHeX
+765,Max Geyser,极巨水流,極巨水流,ダイストリーム,双源一致,PokeAPI PKHeX
+766,Max Airstream,极巨飞冲,極巨飛衝,ダイジェット,双源一致,PokeAPI PKHeX
+767,Max Starfall,极巨妖精,極巨妖精,ダイフェアリー,双源一致,PokeAPI PKHeX
+768,Max Wyrmwind,极巨龙骑,極巨龍騎,ダイドラグーン,双源一致,PokeAPI PKHeX
+769,Max Mindstorm,极巨超能,極巨超能,ダイサイコ,双源一致,PokeAPI PKHeX
+770,Max Rockfall,极巨岩石,極巨岩石,ダイロック,双源一致,PokeAPI PKHeX
+771,Max Quake,极巨大地,極巨大地,ダイアース,双源一致,PokeAPI PKHeX
+772,Max Darkness,极巨恶霸,極巨惡霸,ダイアーク,双源一致,PokeAPI PKHeX
+773,Max Overgrowth,极巨草原,極巨草原,ダイソウゲン,双源一致,PokeAPI PKHeX
+774,Max Steelspike,极巨钢铁,極巨鋼鐵,ダイスチル,双源一致,PokeAPI PKHeX
+775,Clangorous Soul,魂舞烈音爆,魂舞烈音爆,ソウルビート,双源一致,PokeAPI PKHeX
+776,Body Press,扑击,撲擊,ボディプレス,双源一致,PokeAPI PKHeX
+777,Decorate,装饰,裝飾,デコレーション,双源一致,PokeAPI PKHeX
+778,Drum Beating,鼓击,鼓擊,ドラムアタック,双源一致,PokeAPI PKHeX
+779,Snap Trap,捕兽夹,捕獸夾,トラバサミ,双源一致,PokeAPI PKHeX
+780,Pyro Ball,火焰球,火焰球,かえんボール,双源一致,PokeAPI PKHeX
+781,Behemoth Blade,巨兽斩,巨獸斬,きょじゅうざん,双源一致,PokeAPI PKHeX
+782,Behemoth Bash,巨兽弹,巨獸彈,きょじゅうだん,双源一致,PokeAPI PKHeX
+783,Aura Wheel,气场轮,氣場輪,オーラぐるま,双源一致,PokeAPI PKHeX
+784,Breaking Swipe,广域破坏,廣域破壞,ワイドブレイカー,双源一致,PokeAPI PKHeX
+785,Branch Poke,木枝突刺,木枝突刺,えだづき,双源一致,PokeAPI PKHeX
+786,Overdrive,破音,破音,オーバードライブ,双源一致,PokeAPI PKHeX
+787,Apple Acid,苹果酸,蘋果酸,りんごさん,双源一致,PokeAPI PKHeX
+788,Grav Apple,万有引力,萬有引力,Ｇのちから,双源一致,PokeAPI PKHeX
+789,Spirit Break,灵魂冲击,靈魂衝擊,ソウルクラッシュ,双源一致,PokeAPI PKHeX
+790,Strange Steam,神奇蒸汽,神奇蒸汽,ワンダースチーム,双源一致,PokeAPI PKHeX
+791,Life Dew,生命水滴,生命水滴,いのちのしずく,双源一致,PokeAPI PKHeX
+792,Obstruct,拦堵,攔堵,ブロッキング,双源一致,PokeAPI PKHeX
+793,False Surrender,假跪真撞,假跪真撞,どげざつき,双源一致,PokeAPI PKHeX
+794,Meteor Assault,流星突击,流星突擊,スターアサルト,双源一致,PokeAPI PKHeX
+795,Eternabeam,无极光束,無極光束,ムゲンダイビーム,双源一致,PokeAPI PKHeX
+796,Steel Beam,铁蹄光线,鐵蹄光線,てっていこうせん,双源一致,PokeAPI PKHeX
+797,Expanding Force,广域战力,廣域戰力,ワイドフォース,双源一致,PokeAPI PKHeX
+798,Steel Roller,铁滚轮,鐵滾輪,アイアンローラー,双源一致,PokeAPI PKHeX
+799,Scale Shot,鳞射,鱗射,スケイルショット,双源一致,PokeAPI PKHeX
+800,Meteor Beam,流星光束,流星光束,メテオビーム,双源一致,PokeAPI PKHeX
+801,Shell Side Arm,臂贝武器,臂貝武器,シェルアームズ,双源一致,PokeAPI PKHeX
+802,Misty Explosion,薄雾炸裂,薄霧炸裂,ミストバースト,双源一致,PokeAPI PKHeX
+803,Grassy Glide,青草滑梯,青草滑梯,グラススライダー,双源一致,PokeAPI PKHeX
+804,Rising Voltage,电力上升,電力上升,ライジングボルト,双源一致,PokeAPI PKHeX
+805,Terrain Pulse,大地波动,大地波動,だいちのはどう,双源一致,PokeAPI PKHeX
+806,Skitter Smack,爬击,爬擊,はいよるいちげき,双源一致,PokeAPI PKHeX
+807,Burning Jealousy,妒火,妒火,しっとのほのお,双源一致,PokeAPI PKHeX
+808,Lash Out,泄愤,洩憤,うっぷんばらし,双源一致,PokeAPI PKHeX
+809,Poltergeist,灵骚,靈騷,ポルターガイスト,双源一致,PokeAPI PKHeX
+810,Corrosive Gas,腐蚀气体,腐蝕氣體,ふしょくガス,双源一致,PokeAPI PKHeX
+811,Coaching,指导,指導,コーチング,双源一致,PokeAPI PKHeX
+812,Flip Turn,快速折返,快速折返,クイックターン,双源一致,PokeAPI PKHeX
+813,Triple Axel,三旋击,三旋擊,トリプルアクセル,双源一致,PokeAPI PKHeX
+814,Dual Wingbeat,双翼,雙翼,ダブルウイング,双源一致,PokeAPI PKHeX
+815,Scorching Sands,热沙大地,熱沙大地,ねっさのだいち,双源一致,PokeAPI PKHeX
+816,Jungle Healing,丛林治疗,叢林治療,ジャングルヒール,双源一致,PokeAPI PKHeX
+817,Wicked Blow,暗冥强击,暗冥強擊,あんこくきょうだ,双源一致,PokeAPI PKHeX
+818,Surging Strikes,水流连打,水流連打,すいりゅうれんだ,双源一致,PokeAPI PKHeX
+819,Thunder Cage,雷电囚笼,雷電囚籠,サンダープリズン,双源一致,PokeAPI PKHeX
+820,Dragon Energy,巨龙威能,巨龍威能,ドラゴンエナジー,双源一致,PokeAPI PKHeX
+821,Freezing Glare,冰冷视线,冰冷視線,いてつくしせん,双源一致,PokeAPI PKHeX
+822,Fiery Wrath,怒火中烧,怒火中燒,もえあがるいかり,双源一致,PokeAPI PKHeX
+823,Thunderous Kick,雷鸣蹴击,雷鳴蹴擊,らいめいげり,双源一致,PokeAPI PKHeX
+824,Glacial Lance,雪矛,雪矛,ブリザードランス,双源一致,PokeAPI PKHeX
+825,Astral Barrage,星碎,星碎,アストラルビット,双源一致,PokeAPI PKHeX
+826,Eerie Spell,诡异咒语,詭異咒語,ぶきみなじゅもん,双源一致,PokeAPI PKHeX
+827,Dire Claw,克命爪,剋命爪,フェイタルクロー,双源一致,PokeAPI PKHeX
+828,Psyshield Bash,屏障猛攻,屏障猛攻,バリアーラッシュ,双源一致,PokeAPI PKHeX
+829,Power Shift,力量转换,力量轉換,パワーシフト,双源一致,PokeAPI PKHeX
+830,Stone Axe,岩斧,岩斧,がんせきアックス,双源一致,PokeAPI PKHeX
+831,Springtide Storm,阳春风暴,陽春風暴,はるのあらし,双源一致,PokeAPI PKHeX
+832,Mystical Power,神秘之力,神秘之力,しんぴのちから,双源一致,PokeAPI PKHeX
+833,Raging Fury,大愤慨,大憤慨,だいふんげき,双源一致,PokeAPI PKHeX
+834,Wave Crash,波动冲,波動衝,ウェーブタックル,双源一致,PokeAPI PKHeX
+835,Chloroblast,叶绿爆震,葉綠爆震,クロロブラスト,双源一致,PokeAPI PKHeX
+836,Mountain Gale,冰山风,冰山風,ひょうざんおろし,双源一致,PokeAPI PKHeX
+837,Victory Dance,胜利之舞,勝利之舞,しょうりのまい,双源一致,PokeAPI PKHeX
+838,Headlong Rush,突飞猛扑,突飛猛撲,ぶちかまし,双源一致,PokeAPI PKHeX
+839,Barb Barrage,毒千针,毒千針,どくばりセンボン,双源一致,PokeAPI PKHeX
+840,Esper Wing,气场之翼,氣場之翼,オーラウイング,双源一致,PokeAPI PKHeX
+841,Bitter Malice,冤冤相报,冤冤相報,うらみつらみ,双源一致,PokeAPI PKHeX
+842,Shelter,闭关,閉關,たてこもる,双源一致,PokeAPI PKHeX
+843,Triple Arrows,三连箭,三連箭,３ぼんのや,双源一致,PokeAPI PKHeX
+844,Infernal Parade,群魔乱舞,群魔亂舞,ひゃっきやこう,双源一致,PokeAPI PKHeX
+845,Ceaseless Edge,秘剑・千重涛,秘劍・千重濤,ひけん・ちえなみ,双源一致,PokeAPI PKHeX
+846,Bleakwind Storm,枯叶风暴,枯葉風暴,こがらしあらし,双源一致,PokeAPI PKHeX
+847,Wildbolt Storm,鸣雷风暴,鳴雷風暴,かみなりあらし,双源一致,PokeAPI PKHeX
+848,Sandsear Storm,热沙风暴,熱沙風暴,ねっさのあらし,双源一致,PokeAPI PKHeX
+849,Lunar Blessing,新月祈祷,新月祈禱,みかづきのいのり,双源一致,PokeAPI PKHeX
+850,Take Heart,勇气填充,勇氣填充,ブレイブチャージ,双源一致,PokeAPI PKHeX
+851,Tera Blast,太晶爆发,太晶爆發,テラバースト,双源一致,PokeAPI PKHeX
+852,Silk Trap,线阱,線阱,スレッドトラップ,双源一致,PokeAPI PKHeX
+853,Axe Kick,下压踢,下壓踢,かかとおとし,双源一致,PokeAPI PKHeX
+854,Last Respects,扫墓,掃墓,おはかまいり,双源一致,PokeAPI PKHeX
+855,Lumina Crash,琉光冲激,琉光衝激,ルミナコリジョン,双源一致,PokeAPI PKHeX
+856,Order Up,上菜,上菜,いっちょうあがり,双源一致,PokeAPI PKHeX
+857,Jet Punch,喷射拳,噴射拳,ジェットパンチ,双源一致,PokeAPI PKHeX
+858,Spicy Extract,辣椒精华,辣椒精華,ハバネロエキス,双源一致,PokeAPI PKHeX
+859,Spin Out,疾速转轮,疾速轉輪,ホイールスピン,双源一致,PokeAPI PKHeX
+860,Population Bomb,鼠数儿,鼠數兒,ネズミざん,双源一致,PokeAPI PKHeX
+861,Ice Spinner,冰旋,冰旋,アイススピナー,双源一致,PokeAPI PKHeX
+862,Glaive Rush,巨剑突击,巨劍突擊,きょけんとつげき,双源一致,PokeAPI PKHeX
+863,Revival Blessing,复生祈祷,復生祈禱,さいきのいのり,双源一致,PokeAPI PKHeX
+864,Salt Cure,盐腌,鹽醃,しおづけ,双源一致,PokeAPI PKHeX
+865,Triple Dive,三连钻,三連鑽,トリプルダイブ,双源一致,PokeAPI PKHeX
+866,Mortal Spin,晶光转转,晶光轉轉,キラースピン,双源一致,PokeAPI PKHeX
+867,Doodle,描绘,描繪,うつしえ,双源一致,PokeAPI PKHeX
+868,Fillet Away,甩肉,甩肉,みをけずる,双源一致,PokeAPI PKHeX
+869,Kowtow Cleave,仆刀,仆斬,ドゲザン,双源一致,PokeAPI PKHeX
+870,Flower Trick,千变万花,千變萬花,トリックフラワー,双源一致,PokeAPI PKHeX
+871,Torch Song,闪焰高歌,閃焰高歌,フレアソング,双源一致,PokeAPI PKHeX
+872,Aqua Step,流水旋舞,流水旋舞,アクアステップ,双源一致,PokeAPI PKHeX
+873,Raging Bull,怒牛,怒牛,レイジングブル,双源一致,PokeAPI PKHeX
+874,Make It Rain,淘金潮,淘金潮,ゴールドラッシュ,双源一致,PokeAPI PKHeX
+875,Psyblade,精神剑,精神劍,サイコブレイド,双源一致,PokeAPI PKHeX
+876,Hydro Steam,水蒸气,水蒸氣,ハイドロスチーム,双源一致,PokeAPI PKHeX
+877,Ruination,大灾难,大災難,カタストロフィ,双源一致,PokeAPI PKHeX
+878,Collision Course,全开猛撞,全開猛撞,アクセルブレイク,双源一致,PokeAPI PKHeX
+879,Electro Drift,闪电猛冲,閃電猛衝,イナズマドライブ,双源一致,PokeAPI PKHeX
+880,Shed Tail,断尾,斷尾,しっぽきり,双源一致,PokeAPI PKHeX
+881,Chilly Reception,冷笑话,冷笑話,さむいギャグ,双源一致,PokeAPI PKHeX
+882,Tidy Up,大扫除,大掃除,おかたづけ,双源一致,PokeAPI PKHeX
+883,Snowscape,雪景,雪景,ゆきげしき,双源一致,PokeAPI PKHeX
+884,Pounce,虫扑,蟲撲,とびつく,双源一致,PokeAPI PKHeX
+885,Trailblaze,起草,起草,くさわけ,双源一致,PokeAPI PKHeX
+886,Chilling Water,泼冷水,潑冷水,ひやみず,双源一致,PokeAPI PKHeX
+887,Hyper Drill,强力钻,強力鑽,ハイパードリル,双源一致,PokeAPI PKHeX
+888,Twin Beam,双光束,雙光束,ツインビーム,双源一致,PokeAPI PKHeX
+889,Rage Fist,愤怒之拳,憤怒之拳,ふんどのこぶし,双源一致,PokeAPI PKHeX
+890,Armor Cannon,铠农炮,鎧農炮,アーマーキャノン,双源一致,PokeAPI PKHeX
+891,Bitter Blade,悔念剑,悔念劍,むねんのつるぎ,双源一致,PokeAPI PKHeX
+892,Double Shock,电光双击,電光雙擊,でんこうそうげき,双源一致,PokeAPI PKHeX
+893,Gigaton Hammer,巨力锤,巨力錘,デカハンマー,双源一致,PokeAPI PKHeX
+894,Comeuppance,复仇,復仇,ほうふく,双源一致,PokeAPI PKHeX
+895,Aqua Cutter,水波刀,水波刀,アクアカッター,双源一致,PokeAPI PKHeX
+896,Blazing Torque,灼热暴冲,灼熱暴衝,バーンアクセル,双源一致,PokeAPI PKHeX
+897,Wicked Torque,黑暗暴冲,黑暗暴衝,ダークアクセル,双源一致,PokeAPI PKHeX
+898,Noxious Torque,剧毒暴冲,劇毒暴衝,ポイズンアクセル,双源一致,PokeAPI PKHeX
+899,Combat Torque,格斗暴冲,格鬥暴衝,ファイトアクセル,双源一致,PokeAPI PKHeX
+900,Magical Torque,魔法暴冲,魔法暴衝,マジカルアクセル,双源一致,PokeAPI PKHeX
+901,Blood Moon,血月,血月,ブラッドムーン,双源一致,PokeAPI PKHeX
+902,Matcha Gotcha,刷刷茶炮,刷刷茶炮,シャカシャカほう,双源一致,PokeAPI PKHeX
+903,Syrup Bomb,糖浆炸弹,糖漿炸彈,みずあめボム,双源一致,PokeAPI PKHeX
+904,Ivy Cudgel,棘藤棒,棘藤棒,ツタこんぼう,双源一致,PokeAPI PKHeX
+905,Electro Shot,电光束,電光束,エレクトロビーム,双源一致,PokeAPI PKHeX
+906,Tera Starstorm,晶光星群,晶光星群,テラクラスター,双源一致,PokeAPI PKHeX
+907,Fickle Beam,随机光,隨機光,きまぐレーザー,双源一致,PokeAPI PKHeX
+908,Burning Bulwark,火焰守护,火焰守護,かえんのまもり,双源一致,PokeAPI PKHeX
+909,Thunderclap,迅雷,迅雷,じんらい,双源一致,PokeAPI PKHeX
+910,Mighty Cleave,强刃攻击,強刃攻擊,パワフルエッジ,双源一致,PokeAPI PKHeX
+911,Tachyon Cutter,迅子利刃,迅子利刃,タキオンカッター,双源一致,PokeAPI PKHeX
+912,Hard Press,硬压,硬壓,ハードプレス,双源一致,PokeAPI PKHeX
+913,Dragon Cheer,龙声鼓舞,龍聲鼓舞,ドラゴンエール,双源一致,PokeAPI PKHeX
+914,Alluring Voice,魅诱之声,魅誘之聲,みわくのボイス,双源一致,PokeAPI PKHeX
+915,Temper Flare,豁出去,豁出去,やけっぱち,双源一致,PokeAPI PKHeX
+916,Supercell Slam,闪电强袭,閃電強襲,サンダーダイブ,双源一致,PokeAPI PKHeX
+917,Psychic Noise,精神噪音,精神噪音,サイコノイズ,双源一致,PokeAPI PKHeX
+918,Upper Hand,快手还击,快手還擊,はやてがえし,双源一致,PokeAPI PKHeX
+919,Malignant Chain,邪毒锁链,邪毒鎖鏈,じゃどくのくさり,双源一致,PokeAPI PKHeX
+920,Nihil Light,归无之光,歸無之光,無に帰す光,双源一致,PokeAPI PKHeX
+10001,Shadow Rush,黑暗猛撞,黑暗猛撞,ダークラッシュ,第三方,PokeAPI
+10002,Shadow Blast,黑暗气旋,黑暗氣旋,ダークブラスト,第三方,PokeAPI
+10003,Shadow Blitz,黑暗突击,黑暗突擊,ダークアタック,第三方,PokeAPI
+10004,Shadow Bolt,黑暗十万伏特,黑暗十萬伏特,ダークサンダー,第三方,PokeAPI
+10005,Shadow Break,黑暗碎击,黑暗碎擊,ダークブレイク,第三方,PokeAPI
+10006,Shadow Chill,黑暗急冻,黑暗急凍,ダークフリーズ,第三方,PokeAPI
+10007,Shadow End,黑暗终结,黑暗終結,ダークエンド,第三方,PokeAPI
+10008,Shadow Fire,黑暗烈焰,黑暗烈焰,ダークファイア,第三方,PokeAPI
+10009,Shadow Rave,黑暗狂欢,黑暗狂歡,ダークレイブ,第三方,PokeAPI
+10010,Shadow Storm,黑暗暴风,黑暗暴風,ダークストーム,第三方,PokeAPI
+10011,Shadow Wave,黑暗波动,黑暗波動,ダークウェーブ,第三方,PokeAPI
+10012,Shadow Down,黑暗降防,黑暗降防,ダークダウン,第三方,PokeAPI
+10013,Shadow Half,黑暗半减,黑暗半減,ダークハーフ,第三方,PokeAPI
+10014,Shadow Hold,黑暗束缚,黑暗束縛,ダークホールド,第三方,PokeAPI
+10015,Shadow Mist,黑暗黑雾,黑暗黑霧,ダークミスト,第三方,PokeAPI
+10016,Shadow Panic,黑暗恐慌,黑暗恐慌,ダークパニック,第三方,PokeAPI
+10017,Shadow Shed,黑暗消除,黑暗消除,ダークリムーブ,第三方,PokeAPI
+10018,Shadow Sky,黑暗天空,黑暗天空,ダークウェザー,第三方,PokeAPI

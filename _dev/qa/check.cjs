@@ -32,6 +32,12 @@ async function checkReader(page, base) {
     await page.waitForSelector('.cover');
     assert.equal(await page.locator('.chapter-track a').count(), await page.locator('.sidebar-nav a:has(.side-icon)').count());
     assert.equal(await page.locator('.chapter-track > span').count(), await page.locator('.pending-chapters span').count());
+    // 模拟在发布前访问过站点、仍有一小时有效期的旧搜索索引。
+    await page.evaluate(() => {
+        localStorage.setItem('poke-trpg-search-v6:' + location.pathname, JSON.stringify({
+            t: Date.now(), items: [{path:'06-training', heading:'训练宝可梦', id:'训练宝可梦', text:''}]
+        }));
+    });
     await page.keyboard.press('Control+k');
     await page.waitForSelector('.search-suggests [data-q]');
     for (const term of await page.locator('.search-suggests [data-q]').allTextContents()) {
@@ -52,6 +58,7 @@ async function checkReader(page, base) {
     const routes = new Set(index.map(item => item.path));
     const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
     assert.deepEqual(routes, new Set(chapters));
+    assert(routes.has('07-items'));
     for (const route of ['', ...routes]) {
         await page.goto(base + '#/' + route);
         if (route) await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
@@ -59,14 +66,53 @@ async function checkReader(page, base) {
             index.filter(i => i.path === route).map(i => i.id));
         assert.deepEqual(lost, [], route + ' 标题与搜索索引不一致');
         assert.equal(await page.locator('#breadcrumb').count(), 1);
+        const refs = await page.locator('.markdown-section a[href^="#/"]:not(.anchor)').evaluateAll(links =>
+            links.map(a => decodeURIComponent(a.hash.slice(2))));
+        for (const ref of refs) {
+            const [path, id] = ref.split('?id=');
+            if (route !== '07-items' && path !== '07-items') continue;
+            assert(index.some(i => i.path === path && (!id || i.id === id)), route + ' 无效引用 ' + ref);
+        }
+        if (route === 'appendix-glossary') {
+            assert.match(await page.innerText('.markdown-section'), /吃剩的东西\s+Leftovers/);
+        }
+        if (route === '07-items' || route === 'itemprice') {
+            const content = await page.innerText('.markdown-section');
+            assert.doesNotMatch(content, /捕获强度|入场危害|医学技能|万能药|携带道具|宝可梦商店/);
+            for (const term of ['封印强度','持有物','医术','对入场宝可梦有效的招式']) {
+                assert(content.includes(term), route + ' 缺少术语 ' + term);
+            }
+            for (const [slug, name] of Object.entries({
+                'full-heal':'万灵药', 'leftovers':'吃剩的东西', 'power-weight':'力量负重', 'honey':'甜甜蜜', 'remedy':'中药',
+                'revive':'活力碎片', 'revival-herb':'复活草'
+            })) {
+                const icon = page.locator('td img[src$="/item-' + slug + '.webp"]');
+                assert.equal(await icon.getAttribute('alt'), name);
+                assert((await icon.locator('..').innerText()).includes(name));
+            }
+        }
+        if (route === '07-items') {
+            assert.equal(await page.getAttribute('body', 'data-chapter'), '07');
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '训练宝可梦');
+            assert.equal(await page.locator('.markdown-section table').count(), 20);
+            assert.equal(await page.locator('.markdown-section td img.item-icon').count(), 144);
+            assert.equal(await page.locator('.markdown-section td img.ball-icon').count(), 10);
+            assert.equal(await page.locator('.markdown-section blockquote').count(), 0);
+            assert(refs.includes('04-pokemon-battles?id=战斗治愈'));
+            assert(refs.includes('05-catching?id=收服野生宝可梦'));
+        }
         if (route === '00-introduction') {
             assert.match(await page.getAttribute('.chapter-scene img', 'src'), /scene-lab\.webp$/);
         }
         if (route === '01-marvelous-world') {
+            assert.match(await page.innerText('.markdown-section'), /医疗室，吉利蛋/);
             assert.equal(await page.locator('.rule-art img[src$="scene-market.webp"]').count(), 1);
             assert.match(await page.getAttribute('.chapter-scene img', 'src'), /scene-journey\.webp$/);
         }
         if (route === '02-system-explained') {
+            const content = await page.innerText('.markdown-section');
+            assert.match(content, /就像幸福蛋一样/);
+            assert.match(content, /即将爆炸的霹雳电球/);
             assert.equal(await page.locator('img[src$="scene-forest.webp"]').count(), 0);
         }
         if (route === '03-character-creation') {
@@ -76,6 +122,11 @@ async function checkReader(page, base) {
                 '第 45 页快速参考图须包含第 13 栏');
         }
         if (route === '04-pokemon-battles') {
+            const content = await page.innerText('.markdown-section');
+            for (const term of ['活力碎片可使昏厥者', '大比鸟的鹦鹉学舌', '空气之刃', '喵喵的乱抓',
+                '日光束、晨光', '具备飘浮特性', '仅万灵药', '使用持有物', '吃剩的东西']) {
+                assert(content.includes(term), '第四章缺少对应译名 ' + term);
+            }
             const steps = await page.locator('.step-panel img.sp-duo').evaluateAll(imgs =>
                 imgs.map(i => i.src.split('/').pop()));
             assert.deepEqual(steps, ['battle-initiative.webp', 'battle-duo.webp']);
@@ -186,6 +237,11 @@ async function checkReader(page, base) {
         await page.keyboard.press('Escape');
     }
     await page.setViewportSize({width: 320, height: 600});
+    for (const [route, oldId, id] of [['icons','战斗场地','对战场地'],
+        ['itemprice','治疗用品','治愈道具'], ['itemprice','汉方药','中药']]) {
+        await page.goto(base + '#/' + route + '?id=' + encodeURIComponent(oldId));
+        await page.waitForFunction(key => Math.abs(document.getElementById(key)?.getBoundingClientRect().top - 84) < 3, id);
+    }
     await page.goto(base + '#/itemprice');
     await page.fill('.item-filter input', '解毒药');
     assert(await page.locator('.markdown-section tbody tr:visible').count());
@@ -238,7 +294,7 @@ async function checkOffline(page, base) {
     await page.reload();
     // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
     for (const route of ['00-introduction', '01-marvelous-world', '02-system-explained',
-        '03-character-creation', '04-pokemon-battles', '05-catching', '06-training']) {
+        '03-character-creation', '04-pokemon-battles', '05-catching', '06-training', '07-items']) {
         await page.goto(base + '#/' + route);
         await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
         if (route === '04-pokemon-battles') {

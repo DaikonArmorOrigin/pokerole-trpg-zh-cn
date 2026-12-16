@@ -1,6 +1,6 @@
 # 🎴 开团速查台
 
-在规则书正文有更具体的介绍，这里只有常规情况与一般公式速查，不排除特殊情况（比如命中降低、能力提高等）。
+在规则书正文有更具体的介绍，这里只有常规情况与一般公式速查，不排除特殊情况（比如降低命中、能力提高等）。
 
 ## 判定三步
 
@@ -12,7 +12,7 @@
 
 ## 伤害骰池
 
-**骰数 = 能力值 + 招式威力 − 对手的双防。**
+**伤害骰池 = 基础能力（力量或特攻）+ 招式威力 − 对手对应的物防或特防。**
 
 - 物理招式用**力量**，对手用**物防**抵扣；
 - 特殊招式用**特攻**，对手用**特防**抵扣；
@@ -25,8 +25,8 @@
 | 用法 | 效果 |
 |---|---|
 | 忍痛前行 | 本场景内忽略1点伤痛惩罚，最多叠加3点 |
-| 孤注一掷 | 在本轮所有行动掷骰里，挑1个失败骰重掷 |
-| 扭转命运 | 限定单次掷骰，获得1个不可移除的成功 |
+| 孤注一掷 | 在本轮所有行动掷骰里，挑1个失败骰重骰 |
+| 扭转命运 | 限定单次掷骰，获得1个自动且不可移除的成功 |
 
 「孤注一掷」和「扭转命运」**同一轮内**不可一同使用。意志值耗尽的话，会在场景结束时**昏厥**。
 
@@ -45,16 +45,16 @@
 
 训练家靠**成就**升级，宝可梦靠**训练**升级。宝可梦的等级不能超过它的训练家。
 
-| 级 | 名称 | 能力点 | 社交点 | 技能点 | 技能极限 | 目标数 |
+| 等级 | 名称 | 基础能力点 | 社交点 | 技能点 | 技能极限 | 目标数 |
 |:---:|:---|:---:|:---:|:---:|:---:|:---:|
-| 1 | <img class="rank-icon" src="assets/img/ch-00-intro.webp" alt="">入门 | 0 | 0 | 5 | 1 | 1 |
-| 2 | <img class="rank-icon" src="assets/img/ball-poke.webp" alt="">新手 | 2 | 2 | 10 | 2 | 2 |
-| 3 | <img class="rank-icon" src="assets/img/ball-great.webp" alt="">正式 | 4 | 4 | 14 | 3 | 3 |
-| 4 | <img class="rank-icon" src="assets/img/ball-ultra.webp" alt="">资深 | 6 | 6 | 17 | 4 | 4 |
-| 5 | <img class="rank-icon" src="assets/img/ball-dusk.webp" alt="">专家 | 8 | 8 | 19 | 5 | 5 |
-| 6 | <img class="rank-icon" src="assets/img/ball-cherish.webp" alt="">精英 | 10 | 10 | 20 | 5 | 6 |
-| 7 | <img class="rank-icon" src="assets/img/ball-master.webp" alt="">大师 | 10 | 10 | 22 | 5 | 8 |
-| 8 | <img class="rank-icon" src="assets/img/ch-12-spirit.webp" alt="">冠军 | 14 | 14 | 25 | 5 | 10 |
+| 1 | <img class="rank-icon" src="assets/img/ch-00-intro.webp" alt="">入门级 | 0 | 0 | 5 | 1 | 1 |
+| 2 | <img class="rank-icon" src="assets/img/ball-poke.webp" alt="">新手级 | 2 | 2 | 10 | 2 | 2 |
+| 3 | <img class="rank-icon" src="assets/img/ball-great.webp" alt="">正式级 | 4 | 4 | 14 | 3 | 3 |
+| 4 | <img class="rank-icon" src="assets/img/ball-ultra.webp" alt="">资深级 | 6 | 6 | 17 | 4 | 4 |
+| 5 | <img class="rank-icon" src="assets/img/ball-dusk.webp" alt="">专家级 | 8 | 8 | 19 | 5 | 5 |
+| 6 | <img class="rank-icon" src="assets/img/ball-cherish.webp" alt="">精英级 | 10 | 10 | 20 | 5 | 6 |
+| 7 | <img class="rank-icon" src="assets/img/ball-master.webp" alt="">大师级 | 10 | 10 | 22 | 5 | 8 |
+| 8 | <img class="rank-icon" src="assets/img/ch-12-spirit.webp" alt="">冠军级 | 14 | 14 | 25 | 5 | 10 |
 
 ## 年龄
 

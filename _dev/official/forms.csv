@@ -1,0 +1,629 @@
+id,en,zh,zh_hant,ja,status,source,species_id,slug,species_en,species_zh,dex_sub_id,note
+201,Unown A,A,,Ａ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-a,Unown,未知图腾,,字形标记，与所属物种连用。
+351,Normal,飘浮泡泡的样子,飄浮泡泡的樣子,ポワルンのすがた,第三方,PokeAPI,351,castform,Castform,飘浮泡泡,,
+382,Kyogre,盖欧卡的样子,蓋歐卡的樣子,カイオーガのすがた,第三方,PokeAPI,382,kyogre,Kyogre,盖欧卡,,
+383,Groudon,固拉多的样子,固拉多的樣子,グラードンのすがた,第三方,PokeAPI,383,groudon,Groudon,固拉多,,
+386,Normal Deoxys,普通形态,普通形態,ノーマルフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0386,386,deoxys-normal,Deoxys,代欧奇希斯,0,
+412,Plant Burmy,草木蓑衣,草木蓑衣,くさきのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0412,412,burmy-plant,Burmy,结草儿,0,
+413,Plant Wormadam,草木蓑衣,草木蓑衣,くさきのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0413,413,wormadam-plant,Wormadam,结草贵妇,0,
+414,,,,,内部标识,PokeAPI/pokemon_forms#414,414,mothim-plant,Mothim,绅士蛾,,内部键对应结草儿的「草木蓑衣」。见 forms 412。不沿用为绅士蛾的形态名。
+421,Overcast Cherrim,阴天形态,陰天形態,ネガフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0421,421,cherrim-overcast,Cherrim,樱花儿,0,
+422,West Shellos,西海,西海,にしのうみ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0422,422,shellos-west,Shellos,无壳海兔,0,
+423,West Gastrodon,西海,西海,にしのうみ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0423,423,gastrodon-west,Gastrodon,海兔兽,0,
+479,Rotom,洛托姆的样子,洛托姆的樣子,ロトムのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom,Rotom,洛托姆,0,
+487,Altered Giratina,别种形态,別種形態,アナザーフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0487,487,giratina-altered,Giratina,骑拉帝纳,0,
+492,Land Shaymin,陆上形态,陸上形態,ランドフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0492,492,shaymin-land,Shaymin,谢米,0,
+493,Normal Arceus,一般属性,,ノーマルタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-normal,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+550,Red-Striped Basculin,红条纹的样子,紅條紋的樣子,あかすじのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0550,550,basculin-red-striped,Basculin,野蛮鲈鱼,0,
+555,Standard Darmanitan,普通模式,普通模式,ノーマルモード,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0555,555,darmanitan-standard,Darmanitan,达摩狒狒,0,
+585,Spring Deerling,春天的样子,春天的樣子,はるのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0585,585,deerling-spring,Deerling,四季鹿,0,
+586,Spring Sawsbuck,春天的样子,春天的樣子,はるのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0586,586,sawsbuck-spring,Sawsbuck,萌芽鹿,0,
+592,Male Frillish,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0592,592,frillish-male,Frillish,轻飘飘,0,
+593,Male Jellicent,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0593,593,jellicent-male,Jellicent,胖嘟嘟,0,
+641,Incarnate Tornadus,化身形态,化身形態,けしんフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0641,641,tornadus-incarnate,Tornadus,龙卷云,0,
+642,Incarnate Thundurus,化身形态,化身形態,けしんフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0642,642,thundurus-incarnate,Thundurus,雷电云,0,
+645,Incarnate Landorus,化身形态,化身形態,けしんフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0645,645,landorus-incarnate,Landorus,土地云,0,
+646,Kyurem,酋雷姆的样子,酋雷姆的樣子,キュレムのすがた,第三方,PokeAPI,646,kyurem,Kyurem,酋雷姆,,
+647,Ordinary Keldeo,平常的样子,平常的樣子,いつものすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0647,647,keldeo-ordinary,Keldeo,凯路迪欧,0,
+648,Aria Meloetta,歌声形态,歌聲形態,ボイスフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0648,648,meloetta-aria,Meloetta,美洛耶塔,0,
+664,,,,,内部标识,PokeAPI/pokemon_forms#664,664,scatterbug-icy-snow,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「冰雪花纹」区分。见 forms 10086。不将该花纹作为粉蝶虫的正式形态名。
+665,,,,,内部标识,PokeAPI/pokemon_forms#665,665,spewpa-icy-snow,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「冰雪花纹」区分。见 forms 10086。不将该花纹作为粉蝶蛹的正式形态名。
+666,Meadow Vivillon,花园花纹,花園花紋,はなぞののもよう,第三方,PokeAPI,666,vivillon-meadow,Vivillon,彩粉蝶,,
+668,Male Pyroar,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0668,668,pyroar-male,Pyroar,火炎狮,0,
+669,Red Flabébé,红花,紅花,あかいはな,第三方,PokeAPI,669,flabebe-red,Flabébé,花蓓蓓,,
+670,Red Floette,红花,紅花,あかいはな,第三方,PokeAPI,670,floette-red,Floette,花叶蒂,,
+671,Red Florges,红花,紅花,あかいはな,第三方,PokeAPI,671,florges-red,Florges,花洁夫人,,
+676,Natural Furfrou,野生的样子,野生的樣子,やせいのすがた,第三方,PokeAPI,676,furfrou-natural,Furfrou,多丽米亚,,
+678,Male Meowstic,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0678,678,meowstic-male,Meowstic,超能妙喵,0,
+681,Shield Aegislash,盾牌形态,盾牌形態,シールドフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0681,681,aegislash-shield,Aegislash,坚盾剑怪,0,
+710,Average Pumpkaboo,普通尺寸,普通尺寸,ふつうのサイズ,第三方,PokeAPI,710,pumpkaboo-average,Pumpkaboo,南瓜精,,
+711,Average Gourgeist,普通尺寸,普通尺寸,ふつうのサイズ,第三方,PokeAPI,711,gourgeist-average,Gourgeist,南瓜怪人,,
+716,Active Xerneas,活跃模式,活躍模式,アクティブモード,第三方,PokeAPI,716,xerneas-active,Xerneas,哲尔尼亚斯,,
+718,50% Forme,５０％形态,５０％形態,５０％フォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0718,718,zygarde-50,Zygarde,基格尔德,0,
+720,Confined Hoopa,惩戒胡帕,懲戒胡帕,いましめられしフーパ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0720,720,hoopa,Hoopa,胡帕,0,
+741,Baile Oricorio,热辣热辣风格,熱辣熱辣風格,めらめらスタイル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0741,741,oricorio-baile,Oricorio,花舞鸟,0,
+745,Midday Lycanroc,白昼的样子,白晝的樣子,まひるのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0745,745,lycanroc-midday,Lycanroc,鬃岩狼人,0,
+746,Solo Wishiwashi,单独的样子,單獨的樣子,たんどくのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0746,746,wishiwashi-solo,Wishiwashi,弱丁鱼,0,
+773,Type: Normal,属性：一般,屬性：一般,タイプ：ノーマル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0773,773,silvally-normal,Silvally,银伴战兽,0,
+774,Red Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-red-meteor,Minior,小陨星,0,
+778,Disguised Mimikyu,化形的样子,化形的樣子,ばけたすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0778,778,mimikyu-disguised,Mimikyu,谜拟丘,0,
+849,Amped Toxtricity,高调的样子,高調的樣子,ハイなすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0849,849,toxtricity-amped,Toxtricity,颤弦蝾螈,0,
+854,Phony Sinistea,赝品形态,贗品形態,がんさくフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0854,854,sinistea-phony,Sinistea,来悲茶,0,
+855,Phony Polteageist,赝品形态,贗品形態,がんさくフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0855,855,polteageist-phony,Polteageist,怖思壶,0,
+869,Vanilla Cream Strawberry Sweet Alcremie,奶香香草,奶香香草,ミルキィバニラ,第三方,PokeAPI,869,alcremie-vanilla-cream-strawberry-sweet,Alcremie,霜奶仙,,
+875,Ice Eiscue,结冻头,結凍頭,アイスフェイス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0875,875,eiscue-ice,Eiscue,冰砌鹅,0,
+876,Male Indeedee,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0876,876,indeedee-male,Indeedee,爱管侍,0,
+877,Full Belly Morpeko,满腹花纹,滿腹花紋,まんぷくもよう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0877,877,morpeko-full-belly,Morpeko,莫鲁贝可,0,
+888,Zacian,百战勇者,百戰勇者,れきせんのゆうしゃ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0888,888,zacian,Zacian,苍响,0,
+889,Zamazenta,百战勇者,百戰勇者,れきせんのゆうしゃ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0889,889,zamazenta,Zamazenta,藏玛然特,0,
+892,Single Strike Urshifu,一击流,一擊流,いちげきのかた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0892,892,urshifu-single-strike,Urshifu,武道熊师,0,
+902,Male Basculegion,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0902,902,basculegion-male,Basculegion,幽尾玄鱼,0,
+905,Incarnate Enamorus,化身形态,化身形態,けしんフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0905,905,enamorus-incarnate,Enamorus,眷恋云,0,
+916,Male Oinkologne,雄性的样子,雄性的樣子,オスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0916,916,oinkologne-male,Oinkologne,飘香豚,0,
+925,Maushold (Family of Four),四只家庭,四隻家庭,４ひきかぞく,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0925,925,maushold-family-of-four,Maushold,一家鼠,1,
+931,Green Plumage Squawkabilly,绿羽毛,綠羽毛,グリーンフェザー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0931,931,squawkabilly-green-plumage,Squawkabilly,怒鹦哥,0,
+964,Zero Form Palafin,平凡形态,平凡形態,ナイーブフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0964,964,palafin-zero,Palafin,海豚侠,0,
+978,Curly Form Tatsugiri,上弓姿势,上弓姿勢,そったすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0978,978,tatsugiri-curly,Tatsugiri,米立龙,0,
+982,Two-Segment Form Dudunsparce,二节形态,二節形態,ふたふしフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0982,982,dudunsparce-two-segment,Dudunsparce,土龙节节,0,
+999,Chest Form Gimmighoul,宝箱形态,寶箱形態,はこフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0999,999,gimmighoul-chest,Gimmighoul,索财灵,0,
+1007,Apex Build,完全形态,完全形態,かんぜんけいたい,第三方,PokeAPI,1007,koraidon-apex-build,Koraidon,故勒顿,,
+1008,Ultimate Mode,完整模式,完整模式,コンプリートモード,第三方,PokeAPI,1008,miraidon-ultimate-mode,Miraidon,密勒顿,,
+1012,Counterfeit Form Poltchageist,冒牌货的样子,冒牌貨的樣子,マガイモノのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1012,1012,poltchageist-counterfeit,Poltchageist,斯魔茶,0,
+1013,Unremarkable Form Sinistcha,凡作的样子,凡作的樣子,ボンサクのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1013,1013,sinistcha-unremarkable,Sinistcha,来悲粗茶,0,
+1017,Teal Mask Ogerpon,碧草面具,碧草面具,みどりのめん,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1017,1017,ogerpon,Ogerpon,厄诡椪,0,
+1024,Normal Form Terapagos,普通形态,普通形態,ノーマルフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1024,1024,terapagos,Terapagos,太乐巴戈斯,0,
+10001,Unown B,B,,Ｂ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-b,Unown,未知图腾,,字形标记，与所属物种连用。
+10002,Unown C,C,,Ｃ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-c,Unown,未知图腾,,字形标记，与所属物种连用。
+10003,Unown D,D,,Ｄ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-d,Unown,未知图腾,,字形标记，与所属物种连用。
+10004,Unown E,E,,Ｅ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-e,Unown,未知图腾,,字形标记，与所属物种连用。
+10005,Unown F,F,,Ｆ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-f,Unown,未知图腾,,字形标记，与所属物种连用。
+10006,Unown G,G,,Ｇ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-g,Unown,未知图腾,,字形标记，与所属物种连用。
+10007,Unown H,H,,Ｈ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-h,Unown,未知图腾,,字形标记，与所属物种连用。
+10008,Unown I,I,,Ｉ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-i,Unown,未知图腾,,字形标记，与所属物种连用。
+10009,Unown J,J,,Ｊ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-j,Unown,未知图腾,,字形标记，与所属物种连用。
+10010,Unown K,K,,Ｋ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-k,Unown,未知图腾,,字形标记，与所属物种连用。
+10011,Unown L,L,,Ｌ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-l,Unown,未知图腾,,字形标记，与所属物种连用。
+10012,Unown M,M,,Ｍ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-m,Unown,未知图腾,,字形标记，与所属物种连用。
+10013,Unown N,N,,Ｎ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-n,Unown,未知图腾,,字形标记，与所属物种连用。
+10014,Unown O,O,,Ｏ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-o,Unown,未知图腾,,字形标记，与所属物种连用。
+10015,Unown P,P,,Ｐ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-p,Unown,未知图腾,,字形标记，与所属物种连用。
+10016,Unown Q,Q,,Ｑ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-q,Unown,未知图腾,,字形标记，与所属物种连用。
+10017,Unown R,R,,Ｒ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-r,Unown,未知图腾,,字形标记，与所属物种连用。
+10018,Unown S,S,,Ｓ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-s,Unown,未知图腾,,字形标记，与所属物种连用。
+10019,Unown T,T,,Ｔ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-t,Unown,未知图腾,,字形标记，与所属物种连用。
+10020,Unown U,U,,Ｕ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-u,Unown,未知图腾,,字形标记，与所属物种连用。
+10021,Unown V,V,,Ｖ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-v,Unown,未知图腾,,字形标记，与所属物种连用。
+10022,Unown W,W,,Ｗ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-w,Unown,未知图腾,,字形标记，与所属物种连用。
+10023,Unown X,X,,Ｘ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-x,Unown,未知图腾,,字形标记，与所属物种连用。
+10024,Unown Y,Y,,Ｙ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-y,Unown,未知图腾,,字形标记，与所属物种连用。
+10025,Unown Z,Z,,Ｚ,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-z,Unown,未知图腾,,字形标记，与所属物种连用。
+10026,Unown !,!,,!,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-exclamation,Unown,未知图腾,,字形标记，与所属物种连用。
+10027,Unown ?,?,,?,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,201,unown-question,Unown,未知图腾,,字形标记，与所属物种连用。
+10028,Sunny Castform,太阳的样子,太陽的樣子,たいようのすがた,第三方,PokeAPI,351,castform-sunny,Castform,飘浮泡泡,,
+10029,Rainy Castform,雨水的样子,雨水的樣子,あまみずのすがた,第三方,PokeAPI,351,castform-rainy,Castform,飘浮泡泡,,
+10030,Snowy Castform,雪云的样子,雪雲的樣子,ゆきぐものすがた,第三方,PokeAPI,351,castform-snowy,Castform,飘浮泡泡,,
+10031,Attack Deoxys,攻击形态,攻擊形態,アタックフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0386,386,deoxys-attack,Deoxys,代欧奇希斯,1,
+10032,Defense Deoxys,防御形态,防禦形態,ディフェンスフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0386,386,deoxys-defense,Deoxys,代欧奇希斯,2,
+10033,Speed Deoxys,速度形态,速度形態,スピードフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0386,386,deoxys-speed,Deoxys,代欧奇希斯,3,
+10034,Sandy Burmy,砂土蓑衣,砂土蓑衣,すなちのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0412,412,burmy-sandy,Burmy,结草儿,1,
+10035,Trash Burmy,垃圾蓑衣,垃圾蓑衣,ゴミのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0412,412,burmy-trash,Burmy,结草儿,2,
+10036,Sandy Wormadam,砂土蓑衣,砂土蓑衣,すなちのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0413,413,wormadam-sandy,Wormadam,结草贵妇,1,
+10037,Trash Wormadam,垃圾蓑衣,垃圾蓑衣,ゴミのミノ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0413,413,wormadam-trash,Wormadam,结草贵妇,2,
+10038,Sunshine Cherrim,晴天形态,晴天形態,ポジフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0421,421,cherrim-sunshine,Cherrim,樱花儿,1,
+10039,East Shellos,东海,東海,ひがしのうみ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0422,422,shellos-east,Shellos,无壳海兔,1,
+10040,East Gastrodon,东海,東海,ひがしのうみ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0423,423,gastrodon-east,Gastrodon,海兔兽,1,
+10041,Bug Arceus,虫属性,,むしタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-bug,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10042,Dark Arceus,恶属性,,あくタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-dark,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10043,Dragon Arceus,龙属性,,ドラゴンタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-dragon,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10044,Electric Arceus,电属性,,でんきタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-electric,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10045,Fighting Arceus,格斗属性,,かくとうタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-fighting,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10046,Fire Arceus,火属性,,ほのおタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-fire,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10047,Flying Arceus,飞行属性,,ひこうタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-flying,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10048,Ghost Arceus,幽灵属性,,ゴーストタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-ghost,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10049,Grass Arceus,草属性,,くさタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-grass,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10050,Ground Arceus,地面属性,,じめんタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-ground,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10051,Ice Arceus,冰属性,,こおりタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-ice,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10052,Poison Arceus,毒属性,,どくタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-poison,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10053,Psychic Arceus,超能力属性,,エスパータイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-psychic,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10054,Rock Arceus,岩石属性,,いわタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-rock,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10055,Steel Arceus,钢属性,,はがねタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-steel,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10056,Water Arceus,水属性,,みずタイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-water,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10057,??? Arceus,,,？？？タイプ,内部标识,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-unknown,Arceus,阿尔宙斯,,旧版数据里的 ??? 属性占位。无可直接沿用的形态专名。
+10058,Heat Rotom,加热洛托姆,加熱洛托姆,ヒートロトム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom-heat,Rotom,洛托姆,1,
+10059,Wash Rotom,清洗洛托姆,清洗洛托姆,ウォッシュロトム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom-wash,Rotom,洛托姆,2,
+10060,Frost Rotom,结冰洛托姆,結冰洛托姆,フロストロトム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom-frost,Rotom,洛托姆,3,
+10061,Fan Rotom,旋转洛托姆,旋轉洛托姆,スピンロトム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom-fan,Rotom,洛托姆,4,
+10062,Mow Rotom,切割洛托姆,切割洛托姆,カットロトム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0479,479,rotom-mow,Rotom,洛托姆,5,
+10063,Origin Giratina,起源形态,起源形態,オリジンフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0487,487,giratina-origin,Giratina,骑拉帝纳,1,
+10064,Sky Shaymin,天空形态,天空形態,スカイフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0492,492,shaymin-sky,Shaymin,谢米,1,
+10065,Spiky-eared Pichu,刺刺耳皮丘,,,旧作参考,PKHeX/Forms:1,172,pichu-spiky-eared,Pichu,皮丘,,特殊皮丘。
+10066,Blue-Striped Basculin,蓝条纹的样子,藍條紋的樣子,あおすじのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0550,550,basculin-blue-striped,Basculin,野蛮鲈鱼,1,
+10067,Zen Darmanitan,达摩模式,達摩模式,ダルマモード,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0555,555,darmanitan-zen,Darmanitan,达摩狒狒,1,
+10068,Summer Deerling,夏天的样子,夏天的樣子,なつのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0585,585,deerling-summer,Deerling,四季鹿,1,
+10069,Autumn Deerling,秋天的样子,秋天的樣子,あきのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0585,585,deerling-autumn,Deerling,四季鹿,2,
+10070,Winter Deerling,冬天的样子,冬天的樣子,ふゆのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0585,585,deerling-winter,Deerling,四季鹿,3,
+10071,Summer Sawsbuck,夏天的样子,夏天的樣子,なつのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0586,586,sawsbuck-summer,Sawsbuck,萌芽鹿,1,
+10072,Autumn Sawsbuck,秋天的样子,秋天的樣子,あきのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0586,586,sawsbuck-autumn,Sawsbuck,萌芽鹿,2,
+10073,Winter Sawsbuck,冬天的样子,冬天的樣子,ふゆのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0586,586,sawsbuck-winter,Sawsbuck,萌芽鹿,3,
+10074,Pirouette Meloetta,舞步形态,舞步形態,ステップフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0648,648,meloetta-pirouette,Meloetta,美洛耶塔,1,
+10075,Douse Genesect,水流卡带,水流卡帶,アクアカセット,第三方,PokeAPI,649,genesect-douse,Genesect,盖诺赛克特,,
+10076,Shock Genesect,闪电卡带,閃電卡帶,イナズマカセット,第三方,PokeAPI,649,genesect-shock,Genesect,盖诺赛克特,,
+10077,Burn Genesect,火焰卡带,火焰卡帶,ブレイズカセット,第三方,PokeAPI,649,genesect-burn,Genesect,盖诺赛克特,,
+10078,Chill Genesect,冰冻卡带,冰凍卡帶,フリーズカセット,第三方,PokeAPI,649,genesect-chill,Genesect,盖诺赛克特,,
+10079,Therian Tornadus,灵兽形态,靈獸形態,れいじゅうフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0641,641,tornadus-therian,Tornadus,龙卷云,1,
+10080,Therian Thundurus,灵兽形态,靈獸形態,れいじゅうフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0642,642,thundurus-therian,Thundurus,雷电云,1,
+10081,Therian Landorus,灵兽形态,靈獸形態,れいじゅうフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0645,645,landorus-therian,Landorus,土地云,1,
+10082,Black Kyurem,暗黑酋雷姆,闇黑酋雷姆,ブラックキュレム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0646,646,kyurem-black,Kyurem,酋雷姆,2,
+10083,White Kyurem,焰白酋雷姆,焰白酋雷姆,ホワイトキュレム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0646,646,kyurem-white,Kyurem,酋雷姆,1,
+10084,Resolute Keldeo,觉悟的样子,覺悟的樣子,かくごのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0647,647,keldeo-resolute,Keldeo,凯路迪欧,1,
+10085,Fairy Arceus,妖精属性,,フェアリータイプ,组合标签,https://wiki.52poke.com/zh-hans/形态变化,493,arceus-fairy,Arceus,阿尔宙斯,,依据属性名称描述形态，不代表独立专名。
+10086,Icy Snow Vivillon,冰雪花纹,冰雪花紋,ひょうせつのもよう,第三方,PokeAPI,666,vivillon-icy-snow,Vivillon,彩粉蝶,,
+10087,Polar Vivillon,雪国花纹,雪國花紋,ゆきぐにのもよう,第三方,PokeAPI,666,vivillon-polar,Vivillon,彩粉蝶,,
+10088,Tundra Vivillon,雪原花纹,雪原花紋,せつげんのもよう,第三方,PokeAPI,666,vivillon-tundra,Vivillon,彩粉蝶,,
+10089,Continental Vivillon,大陆花纹,大陸花紋,たいりくのもよう,第三方,PokeAPI,666,vivillon-continental,Vivillon,彩粉蝶,,
+10090,Garden Vivillon,庭园花纹,庭園花紋,ていえんのもよう,第三方,PokeAPI,666,vivillon-garden,Vivillon,彩粉蝶,,
+10091,Elegant Vivillon,高雅花纹,高雅花紋,みやびなもよう,第三方,PokeAPI,666,vivillon-elegant,Vivillon,彩粉蝶,,
+10092,Modern Vivillon,摩登花纹,摩登花紋,モダンなもよう,第三方,PokeAPI,666,vivillon-modern,Vivillon,彩粉蝶,,
+10093,Marine Vivillon,大海花纹,大海花紋,マリンのもよう,第三方,PokeAPI,666,vivillon-marine,Vivillon,彩粉蝶,,
+10094,Archipelago Vivillon,群岛花纹,群島花紋,ぐんとうのもよう,第三方,PokeAPI,666,vivillon-archipelago,Vivillon,彩粉蝶,,
+10095,High Plains Vivillon,荒野花纹,荒野花紋,こうやのもよう,第三方,PokeAPI,666,vivillon-high-plains,Vivillon,彩粉蝶,,
+10096,Sandstorm Vivillon,沙尘花纹,沙塵花紋,さじんのもよう,第三方,PokeAPI,666,vivillon-sandstorm,Vivillon,彩粉蝶,,
+10097,River Vivillon,大河花纹,大河花紋,たいがのもよう,第三方,PokeAPI,666,vivillon-river,Vivillon,彩粉蝶,,
+10098,Monsoon Vivillon,骤雨花纹,驟雨花紋,スコールのもよう,第三方,PokeAPI,666,vivillon-monsoon,Vivillon,彩粉蝶,,
+10099,Savanna Vivillon,热带草原花纹,熱帶草原花紋,サバンナのもよう,第三方,PokeAPI,666,vivillon-savanna,Vivillon,彩粉蝶,,
+10100,Sun Vivillon,太阳花纹,太陽花紋,たいようのもよう,第三方,PokeAPI,666,vivillon-sun,Vivillon,彩粉蝶,,
+10101,Ocean Vivillon,大洋花纹,大洋花紋,オーシャンのもよう,第三方,PokeAPI,666,vivillon-ocean,Vivillon,彩粉蝶,,
+10102,Jungle Vivillon,热带雨林花纹,熱帶雨林花紋,ジャングルのもよう,第三方,PokeAPI,666,vivillon-jungle,Vivillon,彩粉蝶,,
+10103,Yellow Flabébé,黄花,黃花,きいろのはな,第三方,PokeAPI,669,flabebe-yellow,Flabébé,花蓓蓓,,
+10104,Orange Flabébé,橙花,橙花,オレンジいろのはな,第三方,PokeAPI,669,flabebe-orange,Flabébé,花蓓蓓,,
+10105,Blue Flabébé,蓝花,藍花,あおいはな,第三方,PokeAPI,669,flabebe-blue,Flabébé,花蓓蓓,,
+10106,White Flabébé,白花,白花,しろいはな,第三方,PokeAPI,669,flabebe-white,Flabébé,花蓓蓓,,
+10107,Yellow Floette,黄花,黃花,きいろのはな,第三方,PokeAPI,670,floette-yellow,Floette,花叶蒂,,
+10108,Orange Floette,橙花,橙花,オレンジいろのはな,第三方,PokeAPI,670,floette-orange,Floette,花叶蒂,,
+10109,Blue Floette,蓝花,藍花,あおいはな,第三方,PokeAPI,670,floette-blue,Floette,花叶蒂,,
+10110,White Floette,白花,白花,しろいはな,第三方,PokeAPI,670,floette-white,Floette,花叶蒂,,
+10111,Yellow Florges,黄花,黃花,きいろのはな,第三方,PokeAPI,671,florges-yellow,Florges,花洁夫人,,
+10112,Orange Florges,橙花,橙花,オレンジいろのはな,第三方,PokeAPI,671,florges-orange,Florges,花洁夫人,,
+10113,Blue Florges,蓝花,藍花,あおいはな,第三方,PokeAPI,671,florges-blue,Florges,花洁夫人,,
+10114,White Florges,白花,白花,しろいはな,第三方,PokeAPI,671,florges-white,Florges,花洁夫人,,
+10115,Heart Furfrou,心形造型,心形造型,ハートカット,第三方,PokeAPI,676,furfrou-heart,Furfrou,多丽米亚,,
+10116,Star Furfrou,星形造型,星形造型,スターカット,第三方,PokeAPI,676,furfrou-star,Furfrou,多丽米亚,,
+10117,Diamond Furfrou,菱形造型,菱形造型,ダイヤカット,第三方,PokeAPI,676,furfrou-diamond,Furfrou,多丽米亚,,
+10118,Debutante Furfrou,淑女造型,淑女造型,レディカット,第三方,PokeAPI,676,furfrou-debutante,Furfrou,多丽米亚,,
+10119,Matron Furfrou,贵妇造型,貴婦造型,マダムカット,第三方,PokeAPI,676,furfrou-matron,Furfrou,多丽米亚,,
+10120,Dandy Furfrou,绅士造型,紳士造型,ジェントルカット,第三方,PokeAPI,676,furfrou-dandy,Furfrou,多丽米亚,,
+10121,La Reine Furfrou,女王造型,女王造型,クイーンカット,第三方,PokeAPI,676,furfrou-la-reine,Furfrou,多丽米亚,,
+10122,Kabuki Furfrou,歌舞伎造型,歌舞伎造型,カブキカット,第三方,PokeAPI,676,furfrou-kabuki,Furfrou,多丽米亚,,
+10123,Pharaoh Furfrou,国王造型,國王造型,キングダムカット,第三方,PokeAPI,676,furfrou-pharaoh,Furfrou,多丽米亚,,
+10124,Female Meowstic,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0678,678,meowstic-female,Meowstic,超能妙喵,1,
+10125,Blade Aegislash,刀剑形态,刀劍形態,ブレードフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0681,681,aegislash-blade,Aegislash,坚盾剑怪,1,
+10126,Small Pumpkaboo,小尺寸,小尺寸,ちいさいサイズ,第三方,PokeAPI,710,pumpkaboo-small,Pumpkaboo,南瓜精,,
+10127,Large Pumpkaboo,大尺寸,大尺寸,おおきいサイズ,第三方,PokeAPI,710,pumpkaboo-large,Pumpkaboo,南瓜精,,
+10128,Super Pumpkaboo,特大尺寸,特大尺寸,とくだいサイズ,第三方,PokeAPI,710,pumpkaboo-super,Pumpkaboo,南瓜精,,
+10129,Small Gourgeist,小尺寸,小尺寸,ちいさいサイズ,第三方,PokeAPI,711,gourgeist-small,Gourgeist,南瓜怪人,,
+10130,Large Gourgeist,大尺寸,大尺寸,おおきいサイズ,第三方,PokeAPI,711,gourgeist-large,Gourgeist,南瓜怪人,,
+10131,Super Gourgeist,特大尺寸,特大尺寸,とくだいサイズ,第三方,PokeAPI,711,gourgeist-super,Gourgeist,南瓜怪人,,
+10132,Neutral Xerneas,放松模式,放鬆模式,リラックスモード,第三方,PokeAPI,716,xerneas-neutral,Xerneas,哲尔尼亚斯,,
+10133,Mega Venusaur,超级妙蛙花,超級妙蛙花,メガフシギバナ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0003,3,venusaur-mega,Venusaur,妙蛙花,1,
+10134,Mega Charizard X,超级喷火龙Ｘ,超級噴火龍Ｘ,メガリザードンＸ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0006,6,charizard-mega-x,Charizard,喷火龙,1,
+10135,Mega Charizard Y,超级喷火龙Ｙ,超級噴火龍Ｙ,メガリザードンＹ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0006,6,charizard-mega-y,Charizard,喷火龙,2,
+10136,Mega Blastoise,超级水箭龟,超級水箭龜,メガカメックス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0009,9,blastoise-mega,Blastoise,水箭龟,1,
+10137,Mega Alakazam,超级胡地,超級胡地,メガフーディン,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0065,65,alakazam-mega,Alakazam,胡地,1,
+10138,Mega Gengar,超级耿鬼,超級耿鬼,メガゲンガー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0094,94,gengar-mega,Gengar,耿鬼,1,
+10139,Mega Kangaskhan,超级袋兽,超級袋獸,メガガルーラ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0115,115,kangaskhan-mega,Kangaskhan,袋兽,1,
+10140,Mega Pinsir,超级凯罗斯,超級凱羅斯,メガカイロス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0127,127,pinsir-mega,Pinsir,凯罗斯,1,
+10141,Mega Gyarados,超级暴鲤龙,超級暴鯉龍,メガギャラドス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0130,130,gyarados-mega,Gyarados,暴鲤龙,1,
+10142,Mega Aerodactyl,超级化石翼龙,超級化石翼龍,メガプテラ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0142,142,aerodactyl-mega,Aerodactyl,化石翼龙,1,
+10143,Mega Mewtwo X,超级超梦Ｘ,超級超夢Ｘ,メガミュウツーＸ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0150,150,mewtwo-mega-x,Mewtwo,超梦,1,
+10144,Mega Mewtwo Y,超级超梦Ｙ,超級超夢Ｙ,メガミュウツーＹ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0150,150,mewtwo-mega-y,Mewtwo,超梦,2,
+10145,Mega Ampharos,超级电龙,超級電龍,メガデンリュウ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0181,181,ampharos-mega,Ampharos,电龙,1,
+10146,Mega Scizor,超级巨钳螳螂,超級巨鉗螳螂,メガハッサム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0212,212,scizor-mega,Scizor,巨钳螳螂,1,
+10147,Mega Heracross,超级赫拉克罗斯,超級赫拉克羅斯,メガヘラクロス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0214,214,heracross-mega,Heracross,赫拉克罗斯,1,
+10148,Mega Houndoom,超级黑鲁加,超級黑魯加,メガヘルガー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0229,229,houndoom-mega,Houndoom,黑鲁加,1,
+10149,Mega Tyranitar,超级班基拉斯,超級班基拉斯,メガバンギラス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0248,248,tyranitar-mega,Tyranitar,班基拉斯,1,
+10150,Mega Blaziken,超级火焰鸡,超級火焰雞,メガバシャーモ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0257,257,blaziken-mega,Blaziken,火焰鸡,1,
+10151,Mega Gardevoir,超级沙奈朵,超級沙奈朵,メガサーナイト,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0282,282,gardevoir-mega,Gardevoir,沙奈朵,1,
+10152,Mega Mawile,超级大嘴娃,超級大嘴娃,メガクチート,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0303,303,mawile-mega,Mawile,大嘴娃,1,
+10153,Mega Aggron,超级波士可多拉,超級波士可多拉,メガボスゴドラ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0306,306,aggron-mega,Aggron,波士可多拉,1,
+10154,Mega Medicham,超级恰雷姆,超級恰雷姆,メガチャーレム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0308,308,medicham-mega,Medicham,恰雷姆,1,
+10155,Mega Manectric,超级雷电兽,超級雷電獸,メガライボルト,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0310,310,manectric-mega,Manectric,雷电兽,1,
+10156,Mega Banette,超级诅咒娃娃,超級詛咒娃娃,メガジュペッタ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0354,354,banette-mega,Banette,诅咒娃娃,1,
+10157,Mega Absol,超级阿勃梭鲁,超級阿勃梭魯,メガアブソル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0359,359,absol-mega,Absol,阿勃梭鲁,1,
+10158,Mega Garchomp,超级烈咬陆鲨,超級烈咬陸鯊,メガガブリアス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0445,445,garchomp-mega,Garchomp,烈咬陆鲨,1,
+10159,Mega Lucario,超级路卡利欧,超級路卡利歐,メガルカリオ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0448,448,lucario-mega,Lucario,路卡利欧,1,
+10160,Mega Abomasnow,超级暴雪王,超級暴雪王,メガユキノオー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0460,460,abomasnow-mega,Abomasnow,暴雪王,1,
+10161,Fancy Vivillon,幻彩花纹,幻彩花紋,ファンシーなもよう,第三方,PokeAPI,666,vivillon-fancy,Vivillon,彩粉蝶,,
+10162,Poké Ball Vivillon,球球花纹,球球花紋,ボールのもよう,第三方,PokeAPI,666,vivillon-poke-ball,Vivillon,彩粉蝶,,
+10163,Eternal Floette,永恒之花,永恆之花,えいえんのはな,第三方,PokeAPI,670,floette-eternal,Floette,花叶蒂,,
+10164,Mega Latias,超级拉帝亚斯,超級拉帝亞斯,メガラティアス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0380,380,latias-mega,Latias,拉帝亚斯,1,
+10165,Mega Latios,超级拉帝欧斯,超級拉帝歐斯,メガラティオス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0381,381,latios-mega,Latios,拉帝欧斯,1,
+10166,Mega Swampert,超级巨沼怪,超級巨沼怪,メガラグラージ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0260,260,swampert-mega,Swampert,巨沼怪,1,
+10167,Mega Sceptile,超级蜥蜴王,超級蜥蜴王,メガジュカイン,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0254,254,sceptile-mega,Sceptile,蜥蜴王,1,
+10168,Mega Sableye,超级勾魂眼,超級勾魂眼,メガヤミラミ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0302,302,sableye-mega,Sableye,勾魂眼,1,
+10169,Mega Altaria,超级七夕青鸟,超級七夕青鳥,メガチルタリス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0334,334,altaria-mega,Altaria,七夕青鸟,1,
+10170,Mega Gallade,超级艾路雷朵,超級艾路雷朵,メガエルレイド,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0475,475,gallade-mega,Gallade,艾路雷朵,1,
+10171,Mega Audino,超级差不多娃娃,超級差不多娃娃,メガタブンネ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0531,531,audino-mega,Audino,差不多娃娃,1,
+10172,Mega Sharpedo,超级巨牙鲨,超級巨牙鯊,メガサメハダー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0319,319,sharpedo-mega,Sharpedo,巨牙鲨,1,
+10173,Mega Slowbro,超级呆壳兽,超級呆殼獸,メガヤドラン,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0080,80,slowbro-mega,Slowbro,呆壳兽,1,
+10174,Mega Steelix,超级大钢蛇,超級大鋼蛇,メガハガネール,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0208,208,steelix-mega,Steelix,大钢蛇,1,
+10175,Mega Pidgeot,超级大比鸟,超級大比鳥,メガピジョット,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0018,18,pidgeot-mega,Pidgeot,大比鸟,1,
+10176,Mega Glalie,超级冰鬼护,超級冰鬼護,メガオニゴーリ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0362,362,glalie-mega,Glalie,冰鬼护,1,
+10177,Mega Diancie,超级蒂安希,超級蒂安希,メガディアンシー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0719,719,diancie-mega,Diancie,蒂安希,1,
+10178,Mega Metagross,超级巨金怪,超級巨金怪,メガメタグロス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0376,376,metagross-mega,Metagross,巨金怪,1,
+10179,Primal Kyogre,原始盖欧卡,原始回歸的樣子,ゲンシカイキのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0382,382,kyogre-primal,Kyogre,盖欧卡,1,
+10180,Primal Groudon,原始固拉多,原始回歸的樣子,ゲンシカイキのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0383,383,groudon-primal,Groudon,固拉多,1,
+10181,Mega Rayquaza,超级烈空坐,超級烈空坐,メガレックウザ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0384,384,rayquaza-mega,Rayquaza,烈空坐,1,
+10182,Pikachu Rock Star,硬摇滚皮卡丘,,ハードロック・ピカチュウ,有分歧,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-rock-star,Pikachu,皮卡丘,,PKHeX 的短标签为「重摇滚」，百科作「硬摇滚皮卡丘」。
+10183,Pikachu Belle,贵妇皮卡丘,,マダム・ピカチュウ,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-belle,Pikachu,皮卡丘,,按换装皮卡丘各造型名称对照。
+10184,Pikachu Pop Star,偶像皮卡丘,,アイドル・ピカチュウ,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-pop-star,Pikachu,皮卡丘,,按换装皮卡丘各造型名称对照。
+10185,Pikachu Ph.D.,博士皮卡丘,,ドクター・ピカチュウ,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-phd,Pikachu,皮卡丘,,按换装皮卡丘各造型名称对照。
+10186,Pikachu Libre,蒙面皮卡丘,,マスクド・ピカチュウ,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-libre,Pikachu,皮卡丘,,按换装皮卡丘各造型名称对照。
+10187,Cosplay Pikachu,换装皮卡丘,,おきがえピカチュウ,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,25,pikachu-cosplay,Pikachu,皮卡丘,,按换装皮卡丘各造型名称对照。
+10188,Hoopa Unbound,解放胡帕,解放胡帕,ときはなたれしフーパ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0720,720,hoopa-unbound,Hoopa,胡帕,1,
+10189,Mega Camerupt,超级喷火驼,超級噴火駝,メガバクーダ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0323,323,camerupt-mega,Camerupt,喷火驼,1,
+10190,Mega Lopunny,超级长耳兔,超級長耳兔,メガミミロップ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0428,428,lopunny-mega,Lopunny,长耳兔,1,
+10191,Mega Salamence,超级暴飞龙,超級暴飛龍,メガボーマンダ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0373,373,salamence-mega,Salamence,暴飞龙,1,
+10192,Mega Beedrill,超级大针蜂,超級大針蜂,メガスピアー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0015,15,beedrill-mega,Beedrill,大针蜂,1,
+10193,Alolan Rattata,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0019,19,rattata-alola,Rattata,小拉达,1,
+10194,Alolan Raticate,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0020,20,raticate-alola,Raticate,拉达,1,
+10195,Totem Alolan Raticate,霸主宝可梦／阿罗拉的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,20,raticate-totem-alola,Raticate,拉达,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10196,Original Cap Pikachu,初始帽子,初始帽子,オリジナルキャップ,第三方,PokeAPI,25,pikachu-original-cap,Pikachu,皮卡丘,,
+10197,Hoenn Cap Pikachu,丰缘帽子,豐緣帽子,ホウエンキャップ,第三方,PokeAPI,25,pikachu-hoenn-cap,Pikachu,皮卡丘,,
+10198,Sinnoh Cap Pikachu,神奥帽子,神奧帽子,シンオウキャップ,第三方,PokeAPI,25,pikachu-sinnoh-cap,Pikachu,皮卡丘,,
+10199,Unova Cap Pikachu,合众帽子,合眾帽子,イッシュキャップ,第三方,PokeAPI,25,pikachu-unova-cap,Pikachu,皮卡丘,,
+10200,Kalos Cap Pikachu,卡洛斯帽子,卡洛斯帽子,カロスキャップ,第三方,PokeAPI,25,pikachu-kalos-cap,Pikachu,皮卡丘,,
+10201,Alola Cap Pikachu,阿罗拉帽子,阿羅拉帽子,アローラキャップ,第三方,PokeAPI,25,pikachu-alola-cap,Pikachu,皮卡丘,,
+10202,Alolan Raichu,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0026,26,raichu-alola,Raichu,雷丘,1,
+10203,Alolan Sandshrew,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0027,27,sandshrew-alola,Sandshrew,穿山鼠,1,
+10204,Alolan Sandslash,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0028,28,sandslash-alola,Sandslash,穿山王,1,
+10205,Alolan Vulpix,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0037,37,vulpix-alola,Vulpix,六尾,1,
+10206,Alolan Ninetales,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0038,38,ninetales-alola,Ninetales,九尾,1,
+10207,Alolan Diglett,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0050,50,diglett-alola,Diglett,地鼠,1,
+10208,Alolan Dugtrio,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0051,51,dugtrio-alola,Dugtrio,三地鼠,1,
+10209,Alolan Meowth,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0052,52,meowth-alola,Meowth,喵喵,1,
+10210,Alolan Persian,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0053,53,persian-alola,Persian,猫老大,1,
+10211,Alolan Geodude,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0074,74,geodude-alola,Geodude,小拳石,1,
+10212,Alolan Graveler,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0075,75,graveler-alola,Graveler,隆隆石,1,
+10213,Alolan Golem,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0076,76,golem-alola,Golem,隆隆岩,1,
+10214,Alolan Grimer,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0088,88,grimer-alola,Grimer,臭泥,1,
+10215,Alolan Muk,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0089,89,muk-alola,Muk,臭臭泥,1,
+10216,Alolan Exeggutor,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0103,103,exeggutor-alola,Exeggutor,椰蛋树,1,
+10217,Alolan Marowak,阿罗拉的样子,阿羅拉的樣子,アローラのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0105,105,marowak-alola,Marowak,嘎啦嘎啦,1,
+10218,Battle Bond Greninja,特性／牵绊变身,,,组合标签,PokeAPI/abilities#210,658,greninja-battle-bond,Greninja,甲贺忍蛙,,按特性区分数据记录。不要将具备该特性等同于已经变身。
+10219,Ash’s Greninja,小智版甲贺忍蛙,小智版甲賀忍蛙,サトシゲッコウガ,第三方,PokeAPI,658,greninja-ash,Greninja,甲贺忍蛙,,
+10220,10% Zygarde,１０％形态,１０％形態,１０％フォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0718,718,zygarde-10-power-construct,Zygarde,基格尔德,1,
+10221,50% Zygarde,５０％形态,５０％形態,５０％フォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0718,718,zygarde-50-power-construct,Zygarde,基格尔德,0,
+10222,Complete Zygarde,完全体形态,完全體形態,パーフェクトフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0718,718,zygarde-complete,Zygarde,基格尔德,2,
+10223,Totem Gumshoos,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,735,gumshoos-totem,Gumshoos,猫鼬探长,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10224,Totem Vikavolt,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,738,vikavolt-totem,Vikavolt,锹农炮虫,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10225,Pom-pom Oricorio,啪滋啪滋风格,啪滋啪滋風格,ぱちぱちスタイル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0741,741,oricorio-pom-pom,Oricorio,花舞鸟,1,
+10226,Pa’u Oricorio,呼拉呼拉风格,呼拉呼拉風格,ふらふらスタイル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0741,741,oricorio-pau,Oricorio,花舞鸟,2,
+10227,Sensu Oricorio,轻盈轻盈风格,輕盈輕盈風格,まいまいスタイル,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0741,741,oricorio-sensu,Oricorio,花舞鸟,3,
+10228,Midnight Lycanroc,黑夜的样子,黑夜的樣子,まよなかのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0745,745,lycanroc-midnight,Lycanroc,鬃岩狼人,1,
+10229,School Wishiwashi,鱼群的样子,魚群的樣子,むれたすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0746,746,wishiwashi-school,Wishiwashi,弱丁鱼,1,
+10230,Totem Lurantis,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,754,lurantis-totem,Lurantis,兰螳花,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10231,Totem Salazzle,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,758,salazzle-totem,Salazzle,焰后蜥,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10232,Type: Fighting,属性：战斗,屬性：戰鬥,タイプ：ファイト,第三方,PokeAPI,773,silvally-fighting,Silvally,银伴战兽,,
+10233,Type: Flying,属性：飞翔,屬性：飛翔,タイプ：フライング,第三方,PokeAPI,773,silvally-flying,Silvally,银伴战兽,,
+10234,Type: Poison,属性：毒,屬性：毒,タイプ：ポイズン,第三方,PokeAPI,773,silvally-poison,Silvally,银伴战兽,,
+10235,Type: Ground,属性：大地,屬性：大地,タイプ：グラウンド,第三方,PokeAPI,773,silvally-ground,Silvally,银伴战兽,,
+10236,Type: Rock,属性：岩石,屬性：岩石,タイプ：ロック,第三方,PokeAPI,773,silvally-rock,Silvally,银伴战兽,,
+10237,Type: Bug,属性：虫子,屬性：蟲子,タイプ：バグ,第三方,PokeAPI,773,silvally-bug,Silvally,银伴战兽,,
+10238,Type: Ghost,属性：幽灵,屬性：幽靈,タイプ：ゴースト,第三方,PokeAPI,773,silvally-ghost,Silvally,银伴战兽,,
+10239,Type: Steel,属性：钢铁,屬性：鋼鐵,タイプ：スチール,第三方,PokeAPI,773,silvally-steel,Silvally,银伴战兽,,
+10240,Type: Fire,属性：火焰,屬性：火焰,タイプ：ファイヤー,第三方,PokeAPI,773,silvally-fire,Silvally,银伴战兽,,
+10241,Type: Water,属性：清水,屬性：清水,タイプ：ウオーター,第三方,PokeAPI,773,silvally-water,Silvally,银伴战兽,,
+10242,Type: Grass,属性：青草,屬性：青草,タイプ：グラス,第三方,PokeAPI,773,silvally-grass,Silvally,银伴战兽,,
+10243,Type: Electric,属性：电子,屬性：電子,タイプ：エレクトロ,第三方,PokeAPI,773,silvally-electric,Silvally,银伴战兽,,
+10244,Type: Psychic,属性：精神,屬性：精神,タイプ：サイキック,第三方,PokeAPI,773,silvally-psychic,Silvally,银伴战兽,,
+10245,Type: Ice,属性：冰雪,屬性：冰雪,タイプ：アイス,第三方,PokeAPI,773,silvally-ice,Silvally,银伴战兽,,
+10246,Type: Dragon,属性：龙,屬性：龍,タイプ：ドラゴン,第三方,PokeAPI,773,silvally-dragon,Silvally,银伴战兽,,
+10247,Type: Dark,属性：黑暗,屬性：黑暗,タイプ：ダーク,第三方,PokeAPI,773,silvally-dark,Silvally,银伴战兽,,
+10248,Type: Fairy,属性：妖精,屬性：妖精,タイプ：フェアリー,第三方,PokeAPI,773,silvally-fairy,Silvally,银伴战兽,,
+10249,Orange Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-orange-meteor,Minior,小陨星,0,
+10250,Yellow Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-yellow-meteor,Minior,小陨星,0,
+10251,Green Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-green-meteor,Minior,小陨星,0,
+10252,Blue Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-blue-meteor,Minior,小陨星,0,
+10253,Indigo Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-indigo-meteor,Minior,小陨星,0,
+10254,Violet Meteor Minior,流星的样子,流星的樣子,りゅうせいのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-violet-meteor,Minior,小陨星,0,
+10255,Red Core Minior,红色核心,紅色核心,あかいろのコア,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0774,774,minior-red,Minior,小陨星,1,
+10256,Orange Core Minior,橙色核心,橙色核心,だいだいいろのコア,第三方,PokeAPI,774,minior-orange,Minior,小陨星,,
+10257,Yellow Core Minior,黄色核心,黃色核心,きいろのコア,第三方,PokeAPI,774,minior-yellow,Minior,小陨星,,
+10258,Green Core Minior,绿色核心,綠色核心,みどりいろのコア,第三方,PokeAPI,774,minior-green,Minior,小陨星,,
+10259,Blue Core Minior,浅蓝色核心,淺藍色核心,みずいろのコア,第三方,PokeAPI,774,minior-blue,Minior,小陨星,,
+10260,Indigo Core Minior,蓝色核心,藍色核心,あおいろのコア,第三方,PokeAPI,774,minior-indigo,Minior,小陨星,,
+10261,Violet Core Minior,紫色核心,紫色核心,むらさきいろのコア,第三方,PokeAPI,774,minior-violet,Minior,小陨星,,
+10262,Busted Mimikyu,现形的样子,現形的樣子,ばれたすがた,第三方,PokeAPI,778,mimikyu-busted,Mimikyu,谜拟丘,,
+10263,Totem Disguised Mimikyu,霸主宝可梦／化形的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,778,mimikyu-totem-disguised,Mimikyu,谜拟丘,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10264,Totem Busted Mimikyu,霸主宝可梦／现形的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,778,mimikyu-totem-busted,Mimikyu,谜拟丘,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10265,Totem Kommo-o,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,784,kommo-o-totem,Kommo-o,杖尾鳞甲龙,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10266,Original Magearna,５００年前的颜色,５００年前的顏色,５００ねんまえのいろ,第三方,PokeAPI,801,magearna-original,Magearna,玛机雅娜,,
+10267,Partner Cap Pikachu,就决定是你了之帽子,就決定是你了之帽子,キミにきめたキャップ,第三方,PokeAPI,25,pikachu-partner-cap,Pikachu,皮卡丘,,
+10268,Totem Alolan Marowak,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,105,marowak-totem,Marowak,嘎啦嘎啦,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10269,,,,,内部标识,PokeAPI/pokemon_forms#10269,414,mothim-sandy,Mothim,绅士蛾,,内部键对应结草儿的「砂土蓑衣」。见 forms 10034。不沿用为绅士蛾的形态名。
+10270,,,,,内部标识,PokeAPI/pokemon_forms#10270,414,mothim-trash,Mothim,绅士蛾,,内部键对应结草儿的「垃圾蓑衣」。见 forms 10035。不沿用为绅士蛾的形态名。
+10271,,,,,内部标识,PokeAPI/pokemon_forms#10271,664,scatterbug-polar,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「雪国花纹」区分。见 forms 10087。不将该花纹作为粉蝶虫的正式形态名。
+10272,,,,,内部标识,PokeAPI/pokemon_forms#10272,664,scatterbug-tundra,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「雪原花纹」区分。见 forms 10088。不将该花纹作为粉蝶虫的正式形态名。
+10273,,,,,内部标识,PokeAPI/pokemon_forms#10273,664,scatterbug-continental,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「大陆花纹」区分。见 forms 10089。不将该花纹作为粉蝶虫的正式形态名。
+10274,,,,,内部标识,PokeAPI/pokemon_forms#10274,664,scatterbug-garden,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「庭园花纹」区分。见 forms 10090。不将该花纹作为粉蝶虫的正式形态名。
+10275,,,,,内部标识,PokeAPI/pokemon_forms#10275,664,scatterbug-elegant,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「高雅花纹」区分。见 forms 10091。不将该花纹作为粉蝶虫的正式形态名。
+10276,,,,,内部标识,PokeAPI/pokemon_forms#10276,664,scatterbug-meadow,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「花园花纹」区分。见 forms 666。不将该花纹作为粉蝶虫的正式形态名。
+10277,,,,,内部标识,PokeAPI/pokemon_forms#10277,664,scatterbug-modern,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「摩登花纹」区分。见 forms 10092。不将该花纹作为粉蝶虫的正式形态名。
+10278,,,,,内部标识,PokeAPI/pokemon_forms#10278,664,scatterbug-marine,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「大海花纹」区分。见 forms 10093。不将该花纹作为粉蝶虫的正式形态名。
+10279,,,,,内部标识,PokeAPI/pokemon_forms#10279,664,scatterbug-archipelago,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「群岛花纹」区分。见 forms 10094。不将该花纹作为粉蝶虫的正式形态名。
+10280,,,,,内部标识,PokeAPI/pokemon_forms#10280,664,scatterbug-high-plains,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「荒野花纹」区分。见 forms 10095。不将该花纹作为粉蝶虫的正式形态名。
+10281,,,,,内部标识,PokeAPI/pokemon_forms#10281,664,scatterbug-sandstorm,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「沙尘花纹」区分。见 forms 10096。不将该花纹作为粉蝶虫的正式形态名。
+10282,,,,,内部标识,PokeAPI/pokemon_forms#10282,664,scatterbug-river,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「大河花纹」区分。见 forms 10097。不将该花纹作为粉蝶虫的正式形态名。
+10283,,,,,内部标识,PokeAPI/pokemon_forms#10283,664,scatterbug-monsoon,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「骤雨花纹」区分。见 forms 10098。不将该花纹作为粉蝶虫的正式形态名。
+10284,,,,,内部标识,PokeAPI/pokemon_forms#10284,664,scatterbug-savanna,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「热带草原花纹」区分。见 forms 10099。不将该花纹作为粉蝶虫的正式形态名。
+10285,,,,,内部标识,PokeAPI/pokemon_forms#10285,664,scatterbug-sun,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「太阳花纹」区分。见 forms 10100。不将该花纹作为粉蝶虫的正式形态名。
+10286,,,,,内部标识,PokeAPI/pokemon_forms#10286,664,scatterbug-ocean,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「大洋花纹」区分。见 forms 10101。不将该花纹作为粉蝶虫的正式形态名。
+10287,,,,,内部标识,PokeAPI/pokemon_forms#10287,664,scatterbug-jungle,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「热带雨林花纹」区分。见 forms 10102。不将该花纹作为粉蝶虫的正式形态名。
+10288,,,,,内部标识,PokeAPI/pokemon_forms#10288,664,scatterbug-fancy,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「幻彩花纹」区分。见 forms 10161。不将该花纹作为粉蝶虫的正式形态名。
+10289,,,,,内部标识,PokeAPI/pokemon_forms#10289,664,scatterbug-poke-ball,Scatterbug,粉蝶虫,,数据按进化后彩粉蝶的「球球花纹」区分。见 forms 10162。不将该花纹作为粉蝶虫的正式形态名。
+10290,,,,,内部标识,PokeAPI/pokemon_forms#10290,665,spewpa-polar,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「雪国花纹」区分。见 forms 10087。不将该花纹作为粉蝶蛹的正式形态名。
+10291,,,,,内部标识,PokeAPI/pokemon_forms#10291,665,spewpa-tundra,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「雪原花纹」区分。见 forms 10088。不将该花纹作为粉蝶蛹的正式形态名。
+10292,,,,,内部标识,PokeAPI/pokemon_forms#10292,665,spewpa-continental,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「大陆花纹」区分。见 forms 10089。不将该花纹作为粉蝶蛹的正式形态名。
+10293,,,,,内部标识,PokeAPI/pokemon_forms#10293,665,spewpa-garden,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「庭园花纹」区分。见 forms 10090。不将该花纹作为粉蝶蛹的正式形态名。
+10294,,,,,内部标识,PokeAPI/pokemon_forms#10294,665,spewpa-elegant,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「高雅花纹」区分。见 forms 10091。不将该花纹作为粉蝶蛹的正式形态名。
+10295,,,,,内部标识,PokeAPI/pokemon_forms#10295,665,spewpa-meadow,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「花园花纹」区分。见 forms 666。不将该花纹作为粉蝶蛹的正式形态名。
+10296,,,,,内部标识,PokeAPI/pokemon_forms#10296,665,spewpa-modern,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「摩登花纹」区分。见 forms 10092。不将该花纹作为粉蝶蛹的正式形态名。
+10297,,,,,内部标识,PokeAPI/pokemon_forms#10297,665,spewpa-marine,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「大海花纹」区分。见 forms 10093。不将该花纹作为粉蝶蛹的正式形态名。
+10298,,,,,内部标识,PokeAPI/pokemon_forms#10298,665,spewpa-archipelago,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「群岛花纹」区分。见 forms 10094。不将该花纹作为粉蝶蛹的正式形态名。
+10299,,,,,内部标识,PokeAPI/pokemon_forms#10299,665,spewpa-high-plains,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「荒野花纹」区分。见 forms 10095。不将该花纹作为粉蝶蛹的正式形态名。
+10300,,,,,内部标识,PokeAPI/pokemon_forms#10300,665,spewpa-sandstorm,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「沙尘花纹」区分。见 forms 10096。不将该花纹作为粉蝶蛹的正式形态名。
+10301,,,,,内部标识,PokeAPI/pokemon_forms#10301,665,spewpa-river,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「大河花纹」区分。见 forms 10097。不将该花纹作为粉蝶蛹的正式形态名。
+10302,,,,,内部标识,PokeAPI/pokemon_forms#10302,665,spewpa-monsoon,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「骤雨花纹」区分。见 forms 10098。不将该花纹作为粉蝶蛹的正式形态名。
+10303,,,,,内部标识,PokeAPI/pokemon_forms#10303,665,spewpa-savanna,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「热带草原花纹」区分。见 forms 10099。不将该花纹作为粉蝶蛹的正式形态名。
+10304,,,,,内部标识,PokeAPI/pokemon_forms#10304,665,spewpa-sun,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「太阳花纹」区分。见 forms 10100。不将该花纹作为粉蝶蛹的正式形态名。
+10305,,,,,内部标识,PokeAPI/pokemon_forms#10305,665,spewpa-ocean,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「大洋花纹」区分。见 forms 10101。不将该花纹作为粉蝶蛹的正式形态名。
+10306,,,,,内部标识,PokeAPI/pokemon_forms#10306,665,spewpa-jungle,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「热带雨林花纹」区分。见 forms 10102。不将该花纹作为粉蝶蛹的正式形态名。
+10307,,,,,内部标识,PokeAPI/pokemon_forms#10307,665,spewpa-fancy,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「幻彩花纹」区分。见 forms 10161。不将该花纹作为粉蝶蛹的正式形态名。
+10308,,,,,内部标识,PokeAPI/pokemon_forms#10308,665,spewpa-poke-ball,Spewpa,粉蝶蛹,,数据按进化后彩粉蝶的「球球花纹」区分。见 forms 10162。不将该花纹作为粉蝶蛹的正式形态名。
+10309,Totem Ribombee,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,743,ribombee-totem,Ribombee,蝶结萌虻,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10310,Own Tempo Rockruff,特性／我行我素,,イワンコ（マイペース）,组合标签,PokeAPI/abilities#20,744,rockruff-own-tempo,Rockruff,岩狗狗,,按特性区分数据记录。不要将具备该特性等同于已经变身。
+10311,Dusk Lycanroc,黄昏的样子,黃昏的樣子,たそがれのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0745,745,lycanroc-dusk,Lycanroc,鬃岩狼人,2,
+10312,Totem Araquanid,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,752,araquanid-totem,Araquanid,滴蛛霸,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10313,Totem Togedemaru,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,777,togedemaru-totem,Togedemaru,托戈德玛尔,,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+10314,Dusk Necrozma,黄昏之鬃,黃昏之鬃,たそがれのたてがみ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0800,800,necrozma-dusk,Necrozma,奈克洛兹玛,1,
+10315,Dawn Necrozma,拂晓之翼,拂曉之翼,あかつきのつばさ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0800,800,necrozma-dawn,Necrozma,奈克洛兹玛,2,
+10316,Ultra Necrozma,究极奈克洛兹玛,究極奈克洛茲瑪,ウルトラネクロズマ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0800,800,necrozma-ultra,Necrozma,奈克洛兹玛,3,
+10317,Partner Pikachu,搭档皮卡丘,,,组合标签,https://wiki.52poke.com/zh-hans/搭档宝可梦,25,pikachu-starter,Pikachu,皮卡丘,,Let’s Go 版本的搭档，区别于帽子皮卡丘。
+10318,Partner Eevee,搭档伊布,,,组合标签,https://wiki.52poke.com/zh-hans/搭档宝可梦,133,eevee-starter,Eevee,伊布,,Let’s Go 版本的搭档，区别于帽子皮卡丘。
+10319,World Cap Pikachu,世界帽子,世界帽子,ワールドキャップ,第三方,PokeAPI,25,pikachu-world-cap,Pikachu,皮卡丘,,
+10320,Galarian Meowth,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0052,52,meowth-galar,Meowth,喵喵,2,
+10321,Galarian Ponyta,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0077,77,ponyta-galar,Ponyta,小火马,1,
+10322,Galarian Rapidash,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0078,78,rapidash-galar,Rapidash,烈焰马,1,
+10323,Galarian Slowpoke,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0079,79,slowpoke-galar,Slowpoke,呆呆兽,1,
+10324,Galarian Slowbro,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0080,80,slowbro-galar,Slowbro,呆壳兽,2,
+10325,Galarian Farfetch’d,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0083,83,farfetchd-galar,Farfetch’d,大葱鸭,1,
+10326,Galarian Weezing,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0110,110,weezing-galar,Weezing,双弹瓦斯,1,
+10327,Galarian Mr. Mime,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0122,122,mr-mime-galar,Mr. Mime,魔墙人偶,1,
+10328,Galarian Articuno,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0144,144,articuno-galar,Articuno,急冻鸟,1,
+10329,Galarian Zapdos,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0145,145,zapdos-galar,Zapdos,闪电鸟,1,
+10330,Galarian Moltres,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0146,146,moltres-galar,Moltres,火焰鸟,1,
+10331,Galarian Slowking,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0199,199,slowking-galar,Slowking,呆呆王,1,
+10332,Galarian Corsola,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0222,222,corsola-galar,Corsola,太阳珊瑚,1,
+10333,Galarian Zigzagoon,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0263,263,zigzagoon-galar,Zigzagoon,蛇纹熊,1,
+10334,Galarian Linoone,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0264,264,linoone-galar,Linoone,直冲熊,1,
+10335,Galarian Darumaka,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0554,554,darumaka-galar,Darumaka,火红不倒翁,1,
+10336,Standard Galarian Darmanitan,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0555,555,darmanitan-galar-standard,Darmanitan,达摩狒狒,2,
+10337,Zen Galarian Darmanitan,伽勒尔的样子/达摩模式,達摩模式,ダルマモード,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0555,555,darmanitan-galar-zen,Darmanitan,达摩狒狒,3,
+10338,Galarian Yamask,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0562,562,yamask-galar,Yamask,哭哭面具,1,
+10339,Galarian Stunfisk,伽勒尔的样子,伽勒爾的樣子,ガラルのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0618,618,stunfisk-galar,Stunfisk,泥巴鱼,1,
+10340,10% Zygarde,１０％形态,１０％形態,１０％フォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0718,718,zygarde-10,Zygarde,基格尔德,1,
+10341,Gulping Cramorant,一口吞的样子,一口吞的樣子,うのみのすがた,第三方,PokeAPI,845,cramorant-gulping,Cramorant,古月鸟,,
+10342,Gorging Cramorant,大口吞的样子,大口吞的樣子,まるのみのすがた,第三方,PokeAPI,845,cramorant-gorging,Cramorant,古月鸟,,
+10343,Low Key Toxtricity,低调的样子,低調的樣子,ローなすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0849,849,toxtricity-low-key,Toxtricity,颤弦蝾螈,1,
+10344,Antique Sinistea,真品形态,真品形態,しんさくフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0854,854,sinistea-antique,Sinistea,来悲茶,1,
+10345,Antique Polteageist,真品形态,真品形態,しんさくフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0855,855,polteageist-antique,Polteageist,怖思壶,1,
+10346,Ruby Cream Strawberry Sweet Alcremie,奶香红钻,奶香紅鑽,ミルキィルビー,第三方,PokeAPI,869,alcremie-ruby-cream-strawberry-sweet,Alcremie,霜奶仙,,
+10347,Matcha Cream Strawberry Sweet Alcremie,奶香抹茶,奶香抹茶,ミルキィまっちゃ,第三方,PokeAPI,869,alcremie-matcha-cream-strawberry-sweet,Alcremie,霜奶仙,,
+10348,Mint Cream Strawberry Sweet Alcremie,奶香薄荷,奶香薄荷,ミルキィミント,第三方,PokeAPI,869,alcremie-mint-cream-strawberry-sweet,Alcremie,霜奶仙,,
+10349,Lemon Cream Strawberry Sweet Alcremie,奶香柠檬,奶香檸檬,ミルキィレモン,第三方,PokeAPI,869,alcremie-lemon-cream-strawberry-sweet,Alcremie,霜奶仙,,
+10350,Salted Cream Strawberry Sweet Alcremie,奶香雪盐,奶香雪鹽,ミルキィソルト,第三方,PokeAPI,869,alcremie-salted-cream-strawberry-sweet,Alcremie,霜奶仙,,
+10351,Ruby Swirl Strawberry Sweet Alcremie,红钻综合,紅鑽綜合,ルビーミックス,第三方,PokeAPI,869,alcremie-ruby-swirl-strawberry-sweet,Alcremie,霜奶仙,,
+10352,Caramel Swirl Strawberry Sweet Alcremie,焦糖综合,焦糖綜合,キャラメルミックス,第三方,PokeAPI,869,alcremie-caramel-swirl-strawberry-sweet,Alcremie,霜奶仙,,
+10353,Rainbow Swirl Strawberry Sweet Alcremie,三色综合,三色綜合,トリプルミックス,第三方,PokeAPI,869,alcremie-rainbow-swirl-strawberry-sweet,Alcremie,霜奶仙,,
+10354,Noice Eiscue,解冻头,解凍頭,ナイスフェイス,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0875,875,eiscue-noice,Eiscue,冰砌鹅,1,
+10355,Female Indeedee,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0876,876,indeedee-female,Indeedee,爱管侍,1,
+10356,Hangry Morpeko,空腹花纹,空腹花紋,はらぺこもよう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0877,877,morpeko-hangry,Morpeko,莫鲁贝可,1,
+10357,Crowned Zacian,剑之王,劍之王,けんのおう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0888,888,zacian-crowned,Zacian,苍响,1,
+10358,Crowned Zamazenta,盾之王,盾之王,たてのおう,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0889,889,zamazenta-crowned,Zamazenta,藏玛然特,1,
+10359,Eternamax Eternatus,无极巨化,無極巨化,ムゲンダイマックス,第三方,PokeAPI,890,eternatus-eternamax,Eternatus,无极汰那,,
+10360,Rapid Strike Urshifu,连击流,連擊流,れんげきのかた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0892,892,urshifu-rapid-strike,Urshifu,武道熊师,1,
+10361,Dada Zarude,阿爸,阿爸,とうちゃん,第三方,PokeAPI,893,zarude-dada,Zarude,萨戮德,,
+10362,Ice Calyrex,骑白马的样子,騎白馬的樣子,はくばじょうのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0898,898,calyrex-ice,Calyrex,蕾冠王,1,
+10363,Shadow Calyrex,骑黑马的样子,騎黑馬的樣子,こくばじょうのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0898,898,calyrex-shadow,Calyrex,蕾冠王,2,
+10364,Gigantamax Venusaur,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0003,3,venusaur-gmax,Venusaur,妙蛙花,2,
+10365,Gigantamax Charizard,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0006,6,charizard-gmax,Charizard,喷火龙,3,
+10366,Gigantamax Blastoise,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0009,9,blastoise-gmax,Blastoise,水箭龟,2,
+10367,Gigantamax Butterfree,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0012,12,butterfree-gmax,Butterfree,巴大蝶,1,
+10368,Gigantamax Pikachu,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0025,25,pikachu-gmax,Pikachu,皮卡丘,1,
+10369,Gigantamax Meowth,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0052,52,meowth-gmax,Meowth,喵喵,3,
+10370,Gigantamax Machamp,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0068,68,machamp-gmax,Machamp,怪力,1,
+10371,Gigantamax Gengar,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0094,94,gengar-gmax,Gengar,耿鬼,2,
+10372,Gigantamax Kingler,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0099,99,kingler-gmax,Kingler,巨钳蟹,1,
+10373,Gigantamax Lapras,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0131,131,lapras-gmax,Lapras,拉普拉斯,1,
+10374,Gigantamax Eevee,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0133,133,eevee-gmax,Eevee,伊布,1,
+10375,Gigantamax Snorlax,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0143,143,snorlax-gmax,Snorlax,卡比兽,1,
+10376,Gigantamax Garbodor,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0569,569,garbodor-gmax,Garbodor,灰尘山,1,
+10377,Gigantamax Melmetal,超极巨化的样子,,キョダイマックスのすがた,形态标签,https://wiki.52poke.com/zh-hans/美录梅塔,809,melmetal-gmax,Melmetal,美录梅塔,,与本表其他超极巨化条目采用同一标签。
+10378,Gigantamax Rillaboom,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0812,812,rillaboom-gmax,Rillaboom,轰擂金刚猩,1,
+10379,Gigantamax Cinderace,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0815,815,cinderace-gmax,Cinderace,闪焰王牌,1,
+10380,Gigantamax Inteleon,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0818,818,inteleon-gmax,Inteleon,千面避役,1,
+10381,Gigantamax Corviknight,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0823,823,corviknight-gmax,Corviknight,钢铠鸦,1,
+10382,Gigantamax Orbeetle,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0826,826,orbeetle-gmax,Orbeetle,以欧路普,1,
+10383,Gigantamax Drednaw,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0834,834,drednaw-gmax,Drednaw,暴噬龟,1,
+10384,Gigantamax Coalossal,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0839,839,coalossal-gmax,Coalossal,巨炭山,1,
+10385,Gigantamax Flapple,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0841,841,flapple-gmax,Flapple,苹裹龙,1,
+10386,Gigantamax Appletun,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0842,842,appletun-gmax,Appletun,丰蜜龙,1,
+10387,Gigantamax Sandaconda,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0844,844,sandaconda-gmax,Sandaconda,沙螺蟒,1,
+10388,Gigantamax Amped Toxtricity,高调的样子/超极巨化的样子,,ハイなすがた・キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0849,849,toxtricity-amped-gmax,Toxtricity,颤弦蝾螈,2,
+10389,Gigantamax Centiskorch,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0851,851,centiskorch-gmax,Centiskorch,焚焰蚣,1,
+10390,Gigantamax Hatterene,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0858,858,hatterene-gmax,Hatterene,布莉姆温,1,
+10391,Gigantamax Grimmsnarl,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0861,861,grimmsnarl-gmax,Grimmsnarl,长毛巨魔,1,
+10392,Gigantamax Alcremie,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0869,869,alcremie-gmax,Alcremie,霜奶仙,1,
+10393,Gigantamax Copperajah,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0879,879,copperajah-gmax,Copperajah,大王铜象,1,
+10394,Gigantamax Duraludon,超极巨化的样子,,キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0884,884,duraludon-gmax,Duraludon,铝钢龙,1,
+10395,Gigantamax Single Strike Urshifu,一击流／超极巨化的样子,,いちげきのかた・キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0892,892,urshifu-single-strike-gmax,Urshifu,武道熊师,2,
+10396,Gigantamax Rapid Strike Urshifu,连击流／超极巨化的样子,,れんげきのかた・キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0892,892,urshifu-rapid-strike-gmax,Urshifu,武道熊师,3,
+10397,Gigantamax Low Key Toxtricity,低调的样子/超极巨化的样子,,ローなすがた・キョダイマックスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0849,849,toxtricity-low-key-gmax,Toxtricity,颤弦蝾螈,3,
+10398,Hisuian Growlithe,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0058,58,growlithe-hisui,Growlithe,卡蒂狗,1,
+10399,Hisuian Arcanine,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0059,59,arcanine-hisui,Arcanine,风速狗,1,
+10400,Hisuian Voltorb,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0100,100,voltorb-hisui,Voltorb,霹雳电球,1,
+10401,Hisuian Electrode,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0101,101,electrode-hisui,Electrode,顽皮雷弹,1,
+10402,Hisuian Typhlosion,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0157,157,typhlosion-hisui,Typhlosion,火暴兽,1,
+10403,Hisuian Qwilfish,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0211,211,qwilfish-hisui,Qwilfish,千针鱼,1,
+10404,Hisuian Sneasel,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0215,215,sneasel-hisui,Sneasel,狃拉,1,
+10405,Hisuian Samurott,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0503,503,samurott-hisui,Samurott,大剑鬼,1,
+10406,Hisuian Lilligant,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0549,549,lilligant-hisui,Lilligant,裙儿小姐,1,
+10407,Hisuian Zorua,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0570,570,zorua-hisui,Zorua,索罗亚,1,
+10408,Hisuian Zoroark,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0571,571,zoroark-hisui,Zoroark,索罗亚克,1,
+10409,Hisuian Braviary,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0628,628,braviary-hisui,Braviary,勇士雄鹰,1,
+10410,Hisuian Sliggoo,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0705,705,sliggoo-hisui,Sliggoo,黏美儿,1,
+10411,Hisuian Goodra,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0706,706,goodra-hisui,Goodra,黏美龙,1,
+10412,Hisuian Avalugg,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0713,713,avalugg-hisui,Avalugg,冰岩怪,1,
+10413,Hisuian Decidueye,洗翠的样子,洗翠的樣子,ヒスイのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0724,724,decidueye-hisui,Decidueye,狙射树枭,1,
+10414,Origin Dialga,起源形态,起源形態,オリジンフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0483,483,dialga-origin,Dialga,帝牙卢卡,1,
+10415,Origin Palkia,起源形态,起源形態,オリジンフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0484,484,palkia-origin,Palkia,帕路奇亚,1,
+10416,White-Striped Basculin,白条纹的样子,白條紋的樣子,しろすじのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0550,550,basculin-white-striped,Basculin,野蛮鲈鱼,2,
+10417,Female Basculegion,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0902,902,basculegion-female,Basculegion,幽尾玄鱼,1,
+10418,Therian Enamorus,灵兽形态,靈獸形態,れいじゅうフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0905,905,enamorus-therian,Enamorus,眷恋云,1,
+10419,Paldean Tauros (Combat Breed),帕底亚的样子／斗战种,帕底亞的樣子（鬥戰種）,パルデアのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0128,128,tauros-paldea-combat-breed,Tauros,肯泰罗,1,
+10420,Paldean Tauros (Blaze Breed),帕底亚的样子／火炽种,帕底亞的樣子（火熾種）,パルデアのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0128,128,tauros-paldea-blaze-breed,Tauros,肯泰罗,2,
+10421,Paldean Tauros (Aqua Breed),帕底亚的样子／水澜种,帕底亞的樣子（水瀾種）,パルデアのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0128,128,tauros-paldea-aqua-breed,Tauros,肯泰罗,3,
+10422,Paldean Wooper,帕底亚的样子,帕底亞的樣子,パルデアのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0194,194,wooper-paldea,Wooper,乌波,1,
+10423,Female Oinkologne,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0916,916,oinkologne-female,Oinkologne,飘香豚,1,
+10424,Three-Segment Form Dudunsparce,三节形态,三節形態,みつふしフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0982,982,dudunsparce-three-segment,Dudunsparce,土龙节节,1,
+10425,Hero Form Palafin,全能形态,全能形態,マイティフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0964,964,palafin-hero,Palafin,海豚侠,1,
+10426,Maushold (Family of Three),三只家庭,三隻家庭,３びきかぞく,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0925,925,maushold-family-of-three,Maushold,一家鼠,0,
+10427,Droopy Form Tatsugiri,下垂姿势,下垂姿勢,たれたすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0978,978,tatsugiri-droopy,Tatsugiri,米立龙,1,
+10428,Stretchy Form Tatsugiri,平挺姿势,平挺姿勢,のびたすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0978,978,tatsugiri-stretchy,Tatsugiri,米立龙,2,
+10429,Blue Plumage Squawkabilly,蓝羽毛,藍羽毛,ブルーフェザー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0931,931,squawkabilly-blue-plumage,Squawkabilly,怒鹦哥,1,
+10430,Yellow Plumage Squawkabilly,黄羽毛,黃羽毛,イエローフェザー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0931,931,squawkabilly-yellow-plumage,Squawkabilly,怒鹦哥,2,
+10431,White Plumage Squawkabilly,白羽毛,白羽毛,ホワイトフェザー,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0931,931,squawkabilly-white-plumage,Squawkabilly,怒鹦哥,3,
+10432,Roaming Form Gimmighoul,徒步形态,徒步形態,とほフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0999,999,gimmighoul-roaming,Gimmighoul,索财灵,1,
+10433,Limited Build,制限形态,制限形態,せいげんけいたい,第三方,PokeAPI,1007,koraidon-limited-build,Koraidon,故勒顿,,
+10434,Sprinting Build,疾驰形态,疾馳形態,しっそうけいたい,第三方,PokeAPI,1007,koraidon-sprinting-build,Koraidon,故勒顿,,
+10435,Swimming Build,破浪形态,破浪形態,ゆうえいけいたい,第三方,PokeAPI,1007,koraidon-swimming-build,Koraidon,故勒顿,,
+10436,Gliding Build,乘风形态,乘風形態,かっくうけいたい,第三方,PokeAPI,1007,koraidon-gliding-build,Koraidon,故勒顿,,
+10437,Low-Power Mode,受限模式,受限模式,リミテッドモード,第三方,PokeAPI,1008,miraidon-low-power-mode,Miraidon,密勒顿,,
+10438,Drive Mode,行驶模式,行駛模式,ドライブモード,第三方,PokeAPI,1008,miraidon-drive-mode,Miraidon,密勒顿,,
+10439,Aquatic Mode,浮水模式,浮水模式,フロートモード,第三方,PokeAPI,1008,miraidon-aquatic-mode,Miraidon,密勒顿,,
+10440,Glide Mode,滑翔模式,滑翔模式,グライドモード,第三方,PokeAPI,1008,miraidon-glide-mode,Miraidon,密勒顿,,
+10441,Bloodmoon Ursaluna,赫月,赫月,アカツキ,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0901,901,ursaluna-bloodmoon,Ursaluna,月月熊,1,
+10442,Wellspring Mask Ogerpon,水井面具,水井面具,いどのめん,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1017,1017,ogerpon-wellspring-mask,Ogerpon,厄诡椪,1,
+10443,Hearthflame Mask Ogerpon,火灶面具,火灶面具,かまどのめん,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1017,1017,ogerpon-hearthflame-mask,Ogerpon,厄诡椪,2,
+10444,Cornerstone Mask Ogerpon,础石面具,礎石面具,いしずえのめん,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1017,1017,ogerpon-cornerstone-mask,Ogerpon,厄诡椪,3,
+10445,Terastal Form Terapagos,太晶形态,太晶形態,テラスタルフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1024,1024,terapagos-terastal,Terapagos,太乐巴戈斯,1,
+10446,Stellar Form Terapagos,星晶形态,星晶形態,ステラフォルム,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1024,1024,terapagos-stellar,Terapagos,太乐巴戈斯,2,
+10447,Artisan Form Poltchageist,高档货的样子,高檔貨的樣子,タカイモノのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1012,1012,poltchageist-artisan,Poltchageist,斯魔茶,1,
+10448,Masterpiece Form Sinistcha,杰作的样子,傑作的樣子,ケッサクのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/1013,1013,sinistcha-masterpiece,Sinistcha,来悲粗茶,1,
+10449,Vanilla Cream Berry Sweet Alcremie,奶香香草／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Berry Sweet。
+10450,Ruby Cream Berry Sweet Alcremie,奶香红钻／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Berry Sweet。
+10451,Matcha Cream Berry Sweet Alcremie,奶香抹茶／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Berry Sweet。
+10452,Mint Cream Berry Sweet Alcremie,奶香薄荷／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Berry Sweet。
+10453,Lemon Cream Berry Sweet Alcremie,奶香柠檬／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Berry Sweet。
+10454,Salted Cream Berry Sweet Alcremie,奶香雪盐／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Berry Sweet。
+10455,Ruby Swirl Berry Sweet Alcremie,红钻综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Berry Sweet。
+10456,Caramel Swirl Berry Sweet Alcremie,焦糖综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Berry Sweet。
+10457,Rainbow Swirl Berry Sweet Alcremie,三色综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-berry-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Berry Sweet。
+10458,Vanilla Cream Love Sweet Alcremie,奶香香草／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Love Sweet。
+10459,Ruby Cream Love Sweet Alcremie,奶香红钻／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Love Sweet。
+10460,Matcha Cream Love Sweet Alcremie,奶香抹茶／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Love Sweet。
+10461,Mint Cream Love Sweet Alcremie,奶香薄荷／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Love Sweet。
+10462,Lemon Cream Love Sweet Alcremie,奶香柠檬／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Love Sweet。
+10463,Salted Cream Love Sweet Alcremie,奶香雪盐／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Love Sweet。
+10464,Ruby Swirl Love Sweet Alcremie,红钻综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Love Sweet。
+10465,Caramel Swirl Love Sweet Alcremie,焦糖综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Love Sweet。
+10466,Rainbow Swirl Love Sweet Alcremie,三色综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-love-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Love Sweet。
+10467,Vanilla Cream Star Sweet Alcremie,奶香香草／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Star Sweet。
+10468,Ruby Cream Star Sweet Alcremie,奶香红钻／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Star Sweet。
+10469,Matcha Cream Star Sweet Alcremie,奶香抹茶／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Star Sweet。
+10470,Mint Cream Star Sweet Alcremie,奶香薄荷／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Star Sweet。
+10471,Lemon Cream Star Sweet Alcremie,奶香柠檬／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Star Sweet。
+10472,Salted Cream Star Sweet Alcremie,奶香雪盐／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Star Sweet。
+10473,Ruby Swirl Star Sweet Alcremie,红钻综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Star Sweet。
+10474,Caramel Swirl Star Sweet Alcremie,焦糖综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Star Sweet。
+10475,Rainbow Swirl Star Sweet Alcremie,三色综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-star-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Star Sweet。
+10476,Vanilla Cream Clover Sweet Alcremie,奶香香草／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Clover Sweet。
+10477,Ruby Cream Clover Sweet Alcremie,奶香红钻／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Clover Sweet。
+10478,Matcha Cream Clover Sweet Alcremie,奶香抹茶／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Clover Sweet。
+10479,Mint Cream Clover Sweet Alcremie,奶香薄荷／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Clover Sweet。
+10480,Lemon Cream Clover Sweet Alcremie,奶香柠檬／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Clover Sweet。
+10481,Salted Cream Clover Sweet Alcremie,奶香雪盐／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Clover Sweet。
+10482,Ruby Swirl Clover Sweet Alcremie,红钻综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Clover Sweet。
+10483,Caramel Swirl Clover Sweet Alcremie,焦糖综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Clover Sweet。
+10484,Rainbow Swirl Clover Sweet Alcremie,三色综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-clover-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Clover Sweet。
+10485,Vanilla Cream Flower Sweet Alcremie,奶香香草／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Flower Sweet。
+10486,Ruby Cream Flower Sweet Alcremie,奶香红钻／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Flower Sweet。
+10487,Matcha Cream Flower Sweet Alcremie,奶香抹茶／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Flower Sweet。
+10488,Mint Cream Flower Sweet Alcremie,奶香薄荷／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Flower Sweet。
+10489,Lemon Cream Flower Sweet Alcremie,奶香柠檬／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Flower Sweet。
+10490,Salted Cream Flower Sweet Alcremie,奶香雪盐／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Flower Sweet。
+10491,Ruby Swirl Flower Sweet Alcremie,红钻综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Flower Sweet。
+10492,Caramel Swirl Flower Sweet Alcremie,焦糖综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Flower Sweet。
+10493,Rainbow Swirl Flower Sweet Alcremie,三色综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-flower-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Flower Sweet。
+10494,Vanilla Cream Ribbon Sweet Alcremie,奶香香草／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-vanilla-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Ribbon Sweet。
+10495,Ruby Cream Ribbon Sweet Alcremie,奶香红钻／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Ribbon Sweet。
+10496,Matcha Cream Ribbon Sweet Alcremie,奶香抹茶／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-matcha-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Ribbon Sweet。
+10497,Mint Cream Ribbon Sweet Alcremie,奶香薄荷／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-mint-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Ribbon Sweet。
+10498,Lemon Cream Ribbon Sweet Alcremie,奶香柠檬／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-lemon-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Ribbon Sweet。
+10499,Salted Cream Ribbon Sweet Alcremie,奶香雪盐／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-salted-cream-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Ribbon Sweet。
+10500,Ruby Swirl Ribbon Sweet Alcremie,红钻综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-ruby-swirl-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Ribbon Sweet。
+10501,Caramel Swirl Ribbon Sweet Alcremie,焦糖综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-caramel-swirl-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Ribbon Sweet。
+10502,Rainbow Swirl Ribbon Sweet Alcremie,三色综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,869,alcremie-rainbow-swirl-ribbon-sweet,Alcremie,霜奶仙,,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Ribbon Sweet。
+10503,Mega Clefable,超级皮可西,超級皮可西,メガピクシー,第三方,PokeAPI,36,clefable-mega,Clefable,皮可西,,
+10504,Mega Victreebel,超级大食花,超級大食花,メガウツボット,第三方,PokeAPI,71,victreebel-mega,Victreebel,大食花,,
+10505,Mega Starmie,超级宝石海星,超級寶石海星,メガスターミー,第三方,PokeAPI,121,starmie-mega,Starmie,宝石海星,,
+10506,Mega Dragonite,超级快龙,超級快龍,メガカイリュー,第三方,PokeAPI,149,dragonite-mega,Dragonite,快龙,,
+10507,Mega Meganium,超级大竺葵,超級大竺葵,メガメガニウム,第三方,PokeAPI,154,meganium-mega,Meganium,大竺葵,,
+10508,Mega Feraligatr,超级大力鳄,超級大力鱷,メガオーダイル,第三方,PokeAPI,160,feraligatr-mega,Feraligatr,大力鳄,,
+10509,Mega Skarmory,超级盔甲鸟,超級盔甲鳥,メガエアームド,第三方,PokeAPI,227,skarmory-mega,Skarmory,盔甲鸟,,
+10510,Mega Froslass,超级雪妖女,超級雪妖女,メガユキメノコ,第三方,PokeAPI,478,froslass-mega,Froslass,雪妖女,,
+10511,Mega Emboar,超级炎武王,超級炎武王,メガエンブオー,第三方,PokeAPI,500,emboar-mega,Emboar,炎武王,,
+10512,Mega Excadrill,超级龙头地鼠,超級龍頭地鼠,メガドリュウズ,第三方,PokeAPI,530,excadrill-mega,Excadrill,龙头地鼠,,
+10513,Mega Scolipede,超级蜈蚣王,超級蜈蚣王,メガペンドラー,第三方,PokeAPI,545,scolipede-mega,Scolipede,蜈蚣王,,
+10514,Mega Scrafty,超级头巾混混,超級頭巾混混,メガズルズキン,第三方,PokeAPI,560,scrafty-mega,Scrafty,头巾混混,,
+10515,Mega Eelektross,超级麻麻鳗鱼王,超級麻麻鰻魚王,メガシビルドン,第三方,PokeAPI,604,eelektross-mega,Eelektross,麻麻鳗鱼王,,
+10516,Mega Chandelure,超级水晶灯火灵,超級水晶燈火靈,メガシャンデラ,第三方,PokeAPI,609,chandelure-mega,Chandelure,水晶灯火灵,,
+10517,Mega Chesnaught,超级布里卡隆,超級布里卡隆,メガブリガロン,第三方,PokeAPI,652,chesnaught-mega,Chesnaught,布里卡隆,,
+10518,Mega Delphox,超级妖火红狐,超級妖火紅狐,メガマフォクシー,第三方,PokeAPI,655,delphox-mega,Delphox,妖火红狐,,
+10519,Mega Greninja,超级甲贺忍蛙,超級甲賀忍蛙,メガゲッコウガ,第三方,PokeAPI,658,greninja-mega,Greninja,甲贺忍蛙,,
+10520,Mega Pyroar,超级火炎狮,超級火炎獅,メガカエンジシ,第三方,PokeAPI,668,pyroar-mega,Pyroar,火炎狮,,
+10521,Mega Floette,超级花叶蒂,超級花葉蒂,メガフラエッテ,第三方,PokeAPI,670,floette-mega,Floette,花叶蒂,,
+10522,Mega Malamar,超级乌贼王,超級烏賊王,メガカラマネロ,第三方,PokeAPI,687,malamar-mega,Malamar,乌贼王,,
+10523,Mega Barbaracle,超级龟足巨铠,超級龜足巨鎧,メガガメノデス,第三方,PokeAPI,689,barbaracle-mega,Barbaracle,龟足巨铠,,
+10524,Mega Dragalge,超级毒藻龙,超級毒藻龍,メガドラミドロ,第三方,PokeAPI,691,dragalge-mega,Dragalge,毒藻龙,,
+10525,Mega Hawlucha,超级摔角鹰人,超級摔角鷹人,メガルチャブル,第三方,PokeAPI,701,hawlucha-mega,Hawlucha,摔角鹰人,,
+10526,Mega Zygarde,超级基格尔德,超級基格爾德,メガジガルデ,第三方,PokeAPI,718,zygarde-mega,Zygarde,基格尔德,,
+10527,Mega Drampa,超级老翁龙,超級老翁龍,メガジジーロン,第三方,PokeAPI,780,drampa-mega,Drampa,老翁龙,,
+10528,Mega Falinks,超级列阵兵,超級列陣兵,メガタイレーツ,第三方,PokeAPI,870,falinks-mega,Falinks,列阵兵,,
+10529,Mega Raichu X,超级雷丘Ｘ,超級雷丘Ｘ,メガライチュウX,第三方,PokeAPI,26,raichu-mega-x,Raichu,雷丘,,
+10530,Mega Raichu Y,超级雷丘Ｙ,超級雷丘Ｙ,メガライチュウY,第三方,PokeAPI,26,raichu-mega-y,Raichu,雷丘,,
+10531,Mega Chimecho,超级风铃铃,超級風鈴鈴,メガチリーン,第三方,PokeAPI,358,chimecho-mega,Chimecho,风铃铃,,
+10532,Mega Absol Z,超级阿勃梭鲁Ｚ,超級阿勃梭魯Ｚ,メガアブソルZ,第三方,PokeAPI,359,absol-mega-z,Absol,阿勃梭鲁,,
+10533,Mega Staraptor,超级姆克鹰,超級姆克鷹,メガムクホーク,第三方,PokeAPI,398,staraptor-mega,Staraptor,姆克鹰,,
+10534,Mega Garchomp Z,超级烈咬陆鲨Ｚ,超級烈咬陸鯊Ｚ,メガガブリアスZ,第三方,PokeAPI,445,garchomp-mega-z,Garchomp,烈咬陆鲨,,
+10535,Mega Lucario Z,超级路卡利欧Ｚ,超級路卡利歐Ｚ,メガルカリオZ,第三方,PokeAPI,448,lucario-mega-z,Lucario,路卡利欧,,
+10536,Mega Heatran,超级席多蓝恩,超級席多藍恩,メガヒードラン,第三方,PokeAPI,485,heatran-mega,Heatran,席多蓝恩,,
+10537,Mega Darkrai,超级达克莱伊,超級達克萊伊,メガダークライ,第三方,PokeAPI,491,darkrai-mega,Darkrai,达克莱伊,,
+10538,Mega Golurk,超级泥偶巨人,超級泥偶巨人,メガゴルーグ,第三方,PokeAPI,623,golurk-mega,Golurk,泥偶巨人,,
+10539,Mega Meowstic,超级超能妙喵,超級超能妙喵,メガニャオニクス,第三方,PokeAPI,678,meowstic-male-mega,Meowstic,超能妙喵,,
+10540,Mega Crabominable,超级好胜毛蟹,超級好勝毛蟹,メガケケンカニ,第三方,PokeAPI,740,crabominable-mega,Crabominable,好胜毛蟹,,
+10541,Mega Golisopod,超级具甲武者,超級具甲武者,メガグソクムシャ,第三方,PokeAPI,768,golisopod-mega,Golisopod,具甲武者,,
+10542,Mega Magearna,超级玛机雅娜,超級瑪機雅娜,メガマギアナ,第三方,PokeAPI,801,magearna-mega,Magearna,玛机雅娜,,
+10543,Mega Original Magearna,超级玛机雅娜,超級瑪機雅娜,メガマギアナ,第三方,PokeAPI,801,magearna-original-mega,Magearna,玛机雅娜,,
+10544,Mega Zeraora,超级捷拉奥拉,超級捷拉奧拉,メガゼラオラ,第三方,PokeAPI,807,zeraora-mega,Zeraora,捷拉奥拉,,
+10545,Mega Scovillain,超级狠辣椒,超級狠辣椒,メガスコヴィラン,第三方,PokeAPI,952,scovillain-mega,Scovillain,狠辣椒,,
+10546,Mega Glimmora,超级晶光花,超級晶光花,メガキラフロル,第三方,PokeAPI,970,glimmora-mega,Glimmora,晶光花,,
+10547,Mega Curly Tatsugiri,超级米立龙,超級米立龍,メガシャリタツ,第三方,PokeAPI,978,tatsugiri-curly-mega,Tatsugiri,米立龙,,
+10548,Mega Droopy Tatsugiri,超级米立龙,超級米立龍,メガシャリタツ,第三方,PokeAPI,978,tatsugiri-droopy-mega,Tatsugiri,米立龙,,
+10549,Mega Stretchy Tatsugiri,超级米立龙,超級米立龍,メガシャリタツ,第三方,PokeAPI,978,tatsugiri-stretchy-mega,Tatsugiri,米立龙,,
+10550,Mega Baxcalibur,超级戟脊龙,超級戟脊龍,メガセグレイブ,第三方,PokeAPI,998,baxcalibur-mega,Baxcalibur,戟脊龙,,
+10551,Female Pyroar,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0668,668,pyroar-female,Pyroar,火炎狮,1,
+10552,Female Frillish,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0592,592,frillish-female,Frillish,轻飘飘,1,
+10553,Female Jellicent,雌性的样子,雌性的樣子,メスのすがた,官网核对,PokeAPI https://dex.pokemon.cn/play/pokedex/0593,593,jellicent-female,Jellicent,胖嘟嘟,1,
+10554,Mega Meowstic,超级超能妙喵,超級超能妙喵,メガニャオニクス,第三方,PokeAPI,678,meowstic-female-mega,Meowstic,超能妙喵,,
+dex-521-1,Female,雌性的样子,,,官网核对,https://dex.pokemon.cn/play/pokedex/0521 https://sg.portal-pokemon.com/pokedex/0521_1/,521,,Unfezant,高傲雉鸡,1,简中与英文图鉴同为 0521 的雌性高傲雉鸡。Female 是形态标签，须与物种连用。

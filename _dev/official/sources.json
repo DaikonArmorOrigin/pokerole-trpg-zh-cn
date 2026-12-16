@@ -1,0 +1,20 @@
+{
+  "url": "https://raw.githubusercontent.com/PokeAPI/pokeapi/8ad646541e6b13fd4a51734ea7444bfd4da224be/data/v2/csv/",
+  "sha256": {
+    "pokemon_species_names": "dccdc3dfaae50ab69802b97eeeb7418d5aadf00664366d0c91f73c02345850ce",
+    "move_names": "4c7956f12f3fdbaa6897ac61f8235d2d9ecb78d8428247692b4d56eb486e6ad4",
+    "ability_names": "3ab56e90e939cc12fb3a351961fa43d7f65339fc812230f8e780af8c689f046c",
+    "item_names": "04f66fe721d603a45a28a3e27007f0e21816f065721e1d5f64acf81784c60458",
+    "nature_names": "94d7d6adbfe4c8207f7896dd64dc1490f83d3bf7744beac83e6e03cd459ed70b",
+    "type_names": "bb92d0439a08b7dae00909a8db6d1af27422959f13f6c5e9ae065b99730cf863",
+    "region_names": "9380d909d2179a7f3bbad09969a0c89f623be135a100686596b6284c10231b48",
+    "location_names": "4f901da13ab1fcd4cfeee99dd653652c2bd10afe21739f47a99ee906a99a004e",
+    "stat_names": "c58f9cc3c0b3bd004f9e5b84ba7590e42f15ffc6f2d58acc7ee39c9298ae83c3",
+    "languages": "fbb60019a6a461783d5671a995d5f590db61792a273e90faa0ed630d102a19b8",
+    "pokemon_form_names": "611518a329d2eb94f225ca8819aaf43829214d067ada6bf2837641fde0dd3cbe",
+    "pokemon_forms": "99bf8f7ad4dc1f2e291357a090cef6a575623ec3cbf9030d0e33656e6e608ae2",
+    "pokemon": "eb8a7f59134bf3763a0f3072a7794cb097413e6f6027c380a92dd8d63082ab80",
+    "items": "f08cd6dc30b447cb91cbe9232c79052e8521f32f6105bb1489b5bfabf4ca3241",
+    "locations": "2af5d6a1151d5ae402f9da1d5513bc1c7437795e69b140787c7aab3f6ed7eaa3"
+  }
+}

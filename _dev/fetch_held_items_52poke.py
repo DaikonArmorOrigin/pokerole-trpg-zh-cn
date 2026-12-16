@@ -10,10 +10,7 @@ fetch_held_items_52poke.py —— 从 52poke 抓「持有物」的背包图标
 同一个道具往往有好几代版本，优先选 160px 的现代版；如果首选那张只有 30px，
 就退而求其次挑一张够大的。
 
-注意几件道具在 52poke 上的**官方条目名和本作译名不一样**，这里用官方名去查文件：
-    咒符 → 咒术之符      护身金币 → 护符金币
-    幸运拳套 → 吉利拳    雨伞 → 万能伞
-「防具护垫」在 52poke 上没有背包图，跳过（表格里就它没有图标）。
+正文名称与取图条目名分别保存。力量系列道具统一用「力量负重」的图标。
 
 用法：
     python _dev/fetch_held_items_52poke.py
@@ -62,11 +59,11 @@ ITEMS = [
     ("丝绸围巾", "丝绸围巾", "silk-scarf"),
     ("银粉", "银粉", "silver-powder"),
     ("柔软沙子", "柔软沙子", "soft-sand"),
-    ("咒符", "咒术之符", "spell-tag"),
+    ("咒术之符", "咒术之符", "spell-tag"),
     ("弯曲的汤匙", "弯曲的汤匙", "twisted-spoon"),
     # —— 其它 42 件 ——
     ("气球", "气球", "air-balloon"),
-    ("护身金币", "护符金币", "amulet-coin"),
+    ("护符金币", "护符金币", "amulet-coin"),
     ("气势披带", "气势披带", "focus-sash"),
     ("厚底靴", "厚底靴", "heavy-duty-boots"),
     ("黑色铁球", "黑色铁球", "iron-ball"),
@@ -76,7 +73,7 @@ ITEMS = [
     ("生命宝珠", "生命宝珠", "life-orb"),
     ("电气球", "电气球", "light-ball"),
     ("机变骰子", "机变骰子", "loaded-dice"),
-    ("幸运拳套", "吉利拳", "lucky-punch"),
+    ("吉利拳", "吉利拳", "lucky-punch"),
     ("光粉", "光粉", "bright-powder"),
     ("讲究头带", "讲究头带", "choice-band"),
     ("讲究围巾", "讲究围巾", "choice-scarf"),
@@ -92,7 +89,7 @@ ITEMS = [
     ("粗骨头", "粗骨头", "thick-club"),
     ("爽喉喷雾", "爽喉喷雾", "throat-spray"),
     ("剧毒宝珠", "剧毒宝珠", "toxic-orb"),
-    ("雨伞", "万能伞", "utility-umbrella"),
+    ("万能伞", "万能伞", "utility-umbrella"),
     ("弱点保险", "弱点保险", "weakness-policy"),
     ("白色香草", "白色香草", "white-herb"),
     ("广角镜", "广角镜", "wide-lens"),
@@ -100,7 +97,7 @@ ITEMS = [
     ("节拍器", "节拍器", "metronome"),
     ("强力香草", "强力香草", "power-herb"),
     ("力量负重", "力量负重", "power-weight"),
-    ("防具护垫", "部位护具", "protective-pads"),  # 官中译名是「部位护具」
+    ("部位护具", "部位护具", "protective-pads"),  # 官中译名是「部位护具」
     ("先制之爪", "先制之爪", "quick-claw"),
     ("锐利之爪", "锐利之爪", "razor-claw"),
     ("锐利之牙", "锐利之牙", "razor-fang"),

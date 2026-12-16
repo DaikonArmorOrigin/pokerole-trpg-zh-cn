@@ -1,0 +1,170 @@
+table,id,en,zh,zh_hant,ja,status,source,note
+forms,201,Unown A,A,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,414,,,,,内部标识,PokeAPI/pokemon_forms#414,内部键对应结草儿的「草木蓑衣」。见 forms 412。不沿用为绅士蛾的形态名。
+forms,493,Normal Arceus,一般属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,664,,,,,内部标识,PokeAPI/pokemon_forms#664,数据按进化后彩粉蝶的「冰雪花纹」区分。见 forms 10086。不将该花纹作为粉蝶虫的正式形态名。
+forms,665,,,,,内部标识,PokeAPI/pokemon_forms#665,数据按进化后彩粉蝶的「冰雪花纹」区分。见 forms 10086。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10001,Unown B,B,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10002,Unown C,C,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10003,Unown D,D,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10004,Unown E,E,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10005,Unown F,F,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10006,Unown G,G,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10007,Unown H,H,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10008,Unown I,I,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10009,Unown J,J,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10010,Unown K,K,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10011,Unown L,L,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10012,Unown M,M,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10013,Unown N,N,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10014,Unown O,O,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10015,Unown P,P,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10016,Unown Q,Q,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10017,Unown R,R,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10018,Unown S,S,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10019,Unown T,T,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10020,Unown U,U,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10021,Unown V,V,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10022,Unown W,W,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10023,Unown X,X,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10024,Unown Y,Y,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10025,Unown Z,Z,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10026,Unown !,!,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10027,Unown ?,?,,,形态标签,https://wiki.52poke.com/zh-hans/未知图腾调查笔记,字形标记，与所属物种连用。
+forms,10041,Bug Arceus,虫属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10042,Dark Arceus,恶属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10043,Dragon Arceus,龙属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10044,Electric Arceus,电属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10045,Fighting Arceus,格斗属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10046,Fire Arceus,火属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10047,Flying Arceus,飞行属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10048,Ghost Arceus,幽灵属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10049,Grass Arceus,草属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10050,Ground Arceus,地面属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10051,Ice Arceus,冰属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10052,Poison Arceus,毒属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10053,Psychic Arceus,超能力属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10054,Rock Arceus,岩石属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10055,Steel Arceus,钢属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10056,Water Arceus,水属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10057,??? Arceus,,,,内部标识,https://wiki.52poke.com/zh-hans/形态变化,旧版数据里的 ??? 属性占位。无可直接沿用的形态专名。
+forms,10065,Spiky-eared Pichu,刺刺耳皮丘,,,旧作参考,PKHeX/Forms:1,特殊皮丘。
+forms,10085,Fairy Arceus,妖精属性,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,依据属性名称描述形态，不代表独立专名。
+forms,10182,Pikachu Rock Star,硬摇滚皮卡丘,,,有分歧,https://wiki.52poke.com/zh-hans/换装皮卡丘,PKHeX 的短标签为「重摇滚」，百科作「硬摇滚皮卡丘」。
+forms,10183,Pikachu Belle,贵妇皮卡丘,,,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,按换装皮卡丘各造型名称对照。
+forms,10184,Pikachu Pop Star,偶像皮卡丘,,,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,按换装皮卡丘各造型名称对照。
+forms,10185,Pikachu Ph.D.,博士皮卡丘,,,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,按换装皮卡丘各造型名称对照。
+forms,10186,Pikachu Libre,蒙面皮卡丘,,,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,按换装皮卡丘各造型名称对照。
+forms,10187,Cosplay Pikachu,换装皮卡丘,,,百科对照,https://wiki.52poke.com/zh-hans/换装皮卡丘,按换装皮卡丘各造型名称对照。
+forms,10195,Totem Alolan Raticate,霸主宝可梦／阿罗拉的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10218,Battle Bond Greninja,特性／牵绊变身,,,组合标签,PokeAPI/abilities#210,按特性区分数据记录。不要将具备该特性等同于已经变身。
+forms,10223,Totem Gumshoos,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10224,Totem Vikavolt,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10230,Totem Lurantis,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10231,Totem Salazzle,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10263,Totem Disguised Mimikyu,霸主宝可梦／化形的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10264,Totem Busted Mimikyu,霸主宝可梦／现形的样子,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10265,Totem Kommo-o,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10268,Totem Alolan Marowak,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10269,,,,,内部标识,PokeAPI/pokemon_forms#10269,内部键对应结草儿的「砂土蓑衣」。见 forms 10034。不沿用为绅士蛾的形态名。
+forms,10270,,,,,内部标识,PokeAPI/pokemon_forms#10270,内部键对应结草儿的「垃圾蓑衣」。见 forms 10035。不沿用为绅士蛾的形态名。
+forms,10271,,,,,内部标识,PokeAPI/pokemon_forms#10271,数据按进化后彩粉蝶的「雪国花纹」区分。见 forms 10087。不将该花纹作为粉蝶虫的正式形态名。
+forms,10272,,,,,内部标识,PokeAPI/pokemon_forms#10272,数据按进化后彩粉蝶的「雪原花纹」区分。见 forms 10088。不将该花纹作为粉蝶虫的正式形态名。
+forms,10273,,,,,内部标识,PokeAPI/pokemon_forms#10273,数据按进化后彩粉蝶的「大陆花纹」区分。见 forms 10089。不将该花纹作为粉蝶虫的正式形态名。
+forms,10274,,,,,内部标识,PokeAPI/pokemon_forms#10274,数据按进化后彩粉蝶的「庭园花纹」区分。见 forms 10090。不将该花纹作为粉蝶虫的正式形态名。
+forms,10275,,,,,内部标识,PokeAPI/pokemon_forms#10275,数据按进化后彩粉蝶的「高雅花纹」区分。见 forms 10091。不将该花纹作为粉蝶虫的正式形态名。
+forms,10276,,,,,内部标识,PokeAPI/pokemon_forms#10276,数据按进化后彩粉蝶的「花园花纹」区分。见 forms 666。不将该花纹作为粉蝶虫的正式形态名。
+forms,10277,,,,,内部标识,PokeAPI/pokemon_forms#10277,数据按进化后彩粉蝶的「摩登花纹」区分。见 forms 10092。不将该花纹作为粉蝶虫的正式形态名。
+forms,10278,,,,,内部标识,PokeAPI/pokemon_forms#10278,数据按进化后彩粉蝶的「大海花纹」区分。见 forms 10093。不将该花纹作为粉蝶虫的正式形态名。
+forms,10279,,,,,内部标识,PokeAPI/pokemon_forms#10279,数据按进化后彩粉蝶的「群岛花纹」区分。见 forms 10094。不将该花纹作为粉蝶虫的正式形态名。
+forms,10280,,,,,内部标识,PokeAPI/pokemon_forms#10280,数据按进化后彩粉蝶的「荒野花纹」区分。见 forms 10095。不将该花纹作为粉蝶虫的正式形态名。
+forms,10281,,,,,内部标识,PokeAPI/pokemon_forms#10281,数据按进化后彩粉蝶的「沙尘花纹」区分。见 forms 10096。不将该花纹作为粉蝶虫的正式形态名。
+forms,10282,,,,,内部标识,PokeAPI/pokemon_forms#10282,数据按进化后彩粉蝶的「大河花纹」区分。见 forms 10097。不将该花纹作为粉蝶虫的正式形态名。
+forms,10283,,,,,内部标识,PokeAPI/pokemon_forms#10283,数据按进化后彩粉蝶的「骤雨花纹」区分。见 forms 10098。不将该花纹作为粉蝶虫的正式形态名。
+forms,10284,,,,,内部标识,PokeAPI/pokemon_forms#10284,数据按进化后彩粉蝶的「热带草原花纹」区分。见 forms 10099。不将该花纹作为粉蝶虫的正式形态名。
+forms,10285,,,,,内部标识,PokeAPI/pokemon_forms#10285,数据按进化后彩粉蝶的「太阳花纹」区分。见 forms 10100。不将该花纹作为粉蝶虫的正式形态名。
+forms,10286,,,,,内部标识,PokeAPI/pokemon_forms#10286,数据按进化后彩粉蝶的「大洋花纹」区分。见 forms 10101。不将该花纹作为粉蝶虫的正式形态名。
+forms,10287,,,,,内部标识,PokeAPI/pokemon_forms#10287,数据按进化后彩粉蝶的「热带雨林花纹」区分。见 forms 10102。不将该花纹作为粉蝶虫的正式形态名。
+forms,10288,,,,,内部标识,PokeAPI/pokemon_forms#10288,数据按进化后彩粉蝶的「幻彩花纹」区分。见 forms 10161。不将该花纹作为粉蝶虫的正式形态名。
+forms,10289,,,,,内部标识,PokeAPI/pokemon_forms#10289,数据按进化后彩粉蝶的「球球花纹」区分。见 forms 10162。不将该花纹作为粉蝶虫的正式形态名。
+forms,10290,,,,,内部标识,PokeAPI/pokemon_forms#10290,数据按进化后彩粉蝶的「雪国花纹」区分。见 forms 10087。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10291,,,,,内部标识,PokeAPI/pokemon_forms#10291,数据按进化后彩粉蝶的「雪原花纹」区分。见 forms 10088。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10292,,,,,内部标识,PokeAPI/pokemon_forms#10292,数据按进化后彩粉蝶的「大陆花纹」区分。见 forms 10089。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10293,,,,,内部标识,PokeAPI/pokemon_forms#10293,数据按进化后彩粉蝶的「庭园花纹」区分。见 forms 10090。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10294,,,,,内部标识,PokeAPI/pokemon_forms#10294,数据按进化后彩粉蝶的「高雅花纹」区分。见 forms 10091。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10295,,,,,内部标识,PokeAPI/pokemon_forms#10295,数据按进化后彩粉蝶的「花园花纹」区分。见 forms 666。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10296,,,,,内部标识,PokeAPI/pokemon_forms#10296,数据按进化后彩粉蝶的「摩登花纹」区分。见 forms 10092。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10297,,,,,内部标识,PokeAPI/pokemon_forms#10297,数据按进化后彩粉蝶的「大海花纹」区分。见 forms 10093。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10298,,,,,内部标识,PokeAPI/pokemon_forms#10298,数据按进化后彩粉蝶的「群岛花纹」区分。见 forms 10094。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10299,,,,,内部标识,PokeAPI/pokemon_forms#10299,数据按进化后彩粉蝶的「荒野花纹」区分。见 forms 10095。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10300,,,,,内部标识,PokeAPI/pokemon_forms#10300,数据按进化后彩粉蝶的「沙尘花纹」区分。见 forms 10096。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10301,,,,,内部标识,PokeAPI/pokemon_forms#10301,数据按进化后彩粉蝶的「大河花纹」区分。见 forms 10097。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10302,,,,,内部标识,PokeAPI/pokemon_forms#10302,数据按进化后彩粉蝶的「骤雨花纹」区分。见 forms 10098。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10303,,,,,内部标识,PokeAPI/pokemon_forms#10303,数据按进化后彩粉蝶的「热带草原花纹」区分。见 forms 10099。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10304,,,,,内部标识,PokeAPI/pokemon_forms#10304,数据按进化后彩粉蝶的「太阳花纹」区分。见 forms 10100。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10305,,,,,内部标识,PokeAPI/pokemon_forms#10305,数据按进化后彩粉蝶的「大洋花纹」区分。见 forms 10101。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10306,,,,,内部标识,PokeAPI/pokemon_forms#10306,数据按进化后彩粉蝶的「热带雨林花纹」区分。见 forms 10102。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10307,,,,,内部标识,PokeAPI/pokemon_forms#10307,数据按进化后彩粉蝶的「幻彩花纹」区分。见 forms 10161。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10308,,,,,内部标识,PokeAPI/pokemon_forms#10308,数据按进化后彩粉蝶的「球球花纹」区分。见 forms 10162。不将该花纹作为粉蝶蛹的正式形态名。
+forms,10309,Totem Ribombee,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10310,Own Tempo Rockruff,特性／我行我素,,,组合标签,PokeAPI/abilities#20,按特性区分数据记录。不要将具备该特性等同于已经变身。
+forms,10312,Totem Araquanid,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10313,Totem Togedemaru,霸主宝可梦,,,组合标签,https://wiki.52poke.com/zh-hans/霸主宝可梦,霸主身份与外观分开识别，不同于洗翠的头目宝可梦。
+forms,10317,Partner Pikachu,搭档皮卡丘,,,组合标签,https://wiki.52poke.com/zh-hans/搭档宝可梦,Let’s Go 版本的搭档，区别于帽子皮卡丘。
+forms,10318,Partner Eevee,搭档伊布,,,组合标签,https://wiki.52poke.com/zh-hans/搭档宝可梦,Let’s Go 版本的搭档，区别于帽子皮卡丘。
+forms,10377,Gigantamax Melmetal,超极巨化的样子,,,形态标签,https://wiki.52poke.com/zh-hans/美录梅塔,与本表其他超极巨化条目采用同一标签。
+forms,10449,Vanilla Cream Berry Sweet Alcremie,奶香香草／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Berry Sweet。
+forms,10450,Ruby Cream Berry Sweet Alcremie,奶香红钻／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Berry Sweet。
+forms,10451,Matcha Cream Berry Sweet Alcremie,奶香抹茶／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Berry Sweet。
+forms,10452,Mint Cream Berry Sweet Alcremie,奶香薄荷／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Berry Sweet。
+forms,10453,Lemon Cream Berry Sweet Alcremie,奶香柠檬／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Berry Sweet。
+forms,10454,Salted Cream Berry Sweet Alcremie,奶香雪盐／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Berry Sweet。
+forms,10455,Ruby Swirl Berry Sweet Alcremie,红钻综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Berry Sweet。
+forms,10456,Caramel Swirl Berry Sweet Alcremie,焦糖综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Berry Sweet。
+forms,10457,Rainbow Swirl Berry Sweet Alcremie,三色综合／野莓糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Berry Sweet。
+forms,10458,Vanilla Cream Love Sweet Alcremie,奶香香草／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Love Sweet。
+forms,10459,Ruby Cream Love Sweet Alcremie,奶香红钻／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Love Sweet。
+forms,10460,Matcha Cream Love Sweet Alcremie,奶香抹茶／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Love Sweet。
+forms,10461,Mint Cream Love Sweet Alcremie,奶香薄荷／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Love Sweet。
+forms,10462,Lemon Cream Love Sweet Alcremie,奶香柠檬／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Love Sweet。
+forms,10463,Salted Cream Love Sweet Alcremie,奶香雪盐／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Love Sweet。
+forms,10464,Ruby Swirl Love Sweet Alcremie,红钻综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Love Sweet。
+forms,10465,Caramel Swirl Love Sweet Alcremie,焦糖综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Love Sweet。
+forms,10466,Rainbow Swirl Love Sweet Alcremie,三色综合／爱心糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Love Sweet。
+forms,10467,Vanilla Cream Star Sweet Alcremie,奶香香草／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Star Sweet。
+forms,10468,Ruby Cream Star Sweet Alcremie,奶香红钻／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Star Sweet。
+forms,10469,Matcha Cream Star Sweet Alcremie,奶香抹茶／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Star Sweet。
+forms,10470,Mint Cream Star Sweet Alcremie,奶香薄荷／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Star Sweet。
+forms,10471,Lemon Cream Star Sweet Alcremie,奶香柠檬／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Star Sweet。
+forms,10472,Salted Cream Star Sweet Alcremie,奶香雪盐／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Star Sweet。
+forms,10473,Ruby Swirl Star Sweet Alcremie,红钻综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Star Sweet。
+forms,10474,Caramel Swirl Star Sweet Alcremie,焦糖综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Star Sweet。
+forms,10475,Rainbow Swirl Star Sweet Alcremie,三色综合／星星糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Star Sweet。
+forms,10476,Vanilla Cream Clover Sweet Alcremie,奶香香草／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Clover Sweet。
+forms,10477,Ruby Cream Clover Sweet Alcremie,奶香红钻／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Clover Sweet。
+forms,10478,Matcha Cream Clover Sweet Alcremie,奶香抹茶／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Clover Sweet。
+forms,10479,Mint Cream Clover Sweet Alcremie,奶香薄荷／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Clover Sweet。
+forms,10480,Lemon Cream Clover Sweet Alcremie,奶香柠檬／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Clover Sweet。
+forms,10481,Salted Cream Clover Sweet Alcremie,奶香雪盐／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Clover Sweet。
+forms,10482,Ruby Swirl Clover Sweet Alcremie,红钻综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Clover Sweet。
+forms,10483,Caramel Swirl Clover Sweet Alcremie,焦糖综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Clover Sweet。
+forms,10484,Rainbow Swirl Clover Sweet Alcremie,三色综合／幸运草糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Clover Sweet。
+forms,10485,Vanilla Cream Flower Sweet Alcremie,奶香香草／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Flower Sweet。
+forms,10486,Ruby Cream Flower Sweet Alcremie,奶香红钻／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Flower Sweet。
+forms,10487,Matcha Cream Flower Sweet Alcremie,奶香抹茶／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Flower Sweet。
+forms,10488,Mint Cream Flower Sweet Alcremie,奶香薄荷／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Flower Sweet。
+forms,10489,Lemon Cream Flower Sweet Alcremie,奶香柠檬／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Flower Sweet。
+forms,10490,Salted Cream Flower Sweet Alcremie,奶香雪盐／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Flower Sweet。
+forms,10491,Ruby Swirl Flower Sweet Alcremie,红钻综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Flower Sweet。
+forms,10492,Caramel Swirl Flower Sweet Alcremie,焦糖综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Flower Sweet。
+forms,10493,Rainbow Swirl Flower Sweet Alcremie,三色综合／花朵糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Flower Sweet。
+forms,10494,Vanilla Cream Ribbon Sweet Alcremie,奶香香草／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 869，糖饰见 Ribbon Sweet。
+forms,10495,Ruby Cream Ribbon Sweet Alcremie,奶香红钻／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10346，糖饰见 Ribbon Sweet。
+forms,10496,Matcha Cream Ribbon Sweet Alcremie,奶香抹茶／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10347，糖饰见 Ribbon Sweet。
+forms,10497,Mint Cream Ribbon Sweet Alcremie,奶香薄荷／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10348，糖饰见 Ribbon Sweet。
+forms,10498,Lemon Cream Ribbon Sweet Alcremie,奶香柠檬／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10349，糖饰见 Ribbon Sweet。
+forms,10499,Salted Cream Ribbon Sweet Alcremie,奶香雪盐／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10350，糖饰见 Ribbon Sweet。
+forms,10500,Ruby Swirl Ribbon Sweet Alcremie,红钻综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10351，糖饰见 Ribbon Sweet。
+forms,10501,Caramel Swirl Ribbon Sweet Alcremie,焦糖综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10352，糖饰见 Ribbon Sweet。
+forms,10502,Rainbow Swirl Ribbon Sweet Alcremie,三色综合／蝴蝶结糖饰,,,组合标签,https://wiki.52poke.com/zh-hans/形态变化,用口味和糖饰分栏标识外观，勿当独立官名。口味见 forms 10353，糖饰见 Ribbon Sweet。
+forms,dex-521-1,Female,雌性的样子,,,官网核对,https://dex.pokemon.cn/play/pokedex/0521 https://sg.portal-pokemon.com/pokedex/0521_1/,简中与英文图鉴同为 0521 的雌性高傲雉鸡。Female 是形态标签，须与物种连用。

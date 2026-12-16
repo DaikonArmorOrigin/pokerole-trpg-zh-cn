@@ -419,6 +419,16 @@ window.Book.navigation = (function () {
         if (window.__tocSpyBound) return;
         window.__tocSpyBound = true;
 
+        // 同页只改 ?id 时 Docsify 不会再次调用 doneEach。
+        // 立即取消上一个锚点的滚动校正，避免快速跳转后被拉回原位。
+        window.addEventListener('hashchange', function (event) {
+            const next = new URL(event.newURL).hash;
+            if (next !== location.hash || normalizePath(new URL(event.oldURL).hash) !== normalizePath(next)) return;
+            const id = new URLSearchParams(next.split('?')[1]).get('id');
+            if (id) anchorSettle(id);
+            else cancelAnchor();
+        });
+
         // 用 setTimeout 节流而不是 requestAnimationFrame：
         // 后台标签页 / 部分无头环境里 rAF 会被暂停，标志位卡住之后
         // 目录就再也不跟着滚动了。setTimeout 最差也只是慢一拍。
@@ -477,6 +487,16 @@ window.Book.navigation = (function () {
         window.scrollTo(0, Math.max(0, top));
     }
 
+    // 保留更名之前的章节链接和本地收藏。只在对应页面解析旧标题。
+    function currentHeading(path, id) {
+        if (path === 'icons' && id === '战斗场地') return '对战场地';
+        if (path === 'itemprice' || path === '07-items') {
+            if (id === '汉方药') return '中药';
+            if (id === '治疗用品' || id === '治疗道具') return '治愈道具';
+        }
+        return id;
+    }
+
     function anchorSettle(id) {
         if (!id) return;
         cancelAnchor();
@@ -486,6 +506,8 @@ window.Book.navigation = (function () {
         var key = id;
         try { key = decodeURIComponent(id); } catch (e) { /* 保持原样 */ }
 
+        const current = currentHeading(getCurrentPath(), key);
+        if (current !== key) id = key = current;
         var controls = new AbortController();
         var timer;
         cancelAnchor = function () {
@@ -556,5 +578,5 @@ window.Book.navigation = (function () {
     }
 
     return { bindSidebar, closeSidebar, getSidebarLinks, ensureChrome, updateBreadcrumbAndNav,
-        buildTOC, ensureTOC, bindTOCScrollSpy, backToTop, ANCHOR_OFFSET, anchorSettle, cancelAnchor: () => cancelAnchor() };
+        buildTOC, ensureTOC, bindTOCScrollSpy, backToTop, ANCHOR_OFFSET, currentHeading, anchorSettle, cancelAnchor: () => cancelAnchor() };
 })();

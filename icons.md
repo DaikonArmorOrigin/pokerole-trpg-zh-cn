@@ -26,7 +26,7 @@
 |:---:|---|---|
 | <poke-icon class="tgt foe"></poke-icon> | 单一目标 | 只针对一个角色，通常是敌人 |
 | <poke-icon class="tgt foe-random"></poke-icon> | 随机敌方 | 场上有多个敌人时随机挑一个 |
-| <poke-icon class="tgt foe-all"></poke-icon> | 范围内所有敌人 | 按等级上限挑若干个敌人 |
+| <poke-icon class="tgt foe-all"></poke-icon> | 范围内所有敌人 | 按等级对应的目标数选择敌人 |
 | <poke-icon class="tgt self"></poke-icon> | 以自身为目标 | 只影响使用者自己 |
 | <poke-icon class="tgt ally"></poke-icon> | 单一友方目标 | 己方一名同伴 |
 | <poke-icon class="tgt ally-all"></poke-icon> | 范围内自身及友方 | 使用者自己也算一个目标 |
@@ -54,7 +54,7 @@
 | <poke-icon class="mv never-miss"></poke-icon> | 无法闪避的招式 | 闪不掉，但**可以冲抵**，也吃降低命中 |
 | <poke-icon class="mv ongoing"></poke-icon> | 持续伤害 | 每轮结束时掷2颗无属性伤害骰 |
 | <poke-icon class="mv out-of-range"></poke-icon> | 超出攻击范围 | 离开主战场，多数招式够不到 |
-| <poke-icon class="mv crit"></poke-icon> | 容易击中要害 | 比要求多2个成功就击中要害（普通要3个） |
+| <poke-icon class="mv crit"></poke-icon> | 容易击中要害的招式 | 比要求多2个成功就击中要害（普通要3个） |
 | <poke-icon class="mv lethal"></poke-icon> | 致命伤害 | 只有开可选规则、且下了「无慈悲」指令才生效 |
 | <poke-icon class="mv powder"></poke-icon> | 粉末类招式 | 草属性与防尘特性免疫 |
 | <poke-icon class="mv rampage"></poke-icon> | 暴走状态 | 每回合最多连打3次，结束后陷入混乱 |
@@ -88,7 +88,7 @@
 | <span class="clock scene"></span> | 完整场景 | 效果持续整个场景，是对战外效果的最长时限 |
 | <span class="clock" data-n="1"></span> <span class="clock" data-n="3"></span> | 持续轮数 | 数字代表效果持续几轮 |
 
-## 战斗场地
+## 对战场地
 
 整场生效的规则或场地条件。
 

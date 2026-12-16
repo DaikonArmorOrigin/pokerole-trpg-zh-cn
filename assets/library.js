@@ -85,7 +85,10 @@ window.Book.library = (function () {
     function bookmarks() {
         const list = saved.read();
         return Array.isArray(list) ? list.filter(item => item && /^[a-z0-9-]+$/.test(item.path) &&
-            ['path','id','chapter','title'].every(k => typeof item[k] === 'string')) : [];
+            ['path','id','chapter','title'].every(k => typeof item[k] === 'string')).map(item => {
+            const id = navigation.currentHeading(item.path, item.id);
+            return id === item.id ? item : { ...item, id, title: id };
+        }) : [];
     }
     function same(a, b) { return a?.path === b.path && a.id === b.id; }
     function position() {

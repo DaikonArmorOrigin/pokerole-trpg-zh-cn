@@ -1,0 +1,433 @@
+table,id,en,zh,slug,status
+abilities,10001,Mountaineer,,,缺简中
+abilities,10002,Wave Rider,,,缺简中
+abilities,10003,Skater,,,缺简中
+abilities,10004,Thrust,,,缺简中
+abilities,10005,Perception,,,缺简中
+abilities,10006,Parry,,,缺简中
+abilities,10007,Instinct,,,缺简中
+abilities,10008,Dodge,,,缺简中
+abilities,10009,Jagged Edge,,,缺简中
+abilities,10010,Frostbite,,,缺简中
+abilities,10011,Tenacity,,,缺简中
+abilities,10012,Pride,,,缺简中
+abilities,10013,Deep Sleep,,,缺简中
+abilities,10014,Power Nap,,,缺简中
+abilities,10015,Spirit,,,缺简中
+abilities,10016,Warm Blanket,,,缺简中
+abilities,10017,Gulp,,,缺简中
+abilities,10018,Herbivore,,,缺简中
+abilities,10019,Sandpit,,,缺简中
+abilities,10020,Hot Blooded,,,缺简中
+abilities,10021,Medic,,,缺简中
+abilities,10022,Life Force,,,缺简中
+abilities,10023,Lunchbox,,,缺简中
+abilities,10024,Nurse,,,缺简中
+abilities,10025,Melee,,,缺简中
+abilities,10026,Sponge,,,缺简中
+abilities,10027,Bodyguard,,,缺简中
+abilities,10028,Hero,,,缺简中
+abilities,10029,Last Bastion,,,缺简中
+abilities,10030,Stealth,,,缺简中
+abilities,10031,Vanguard,,,缺简中
+abilities,10032,Nomad,,,缺简中
+abilities,10033,Sequence,,,缺简中
+abilities,10034,Grass Cloak,,,缺简中
+abilities,10035,Celebrate,,,缺简中
+abilities,10036,Lullaby,,,缺简中
+abilities,10037,Calming,,,缺简中
+abilities,10038,Daze,,,缺简中
+abilities,10039,Frighten,,,缺简中
+abilities,10040,Interference,,,缺简中
+abilities,10041,Mood Maker,,,缺简中
+abilities,10042,Confidence,,,缺简中
+abilities,10043,Fortune,,,缺简中
+abilities,10044,Bonanza,,,缺简中
+abilities,10045,Explode,,,缺简中
+abilities,10046,Omnipotent,,,缺简中
+abilities,10047,Share,,,缺简中
+abilities,10048,Black Hole,,,缺简中
+abilities,10049,Shadow Dash,,,缺简中
+abilities,10050,Sprint,,,缺简中
+abilities,10051,Disgust,,,缺简中
+abilities,10052,High-rise,,,缺简中
+abilities,10053,Climber,,,缺简中
+abilities,10054,Flame Boost,,,缺简中
+abilities,10055,Aqua Boost,,,缺简中
+abilities,10056,Run Up,,,缺简中
+abilities,10057,Conqueror,,,缺简中
+abilities,10058,Shackle,,,缺简中
+abilities,10059,Decoy,,,缺简中
+abilities,10060,Shield,,,缺简中
+items,114,Grass Mail,,grass-mail,缺简中
+items,115,Flame Mail,,flame-mail,缺简中
+items,116,Bubble Mail,,bubble-mail,缺简中
+items,117,Bloom Mail,,bloom-mail,缺简中
+items,118,Tunnel Mail,,tunnel-mail,缺简中
+items,119,Steel Mail,,steel-mail,缺简中
+items,120,Heart Mail,,heart-mail,缺简中
+items,121,Snow Mail,,snow-mail,缺简中
+items,122,Space Mail,,space-mail,缺简中
+items,123,Air Mail,,air-mail,缺简中
+items,124,Mosaic Mail,,mosaic-mail,缺简中
+items,125,Brick Mail,,brick-mail,缺简中
+items,404,HM08,,hm08,缺简中
+items,427,Bicycle,,bicycle,缺简中
+items,515,Orange Mail,,orange-mail,缺简中
+items,516,Harbor Mail,,harbor-mail,缺简中
+items,517,Glitter Mail,,glitter-mail,缺简中
+items,518,Mech Mail,,mech-mail,缺简中
+items,519,Wood Mail,,wood-mail,缺简中
+items,520,Wave Mail,,wave-mail,缺简中
+items,521,Bead Mail,,bead-mail,缺简中
+items,522,Shadow Mail,,shadow-mail,缺简中
+items,523,Tropic Mail,,tropic-mail,缺简中
+items,524,Dream Mail,,dream-mail,缺简中
+items,525,Fab Mail,,fab-mail,缺简中
+items,526,Retro Mail,,retro-mail,缺简中
+items,530,Devon Goods,,devon-goods,缺简中
+items,532,Pokéblock Case,,pokeblock-case,缺简中
+items,538,Rm. 1 Key,,rm-1-key,缺简中
+items,539,Rm. 2 Key,,rm-2-key,缺简中
+items,540,Rm. 4 Key,,rm-4-key,缺简中
+items,541,Rm. 6 Key,,rm-6-key,缺简中
+items,543,Oak’s Parcel,,oaks-parcel,缺简中
+items,545,Bike Voucher,,bike-voucher,缺简中
+items,549,Fame Checker,,fame-checker,缺简中
+items,551,Berry Pouch,,berry-pouch,缺简中
+items,552,Teachy TV,,teachy-tv,缺简中
+items,553,Tri-Pass,,tri-pass,缺简中
+items,554,Rainbow Pass,,rainbow-pass,缺简中
+items,556,MysticTicket,,mysticticket,缺简中
+items,557,AuroraTicket,,auroraticket,缺简中
+items,558,Powder Jar,,powder-jar,缺简中
+items,559,Ruby,,ruby,缺简中
+items,560,Sapphire,,sapphire,缺简中
+items,561,Magma Emblem,,magma-emblem,缺简中
+items,562,Old Sea Map,,old-sea-map,缺简中
+items,663,god stone,,god-stone,缺简中
+items,2064,Exercise Ball,瑜珈球,exercise-ball,有分歧
+regions,11,Orre,,,缺简中
+locations,40,Lost Tower,,lost-tower,缺简中
+locations,71,Cinnabar Island,,cinnabar-island,缺简中
+locations,148,Unknown; all Poliwag,,unknown-all-poliwag,缺简中
+locations,149,Unknown; all Rattata,,unknown-all-rattata,缺简中
+locations,150,Unknown; all bugs,,unknown-all-bugs,缺简中
+locations,158,Kanto Power Plant,,kanto-power-plant,缺简中
+locations,253,Day-Care Couple,,day-care-couple,缺简中
+locations,254,Link trade (arrive),,link-trade-arrive,缺简中
+locations,255,Link trade (met),,link-trade-met,缺简中
+locations,256,Kanto,,kanto,缺简中
+locations,257,Johto,,johto,缺简中
+locations,258,Hoenn,,hoenn,缺简中
+locations,259,Sinnoh,,sinnoh,缺简中
+locations,260,Distant land,,distant-land,缺简中
+locations,261,Traveling Man,,traveling-man,缺简中
+locations,262,Riley,,riley,缺简中
+locations,263,Cynthia,,cynthia,缺简中
+locations,264,Mystery Zone,,mystery-zone,缺简中
+locations,265,Lovely place,,lovely-place,缺简中
+locations,266,Pokémon Ranger,,pokemon-ranger,缺简中
+locations,267,Faraway place,,faraway-place,缺简中
+locations,268,Pokémon Movie,,pokemon-movie,缺简中
+locations,269,Pokémon Movie 06,,pokemon-movie-06,缺简中
+locations,270,Pokémon Movie 07,,pokemon-movie-07,缺简中
+locations,271,Pokémon Movie 08,,pokemon-movie-08,缺简中
+locations,272,Pokémon Movie 09,,pokemon-movie-09,缺简中
+locations,273,Pokémon Movie 10,,pokemon-movie-10,缺简中
+locations,274,Pokémon Movie 11,,pokemon-movie-11,缺简中
+locations,275,Pokémon Movie 12,,pokemon-movie-12,缺简中
+locations,276,Pokémon Movie 13,,pokemon-movie-13,缺简中
+locations,277,Pokémon Movie 14,,pokemon-movie-14,缺简中
+locations,278,Pokémon Movie 15,,pokemon-movie-15,缺简中
+locations,279,Pokémon Movie 16,,pokemon-movie-16,缺简中
+locations,280,Pokémon Cartoon,,pokemon-cartoon,缺简中
+locations,281,Space World,,space-world,缺简中
+locations,282,Space World 06,,space-world-06,缺简中
+locations,283,Space World 07,,space-world-07,缺简中
+locations,284,Space World 08,,space-world-08,缺简中
+locations,285,Space World 09,,space-world-09,缺简中
+locations,286,Space World 10,,space-world-10,缺简中
+locations,287,Space World 11,,space-world-11,缺简中
+locations,288,Space World 12,,space-world-12,缺简中
+locations,289,Space World 13,,space-world-13,缺简中
+locations,290,Space World 14,,space-world-14,缺简中
+locations,291,Space World 15,,space-world-15,缺简中
+locations,292,Space World 16,,space-world-16,缺简中
+locations,293,Pokémon Festa,,pokemon-festa,缺简中
+locations,294,Pokémon Festa 06,,pokemon-festa-06,缺简中
+locations,295,Pokémon Festa 07,,pokemon-festa-07,缺简中
+locations,296,Pokémon Festa 08,,pokemon-festa-08,缺简中
+locations,297,Pokémon Festa 09,,pokemon-festa-09,缺简中
+locations,298,Pokémon Festa 10,,pokemon-festa-10,缺简中
+locations,299,Pokémon Festa 11,,pokemon-festa-11,缺简中
+locations,300,Pokémon Festa 12,,pokemon-festa-12,缺简中
+locations,301,Pokémon Festa 13,,pokemon-festa-13,缺简中
+locations,302,Pokémon Festa 14,,pokemon-festa-14,缺简中
+locations,303,Pokémon Festa 15,,pokemon-festa-15,缺简中
+locations,304,Pokémon Festa 16,,pokemon-festa-16,缺简中
+locations,305,POKéPARK,,pokepark,缺简中
+locations,306,POKéPARK 06,,pokepark-06,缺简中
+locations,307,POKéPARK 07,,pokepark-07,缺简中
+locations,308,POKéPARK 08,,pokepark-08,缺简中
+locations,309,POKéPARK 09,,pokepark-09,缺简中
+locations,310,POKéPARK 10,,pokepark-10,缺简中
+locations,311,POKéPARK 11,,pokepark-11,缺简中
+locations,312,POKéPARK 12,,pokepark-12,缺简中
+locations,313,POKéPARK 13,,pokepark-13,缺简中
+locations,314,POKéPARK 14,,pokepark-14,缺简中
+locations,315,POKéPARK 15,,pokepark-15,缺简中
+locations,316,POKéPARK 16,,pokepark-16,缺简中
+locations,317,Pokémon Center,,pokemon-center,缺简中
+locations,318,PC Tokyo,,pc-tokyo,缺简中
+locations,319,PC Osaka,,pc-osaka,缺简中
+locations,320,PC Fukuoka,,pc-fukuoka,缺简中
+locations,321,PC Nagoya,,pc-nagoya,缺简中
+locations,322,PC Sapporo,,pc-sapporo,缺简中
+locations,323,PC Yokohama,,pc-yokohama,缺简中
+locations,324,Nintendo World,,nintendo-world,缺简中
+locations,325,Pokémon Event,,pokemon-event,缺简中
+locations,326,Pokémon Event 06,,pokemon-event-06,缺简中
+locations,327,Pokémon Event 07,,pokemon-event-07,缺简中
+locations,328,Pokémon Event 08,,pokemon-event-08,缺简中
+locations,329,Pokémon Event 09,,pokemon-event-09,缺简中
+locations,330,Pokémon Event 10,,pokemon-event-10,缺简中
+locations,331,Pokémon Event 11,,pokemon-event-11,缺简中
+locations,332,Pokémon Event 12,,pokemon-event-12,缺简中
+locations,333,Pokémon Event 13,,pokemon-event-13,缺简中
+locations,334,Pokémon Event 14,,pokemon-event-14,缺简中
+locations,335,Pokémon Event 15,,pokemon-event-15,缺简中
+locations,336,Pokémon Event 16,,pokemon-event-16,缺简中
+locations,337,Wi-Fi Event,,wi-fi-event,缺简中
+locations,338,Wi-Fi Gift,,wi-fi-gift,缺简中
+locations,339,Pokémon Fan Club,,pokemon-fan-club,缺简中
+locations,340,Event Site,,event-site,缺简中
+locations,341,Concert Event,,concert-event,缺简中
+locations,342,Mr. Pokémon,,mr-pokemon,缺简中
+locations,343,Primo,,primo,缺简中
+locations,490,Altering Cave,,hoenn-altering-cave,缺简中
+locations,497,Viapos Chamber,,viapos-chamber,缺简中
+locations,529,Altering Cave,,kanto-altering-cave,缺简中
+locations,560,Nature Sanctuary,,nature-sanctuary,缺简中
+locations,561,Medal Secretariat,,medal-secretariat,缺简中
+locations,563,Rocky Mountain Room,,rocky-mountain-room,缺简中
+locations,564,Glacier Room,,glacier-room,缺简中
+locations,565,Iron Room,,iron-room,缺简中
+locations,575,Underwater,,underwater,缺简中
+locations,584,???,,inside-of-truck,缺简中
+locations,586,Battle Tower,,hoenn-battle-tower,缺简中
+locations,658,Pokémon League,,kalos-pokemon-league,缺简中
+locations,799,Roaming Kanto,,roaming-kanto,缺简中
+locations,800,Roaming Johto,,roaming-johto,缺简中
+locations,801,Roaming Hoenn,,roaming-hoenn,缺简中
+locations,802,Roaming Sinnoh,,roaming-sinnoh,缺简中
+locations,810,Birth Island,,birth-island,缺简中
+locations,811,Navel Rock,,navel-rock,缺简中
+locations,813,Hoenn Battle Frontier,,hoenn-battle-frontier,缺简中
+locations,814,Johto Safari Zone,,johto-safari-zone,缺简中
+locations,839,Grasswither Shrine,,grasswither-shrine,缺简中
+locations,853,Icerend Shrine,,icerend-shrine,缺简中
+locations,861,Groundblight Shrine,,groundblight-shrine,缺简中
+locations,862,Firescourge Shrine,,firescourge-shrine,缺简中
+locations,969,Coastlands Base Camp,,coastlands-camp,缺简中
+locations,989,Heights Base Camp,,heights-camp,缺简中
+locations,1024,Space-time distortion,,space-time-distortion,缺简中
+locations,1052,Poké Pelago,,poke-pelago,缺简中
+locations,1054,Unova (Roaming),,roaming-unova,缺简中
+locations,1055,Mossdeep Space Center,,mossdeep-space-center,缺简中
+locations,1056,Kalos (Roaming),,roaming-kalos,缺简中
+locations,1082,League Club Room,,league-club-room,缺简中
+locations,1095,Outskirt Stand,,outskirt-stand,缺简中
+locations,1096,Phenac City,,phenac-city,缺简中
+locations,1097,Snagem Hideout,,snagem-hideout,缺简中
+locations,1098,Shadow Pokémon Lab,,shadow-pokemon-lab,缺简中
+locations,1099,Pyrite Town,,pyrite-town,缺简中
+locations,1100,Pyrite Bldg,,pyrite-bldg,缺简中
+locations,1101,Pyrite Cave,,pyrite-cave,缺简中
+locations,1102,Realgam Tower,,realgam-tower,缺简中
+locations,1103,Agate Village,,agate-village,缺简中
+locations,1104,The Under,,the-under,缺简中
+locations,1105,Mt. Battle,,mt-battle,缺简中
+locations,1106,Pokemon Hq Lab,,pokemon-hq-lab,缺简中
+locations,1107,Gateon Port,,gateon-port,缺简中
+locations,1108,Cipher Lab,,cipher-lab,缺简中
+locations,1109,Pokespot,,pokespot,缺简中
+locations,1110,ONBS,,onbs,缺简中
+locations,1111,Cipher Key Lair,,cipher-key-lair,缺简中
+locations,1112,Citadark Isle,,citadark-isle,缺简中
+locations,1113,Kanto Underground Path,,kanto-underground-path,缺简中
+locations,1116,Random caves across the Isle of Armor,,isle-of-armor-caves,缺简中
+locations,1117,Roaming Galar Wild Areas,,roaming-galar-wild-area,缺简中
+locations,1118,Roaming the Isle of Armor,,roaming-isle-of-armor,缺简中
+locations,1119,Roaming the Crown Tundra,,roaming-crown-tundra,缺简中
+locations,1120,Max Dens in the Galar Wild Area,,galar-wild-area-max-dens,缺简中
+locations,1121,,,kalos-berry-fields,缺简中
+forms,201,Unown A,,unown-a,缺简中
+forms,414,,,mothim-plant,缺简中
+forms,493,Normal Arceus,,arceus-normal,缺简中
+forms,664,,,scatterbug-icy-snow,缺简中
+forms,665,,,spewpa-icy-snow,缺简中
+forms,10001,Unown B,,unown-b,缺简中
+forms,10002,Unown C,,unown-c,缺简中
+forms,10003,Unown D,,unown-d,缺简中
+forms,10004,Unown E,,unown-e,缺简中
+forms,10005,Unown F,,unown-f,缺简中
+forms,10006,Unown G,,unown-g,缺简中
+forms,10007,Unown H,,unown-h,缺简中
+forms,10008,Unown I,,unown-i,缺简中
+forms,10009,Unown J,,unown-j,缺简中
+forms,10010,Unown K,,unown-k,缺简中
+forms,10011,Unown L,,unown-l,缺简中
+forms,10012,Unown M,,unown-m,缺简中
+forms,10013,Unown N,,unown-n,缺简中
+forms,10014,Unown O,,unown-o,缺简中
+forms,10015,Unown P,,unown-p,缺简中
+forms,10016,Unown Q,,unown-q,缺简中
+forms,10017,Unown R,,unown-r,缺简中
+forms,10018,Unown S,,unown-s,缺简中
+forms,10019,Unown T,,unown-t,缺简中
+forms,10020,Unown U,,unown-u,缺简中
+forms,10021,Unown V,,unown-v,缺简中
+forms,10022,Unown W,,unown-w,缺简中
+forms,10023,Unown X,,unown-x,缺简中
+forms,10024,Unown Y,,unown-y,缺简中
+forms,10025,Unown Z,,unown-z,缺简中
+forms,10026,Unown !,,unown-exclamation,缺简中
+forms,10027,Unown ?,,unown-question,缺简中
+forms,10041,Bug Arceus,,arceus-bug,缺简中
+forms,10042,Dark Arceus,,arceus-dark,缺简中
+forms,10043,Dragon Arceus,,arceus-dragon,缺简中
+forms,10044,Electric Arceus,,arceus-electric,缺简中
+forms,10045,Fighting Arceus,,arceus-fighting,缺简中
+forms,10046,Fire Arceus,,arceus-fire,缺简中
+forms,10047,Flying Arceus,,arceus-flying,缺简中
+forms,10048,Ghost Arceus,,arceus-ghost,缺简中
+forms,10049,Grass Arceus,,arceus-grass,缺简中
+forms,10050,Ground Arceus,,arceus-ground,缺简中
+forms,10051,Ice Arceus,,arceus-ice,缺简中
+forms,10052,Poison Arceus,,arceus-poison,缺简中
+forms,10053,Psychic Arceus,,arceus-psychic,缺简中
+forms,10054,Rock Arceus,,arceus-rock,缺简中
+forms,10055,Steel Arceus,,arceus-steel,缺简中
+forms,10056,Water Arceus,,arceus-water,缺简中
+forms,10057,??? Arceus,,arceus-unknown,缺简中
+forms,10065,Spiky-eared Pichu,,pichu-spiky-eared,缺简中
+forms,10085,Fairy Arceus,,arceus-fairy,缺简中
+forms,10182,Pikachu Rock Star,,pikachu-rock-star,缺简中
+forms,10183,Pikachu Belle,,pikachu-belle,缺简中
+forms,10184,Pikachu Pop Star,,pikachu-pop-star,缺简中
+forms,10185,Pikachu Ph.D.,,pikachu-phd,缺简中
+forms,10186,Pikachu Libre,,pikachu-libre,缺简中
+forms,10187,Cosplay Pikachu,,pikachu-cosplay,缺简中
+forms,10195,Totem Alolan Raticate,,raticate-totem-alola,缺简中
+forms,10218,Battle Bond Greninja,,greninja-battle-bond,缺简中
+forms,10223,Totem Gumshoos,,gumshoos-totem,缺简中
+forms,10224,Totem Vikavolt,,vikavolt-totem,缺简中
+forms,10230,Totem Lurantis,,lurantis-totem,缺简中
+forms,10231,Totem Salazzle,,salazzle-totem,缺简中
+forms,10263,Totem Disguised Mimikyu,,mimikyu-totem-disguised,缺简中
+forms,10264,Totem Busted Mimikyu,,mimikyu-totem-busted,缺简中
+forms,10265,Totem Kommo-o,,kommo-o-totem,缺简中
+forms,10268,Totem Alolan Marowak,,marowak-totem,缺简中
+forms,10269,,,mothim-sandy,缺简中
+forms,10270,,,mothim-trash,缺简中
+forms,10271,,,scatterbug-polar,缺简中
+forms,10272,,,scatterbug-tundra,缺简中
+forms,10273,,,scatterbug-continental,缺简中
+forms,10274,,,scatterbug-garden,缺简中
+forms,10275,,,scatterbug-elegant,缺简中
+forms,10276,,,scatterbug-meadow,缺简中
+forms,10277,,,scatterbug-modern,缺简中
+forms,10278,,,scatterbug-marine,缺简中
+forms,10279,,,scatterbug-archipelago,缺简中
+forms,10280,,,scatterbug-high-plains,缺简中
+forms,10281,,,scatterbug-sandstorm,缺简中
+forms,10282,,,scatterbug-river,缺简中
+forms,10283,,,scatterbug-monsoon,缺简中
+forms,10284,,,scatterbug-savanna,缺简中
+forms,10285,,,scatterbug-sun,缺简中
+forms,10286,,,scatterbug-ocean,缺简中
+forms,10287,,,scatterbug-jungle,缺简中
+forms,10288,,,scatterbug-fancy,缺简中
+forms,10289,,,scatterbug-poke-ball,缺简中
+forms,10290,,,spewpa-polar,缺简中
+forms,10291,,,spewpa-tundra,缺简中
+forms,10292,,,spewpa-continental,缺简中
+forms,10293,,,spewpa-garden,缺简中
+forms,10294,,,spewpa-elegant,缺简中
+forms,10295,,,spewpa-meadow,缺简中
+forms,10296,,,spewpa-modern,缺简中
+forms,10297,,,spewpa-marine,缺简中
+forms,10298,,,spewpa-archipelago,缺简中
+forms,10299,,,spewpa-high-plains,缺简中
+forms,10300,,,spewpa-sandstorm,缺简中
+forms,10301,,,spewpa-river,缺简中
+forms,10302,,,spewpa-monsoon,缺简中
+forms,10303,,,spewpa-savanna,缺简中
+forms,10304,,,spewpa-sun,缺简中
+forms,10305,,,spewpa-ocean,缺简中
+forms,10306,,,spewpa-jungle,缺简中
+forms,10307,,,spewpa-fancy,缺简中
+forms,10308,,,spewpa-poke-ball,缺简中
+forms,10309,Totem Ribombee,,ribombee-totem,缺简中
+forms,10310,Own Tempo Rockruff,,rockruff-own-tempo,缺简中
+forms,10312,Totem Araquanid,,araquanid-totem,缺简中
+forms,10313,Totem Togedemaru,,togedemaru-totem,缺简中
+forms,10317,Partner Pikachu,,pikachu-starter,缺简中
+forms,10318,Partner Eevee,,eevee-starter,缺简中
+forms,10377,Gigantamax Melmetal,,melmetal-gmax,缺简中
+forms,10449,Vanilla Cream Berry Sweet Alcremie,,alcremie-vanilla-cream-berry-sweet,缺简中
+forms,10450,Ruby Cream Berry Sweet Alcremie,,alcremie-ruby-cream-berry-sweet,缺简中
+forms,10451,Matcha Cream Berry Sweet Alcremie,,alcremie-matcha-cream-berry-sweet,缺简中
+forms,10452,Mint Cream Berry Sweet Alcremie,,alcremie-mint-cream-berry-sweet,缺简中
+forms,10453,Lemon Cream Berry Sweet Alcremie,,alcremie-lemon-cream-berry-sweet,缺简中
+forms,10454,Salted Cream Berry Sweet Alcremie,,alcremie-salted-cream-berry-sweet,缺简中
+forms,10455,Ruby Swirl Berry Sweet Alcremie,,alcremie-ruby-swirl-berry-sweet,缺简中
+forms,10456,Caramel Swirl Berry Sweet Alcremie,,alcremie-caramel-swirl-berry-sweet,缺简中
+forms,10457,Rainbow Swirl Berry Sweet Alcremie,,alcremie-rainbow-swirl-berry-sweet,缺简中
+forms,10458,Vanilla Cream Love Sweet Alcremie,,alcremie-vanilla-cream-love-sweet,缺简中
+forms,10459,Ruby Cream Love Sweet Alcremie,,alcremie-ruby-cream-love-sweet,缺简中
+forms,10460,Matcha Cream Love Sweet Alcremie,,alcremie-matcha-cream-love-sweet,缺简中
+forms,10461,Mint Cream Love Sweet Alcremie,,alcremie-mint-cream-love-sweet,缺简中
+forms,10462,Lemon Cream Love Sweet Alcremie,,alcremie-lemon-cream-love-sweet,缺简中
+forms,10463,Salted Cream Love Sweet Alcremie,,alcremie-salted-cream-love-sweet,缺简中
+forms,10464,Ruby Swirl Love Sweet Alcremie,,alcremie-ruby-swirl-love-sweet,缺简中
+forms,10465,Caramel Swirl Love Sweet Alcremie,,alcremie-caramel-swirl-love-sweet,缺简中
+forms,10466,Rainbow Swirl Love Sweet Alcremie,,alcremie-rainbow-swirl-love-sweet,缺简中
+forms,10467,Vanilla Cream Star Sweet Alcremie,,alcremie-vanilla-cream-star-sweet,缺简中
+forms,10468,Ruby Cream Star Sweet Alcremie,,alcremie-ruby-cream-star-sweet,缺简中
+forms,10469,Matcha Cream Star Sweet Alcremie,,alcremie-matcha-cream-star-sweet,缺简中
+forms,10470,Mint Cream Star Sweet Alcremie,,alcremie-mint-cream-star-sweet,缺简中
+forms,10471,Lemon Cream Star Sweet Alcremie,,alcremie-lemon-cream-star-sweet,缺简中
+forms,10472,Salted Cream Star Sweet Alcremie,,alcremie-salted-cream-star-sweet,缺简中
+forms,10473,Ruby Swirl Star Sweet Alcremie,,alcremie-ruby-swirl-star-sweet,缺简中
+forms,10474,Caramel Swirl Star Sweet Alcremie,,alcremie-caramel-swirl-star-sweet,缺简中
+forms,10475,Rainbow Swirl Star Sweet Alcremie,,alcremie-rainbow-swirl-star-sweet,缺简中
+forms,10476,Vanilla Cream Clover Sweet Alcremie,,alcremie-vanilla-cream-clover-sweet,缺简中
+forms,10477,Ruby Cream Clover Sweet Alcremie,,alcremie-ruby-cream-clover-sweet,缺简中
+forms,10478,Matcha Cream Clover Sweet Alcremie,,alcremie-matcha-cream-clover-sweet,缺简中
+forms,10479,Mint Cream Clover Sweet Alcremie,,alcremie-mint-cream-clover-sweet,缺简中
+forms,10480,Lemon Cream Clover Sweet Alcremie,,alcremie-lemon-cream-clover-sweet,缺简中
+forms,10481,Salted Cream Clover Sweet Alcremie,,alcremie-salted-cream-clover-sweet,缺简中
+forms,10482,Ruby Swirl Clover Sweet Alcremie,,alcremie-ruby-swirl-clover-sweet,缺简中
+forms,10483,Caramel Swirl Clover Sweet Alcremie,,alcremie-caramel-swirl-clover-sweet,缺简中
+forms,10484,Rainbow Swirl Clover Sweet Alcremie,,alcremie-rainbow-swirl-clover-sweet,缺简中
+forms,10485,Vanilla Cream Flower Sweet Alcremie,,alcremie-vanilla-cream-flower-sweet,缺简中
+forms,10486,Ruby Cream Flower Sweet Alcremie,,alcremie-ruby-cream-flower-sweet,缺简中
+forms,10487,Matcha Cream Flower Sweet Alcremie,,alcremie-matcha-cream-flower-sweet,缺简中
+forms,10488,Mint Cream Flower Sweet Alcremie,,alcremie-mint-cream-flower-sweet,缺简中
+forms,10489,Lemon Cream Flower Sweet Alcremie,,alcremie-lemon-cream-flower-sweet,缺简中
+forms,10490,Salted Cream Flower Sweet Alcremie,,alcremie-salted-cream-flower-sweet,缺简中
+forms,10491,Ruby Swirl Flower Sweet Alcremie,,alcremie-ruby-swirl-flower-sweet,缺简中
+forms,10492,Caramel Swirl Flower Sweet Alcremie,,alcremie-caramel-swirl-flower-sweet,缺简中
+forms,10493,Rainbow Swirl Flower Sweet Alcremie,,alcremie-rainbow-swirl-flower-sweet,缺简中
+forms,10494,Vanilla Cream Ribbon Sweet Alcremie,,alcremie-vanilla-cream-ribbon-sweet,缺简中
+forms,10495,Ruby Cream Ribbon Sweet Alcremie,,alcremie-ruby-cream-ribbon-sweet,缺简中
+forms,10496,Matcha Cream Ribbon Sweet Alcremie,,alcremie-matcha-cream-ribbon-sweet,缺简中
+forms,10497,Mint Cream Ribbon Sweet Alcremie,,alcremie-mint-cream-ribbon-sweet,缺简中
+forms,10498,Lemon Cream Ribbon Sweet Alcremie,,alcremie-lemon-cream-ribbon-sweet,缺简中
+forms,10499,Salted Cream Ribbon Sweet Alcremie,,alcremie-salted-cream-ribbon-sweet,缺简中
+forms,10500,Ruby Swirl Ribbon Sweet Alcremie,,alcremie-ruby-swirl-ribbon-sweet,缺简中
+forms,10501,Caramel Swirl Ribbon Sweet Alcremie,,alcremie-caramel-swirl-ribbon-sweet,缺简中
+forms,10502,Rainbow Swirl Ribbon Sweet Alcremie,,alcremie-rainbow-swirl-ribbon-sweet,缺简中
+forms,dex-521-1,,雌性的样子,,官网核对
