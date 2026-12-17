@@ -1280,8 +1280,8 @@ body[data-chapter="00"] .markdown-section h1 + p {
 
 /* ---------- 22.5 点数图例 ----------
    02 章「基础能力」开头那六条 `- {{1}} 点为低`，
-   原书排成两列图例，这里照做。 */
-.markdown-section ul:has(> li .attribute-dots) {
+   仅这里按图例分栏。道馆队伍等列表中的点数跟随正文换行。 */
+body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 4px 18px;
@@ -1290,7 +1290,7 @@ body[data-chapter="00"] .markdown-section h1 + p {
     list-style: none;
 }
 
-.markdown-section ul:has(> li .attribute-dots) > li {
+body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) > li {
     display: flex;
     align-items: center;
     gap: 0.5em;
@@ -1300,16 +1300,47 @@ body[data-chapter="00"] .markdown-section h1 + p {
     color: var(--ink);
 }
 
-.markdown-section ul:has(> li .attribute-dots) > li::before { display: none; }
+body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) > li::before { display: none; }
 
 @media (max-width: 640px) {
-    .markdown-section ul:has(> li .attribute-dots) {
+    body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 2px 12px;
     }
-    .markdown-section ul:has(> li .attribute-dots) > li {
+    body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) > li {
         font-size: 0.86rem;
     }
+}
+
+/* 保持第十一章的能力名与点数、属性与招式名在同一行。 */
+.markdown-section .gm-stat {
+    display: inline-block;
+    white-space: nowrap;
+}
+
+/* 第十一章表格和列表的原书小图，保留各自的长宽比。 */
+.markdown-section img.gm-portrait {
+    width: 3.25rem;
+    height: 3.25rem;
+    object-fit: contain;
+    vertical-align: middle;
+    margin: 0 .25rem 0 0;
+}
+.markdown-section td img.gm-portrait {
+    min-width: 3.25rem;
+    margin: .25rem 0 0;
+}
+@media (max-width: 960px) {
+    /* 让栖息地表沿用横向滚动，避免名字和等级被挤成单字列。 */
+    .markdown-section td:has(.gm-portrait) + td {
+        min-width: 8em;
+    }
+}
+.markdown-section td img.gm-sides {
+    display: block;
+    width: 7rem;
+    height: auto;
+    margin: .35rem auto 0;
 }
 
 /* ---------- 25. 开团速查台（gm-screen.md） ----------

@@ -54,6 +54,8 @@
 >
 > 买下的所有大件物品都会封装进精灵球里，方便收纳与随身携带。
 
+<figure class="rule-art"><img src="assets/img/items-hoppip.webp" alt="四只毽子草随风飘过"></figure>
+
 ## 旅行装备
 
 别忘了，宝可梦世界的疆域辽阔，路途极为漫长。你的旅程将穿越道路、森林、山脉、雪峰、沙漠、海洋，甚至直上云霄。
@@ -323,6 +325,8 @@
 
 这里介绍的只是所有定制球的冰山一角。定制球的效果千变万化，尽可按你的想法自行设计。
 
+<figure class="rule-art"><img src="assets/img/items-mart.webp" alt="友好商店外，精灵球射出的红光照向飞过的豆豆鸽"></figure>
+
 ## 宝可梦养护
 
 你的宝可梦伙伴需要悉心照料。你们是一个团队，彼此的安全与照应都仰赖对方。想要让宝可梦健康成长、与你相处融洽，就必须满足它们的基本需求——绝不能把它们关在精灵球里好几天，只在对战时才放出来。若想妥善照顾伙伴，请备齐以下物品。
@@ -357,6 +361,8 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-piece-of-accessory.webp" alt="饰品">饰品 | 400 | 缎带、帽子、项圈，以及一切能让伙伴显得格外耀眼的小配饰。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-pokemon-costume.webp" alt="宝可梦服装">宝可梦服装 | 3,500 | 时髦的服饰。伙伴穿上肯定惊艳十足，它们自己也会爱不释手！ |
 
+<figure class="rule-art"><img src="assets/img/items-grooming.webp" alt="系着蝴蝶结的阿罗拉六尾和六尾正在接受美容护理"></figure>
+
 ### 维生素
 
 有些宝可梦在特定方面不够拿手，也有些在培养某些特质时颇为吃力。有的训练家埋头苦练，也有的训练家懂得巧练！
@@ -387,6 +393,8 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-rare-candy.webp" alt="神奇糖果">神奇糖果 | 任意1项基础能力／数值+1 | 非卖品 | 千万别收陌生人给的糖果……不过，也许就破例这一次？ |
 
 当旁人看到你神采奕奕、生龙活虎的宝可梦走过时，肯定会立刻上前追问你的培育秘诀。
+
+<figure class="rule-art"><img src="assets/img/items-picnic.webp" alt="帐篷旁，皮卡丘和伊布坐在野餐桌前用餐"></figure>
 
 ## 进化道具
 
@@ -421,6 +429,8 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-dusk-stone.webp" alt="暗之石">暗之石 | 10,000 | 宛如微型黑洞，仿佛能吸走整个房间的光亮与欢愉。极为罕见。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-dawn-stone.webp" alt="觉醒之石">觉醒之石 | 10,000 | 天青色的矿石，日出时会绽放1分钟刺目光芒。极为罕见。 |
 
+<figure class="rule-art"><img src="assets/img/items-river.webp" alt="圈圈熊伸爪去捉跃出水面的鲤鱼王，岸边树上挂着两只榛果球"></figure>
+
 ## 招式学习器与记录
 
 借助<a href="#/06-training?id=招式学习器与招式记录">招式学习器（TM）与招式记录（TR）</a>，可以教会宝可梦它们平时无法自然习得的招式。不过可要当心——它们替你省下的历练功夫，全都会从你的钱包里扣回来！
@@ -435,6 +445,8 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-tr-high-power.webp" alt="招式记录·强力">招式记录·强力 | 4及以上 | 25,000 | 载有教学指南的招式记录，仅可教会**1只**宝可梦某项高威力物理或特殊招式。 |
 
 你尽可以自行设计专属的TM与TR。各地流传的TM与TR五花八门，具体哪些招式能通过这种方式获得，全由你来决定。
+
+<figure class="rule-art"><img src="assets/img/items-terminal.webp" alt="洛托姆在联网终端旁飘浮，另一侧是自动售货机"></figure>
 
 ## 持有物
 
@@ -452,6 +464,8 @@
 
 有些宝可梦需要携带下表之外的道具才能进化。可以将这些道具视为剧情装置，也欢迎自行设计持有物。
 
+<figure class="rule-art"><img src="assets/img/items-lobby.webp" alt="宝可梦中心的长椅上，阿勃梭鲁和洗翠的索罗亚各自叼着一颗树果"></figure>
+
 ### 属性强化道具
 
 携带者使用对应属性的招式时，**伤害骰池+1骰**。
@@ -467,6 +481,8 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-metal-coat.webp" alt="金属膜">金属膜 | 钢 | <img class="item-icon" width="18" height="18" src="assets/img/item-silver-powder.webp" alt="银粉">银粉 | 虫 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-miracle-seed.webp" alt="奇迹种子">奇迹种子 | 草 | <img class="item-icon" width="18" height="18" src="assets/img/item-soft-sand.webp" alt="柔软沙子">柔软沙子 | 地面 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-twisted-spoon.webp" alt="弯曲的汤匙">弯曲的汤匙 | 超能力 | <img class="item-icon" width="18" height="18" src="assets/img/item-spell-tag.webp" alt="咒术之符">咒术之符 | 幽灵 |
+
+<figure class="rule-art"><img src="assets/img/items-counter.webp" alt="戴护士帽的吉利蛋守在摆满药品的柜台旁"></figure>
 
 ### 通用与专属持有物
 
@@ -514,3 +530,5 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-white-herb.webp" alt="白色香草">白色香草 | 恢复所有被降低的能力，一次性。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-wide-lens.webp" alt="广角镜">广角镜 | 命中掷骰+2骰。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-zoom-lens.webp" alt="对焦镜">对焦镜 | 招式的「降低命中」惩罚至多减少2点，例如从「降低5命中」变为「降低3命中」。 |
+
+<figure class="rule-art"><img src="assets/img/items-magneton.webp" alt="三合一磁怪悬在上方，圆陆鲨戴着头盔，皮卡丘举起手里的道具"></figure>

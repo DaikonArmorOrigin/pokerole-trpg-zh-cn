@@ -59,9 +59,11 @@ async function checkReader(page, base) {
     const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
     assert.deepEqual(routes, new Set(chapters));
     assert(routes.has('07-items'));
+    assert(routes.has('11-game-master'));
+    assert.equal(await page.locator('.chapter-track a[href="#/11-game-master"]').count(), 1);
     assert(routes.has('12-spirit'));
     assert.equal(await page.locator('.chapter-track a[href="#/12-spirit"]').count(), 1);
-    assert.doesNotMatch(await page.textContent('.pending-chapters'), /冠军之魂/);
+    assert.doesNotMatch(await page.textContent('.pending-chapters'), /游戏主持人|冠军之魂/);
     for (const route of ['', ...routes]) {
         await page.goto(base + '#/' + route);
         if (route) await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
@@ -104,7 +106,23 @@ async function checkReader(page, base) {
             assert(refs.includes('04-pokemon-battles?id=战斗治愈'));
             assert(refs.includes('05-catching?id=收服野生宝可梦'));
         }
+        if (route === '11-game-master') {
+            assert.equal(await page.getAttribute('body', 'data-chapter'), '11');
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '旅途必备物品');
+            assert.equal(await page.getAttribute('#navNext', 'title'), '冠军之魂');
+            assert.equal(await page.locator('.markdown-section h1').count(), 1);
+            assert.equal(await page.locator('.markdown-section h4 .type-chip').count(), 19);
+            assert.equal(await page.locator('.markdown-section .attribute-dots').count(), 178);
+            assert.equal(await page.locator('.markdown-section img.gm-portrait').count(), 25);
+            assert.equal(await page.locator('td img.gm-sides').count(), 3);
+            assert.doesNotMatch(await page.innerText('.markdown-section'), /\*\*|\{\{|\[!(?:gm|rule|tip)\]/);
+            for (const id of ['故事创作', '随机遭遇', 'z招式一览', '招恨特质']) {
+                assert(index.some(i => i.path === route && i.id === id), '第十一章缺少小节 ' + id);
+            }
+            assert(refs.includes('12-spirit?id=四天王'));
+        }
         if (route === '12-spirit') {
+            assert(refs.includes('11-game-master?id=牵绊变身'));
             assert.equal(await page.getAttribute('body', 'data-chapter'), '12');
             assert.equal(await page.locator('.markdown-section blockquote').count(), 0);
             const ranks = await page.locator('.markdown-section h3 .spirit-rank').evaluateAll(images =>
@@ -146,12 +164,11 @@ async function checkReader(page, base) {
                 imgs.map(i => i.src.split('/').pop()));
             assert.deepEqual(steps, ['battle-initiative.webp', 'battle-duo.webp']);
         }
-        if (/^0[0-6]-/.test(route) || route === '12-spirit') {
+        if (/^\d{2}-/.test(route)) {
             const art = page.locator('.markdown-section img.book-art');
             assert(await art.count() > 0, route + ' 正文缺图');
-            if (route === '05-catching' || route === '06-training') {
-                assert.equal(await art.count(), route === '05-catching' ? 12 : 19);
-            }
+            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '11-game-master': 32};
+            if (counts[route]) assert.equal(await art.count(), counts[route], route + ' 正文插图数量有误');
             const loaded = await art.evaluateAll(images => Promise.all(images.map(async img => {
                 const lazy = img.loading === 'lazy';
                 img.loading = 'eager';
@@ -316,6 +333,7 @@ async function checkOffline(page, base) {
     // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
     await page.waitForSelector('.cover');
     const chapters = await page.locator('.sidebar-nav a:has(.side-icon)').evaluateAll(links => links.map(a => a.hash.slice(2)));
+    assert(chapters.includes('11-game-master'));
     assert(chapters.includes('12-spirit'));
     for (const route of chapters) {
         await page.goto(base + '#/' + route);
