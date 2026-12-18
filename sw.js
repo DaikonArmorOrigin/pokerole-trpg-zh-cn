@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = 'd3ba689008b290a0';
+const RELEASE = 'a439670378a07332';
 const FILES = [
     ['assets/app.js', '737fbf351156bfec'],
     ['assets/art-sizes.js', '2250c334fc4857f8'],
@@ -24,7 +24,7 @@ const FILES = [
     ['assets/print.css', 'bd4ce40b4a121260'],
     ['assets/reader.css', '94931cd16bb3f25a'],
     ['assets/reader.js', 'd3fe4a26ca04d6ab'],
-    ['assets/search.js', 'a2337c8212aad3c0'],
+    ['assets/search.js', 'e7c70908eb601d98'],
     ['assets/sheets.css', 'de4a80fd35ab290e'],
     ['assets/sheets.js', 'cd3d6d87e4c60be9'],
     ['assets/theme.css', '92417cc4ecc75303'],
@@ -43,12 +43,12 @@ const FILES = [
     ['01-marvelous-world.md', '7b5526728c6ce698'],
     ['02-system-explained.md', '26c4f1e60da2850f'],
     ['03-character-creation.md', '3b9f9685de4b989c'],
-    ['04-pokemon-battles.md', '8056f0859e4c24fd'],
+    ['04-pokemon-battles.md', 'f80d47f618bd57ac'],
     ['05-catching.md', 'a83df9648859fd2d'],
     ['06-training.md', '0942cbbdb8703d9d'],
     ['07-items.md', '1b8d500cca0f23a6'],
     ['08-pokedex.md', 'fc25d5368d60b8eb'],
-    ['09-moves.md', 'ea448b28561235e9'],
+    ['09-moves.md', '9c30cdc6eac7a46d'],
     ['10-abilities.md', '38def58411ca8dfd'],
     ['11-game-master.md', '9705b3e91401491c'],
     ['12-spirit.md', '53e879d00bacdb23'],
@@ -56,8 +56,8 @@ const FILES = [
     ['dice.md', 'd21d3708f899966f'],
     ['typechart.md', 'e17e25042b7c11b4'],
     ['itemprice.md', '5693733e21d5ba3a'],
-    ['icons.md', 'e6166f3a56b3bf48'],
-    ['appendix-glossary.md', '1366dea15379862a'],
+    ['icons.md', '554cedad2e3d78a0'],
+    ['appendix-glossary.md', '322c54c1fe0e253b'],
     ['assets/img/act-double.webp', 'c2bf95479d701755'],
     ['assets/img/act-successive.webp', '7eab0154aa2e0cd9'],
     ['assets/img/act-triple.webp', '0663948779e5042a'],

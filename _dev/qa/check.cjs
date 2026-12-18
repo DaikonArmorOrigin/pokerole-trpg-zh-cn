@@ -436,7 +436,13 @@ async function checkOffline(page, base) {
         await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
         if (route === '04-pokemon-battles') {
             await page.waitForSelector('.sp-duo');
-            assert.match(await page.innerText('.markdown-section'), /每轮结束时，对目标掷2颗无属性伤害骰/);
+            const battle = await page.innerText('.markdown-section');
+            assert.match(battle, /每轮结束时，对目标掷2颗无属性伤害骰/);
+            assert.match(battle, /暴走招式每轮最多可连续使用3次/);
+            assert.match(battle, /连续行动允许单回合内重复同一招式最多5次/);
+            assert.equal((battle.match(/每轮开始时，除(火属性|水属性|飞行属性)/g) || []).length, 3);
+            assert.match(battle, /每轮开始时，目标进行洞察掷骰/);
+            assert.match(battle, /自己的回合开始时掷洞察/);
             await page.waitForSelector('button.book-term');
         }
         if (route === '09-moves') {

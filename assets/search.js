@@ -15,7 +15,7 @@ window.Book.search = (function () {
     var SEARCH_CACHE_KEY = 'poke-trpg-search-v6:' + location.pathname.replace(/index\.html$/, '');
     var indexRequest;
     var SEARCH_TTL = 60 * 60 * 1000;
-    const INDEX_VERSION = 8;
+    const INDEX_VERSION = 9;
 
     var searchIndex = null;
     var searchLoading = false;

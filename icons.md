@@ -50,14 +50,14 @@
 | <poke-icon class="mv sound"></poke-icon> | 声音类招式 | 绕过替身、力场护盾与掩护 |
 | <poke-icon class="mv shield"></poke-icon> | 保护类招式 | 把伤害降到零；连续用会叠「降低2命中」 |
 | <poke-icon class="mv charge"></poke-icon> | 蓄力招式 | 需两回合（两次行动）：先蓄力、下回合释放 |
-| <poke-icon class="mv recharge"></poke-icon> | 使用后下一回合自己将无法动弹的招式 | 直接释放，命中后下轮首个行动必须用于充能 |
+| <poke-icon class="mv recharge"></poke-icon> | 使用后需充能的招式 | 直接释放，命中后下轮首个行动必须用于充能 |
 | <poke-icon class="mv never-miss"></poke-icon> | 无法闪避的招式 | 闪不掉，但**可以冲抵**，也吃降低命中 |
 | <poke-icon class="mv ongoing"></poke-icon> | 持续伤害 | 每轮结束时，对目标掷2颗无属性伤害骰。多个来源不叠加，最先施加的效果优先。 |
 | <poke-icon class="mv out-of-range"></poke-icon> | 超出攻击范围 | 离开主战场，多数招式够不到 |
 | <poke-icon class="mv crit"></poke-icon> | 容易击中要害的招式 | 比要求多2个成功就击中要害（普通要3个） |
 | <poke-icon class="mv lethal"></poke-icon> | 致命伤害 | 只有开可选规则、且下了「无慈悲」指令才生效 |
 | <poke-icon class="mv powder"></poke-icon> | 粉末类招式 | 草属性与防尘特性免疫 |
-| <poke-icon class="mv rampage"></poke-icon> | 暴走状态 | 每回合最多连打3次，结束后陷入混乱 |
+| <poke-icon class="mv rampage"></poke-icon> | 暴走状态 | 每轮最多连续使用3次，结束后陷入混乱 |
 | <poke-icon class="mv ranged"></poke-icon> | 远程招式 | 不产生物理接触，不触发接触类特性 |
 | <poke-icon class="mv recoil"></poke-icon> | 反作用力 | 使用者按成功数再吃一次无视防御的伤害 |
 | <icon-frame class="damage"><b>伤害</b><span>X</span></icon-frame> | 固定伤害 | 不掷骰，直接造成 X 点，无视防御 |
@@ -114,7 +114,7 @@
 | <icon-frame class="love"><b>着迷</b><span>3</span></icon-frame> | 着迷 | 易变型；对心上人及其盟友手下留情 |
 | <icon-frame class="poison"><b>中毒</b><span>2</span></icon-frame> | 中毒 | 固定型；每轮结束受2点伤害 |
 | <icon-frame class="poison2"><b>剧毒</b><span>2</span></icon-frame> | 剧毒 | 恶化型；每轮2点致命伤害，且逐轮再加2 |
-| <icon-frame class="sleep"><b>睡眠</b><span>1</span></icon-frame> | 睡眠 | 固定型；每轮洞察掷骰，累计5个成功才醒 |
+| <icon-frame class="sleep"><b>睡眠</b><span>1</span></icon-frame> | 睡眠 | 固定型；自己的回合开始时掷洞察，累计5个成功即醒，下个回合才能正常行动 |
 
 徽章里也可能不是数字：
 
@@ -134,9 +134,9 @@
 | <poke-icon class="wx sandstorm"></poke-icon> | 沙暴 | 非岩／地／钢每轮受1点；岩石属性特防+1 |
 | <poke-icon class="wx snow"></poke-icon> | 下雪 | 冰属性+1骰，冰属性物防+1，冰冻概率骰+1 |
 | <poke-icon class="wx hail"></poke-icon> | 冰雹 | 非冰属性每轮受1点；冰冻概率骰+1 |
-| <poke-icon class="wx desolate"></poke-icon> | 大日照 | 火属性+2骰，水系招式无法发动，耐力低者每轮受伤 |
-| <poke-icon class="wx typhoon"></poke-icon> | 大雨 | 水属性+2骰，火系招式无法发动，耐力低者每轮受伤 |
-| <poke-icon class="wx wind"></poke-icon> | 乱流 | 飞行属性+2骰，免疫效果绝佳的额外伤害 |
+| <poke-icon class="wx desolate"></poke-icon> | 大日照 | 火属性+2骰，水系招式无法发动。每轮开始时，除火属性宝可梦外，耐力4及以下者掷耐力，成功数不足2则受2点火属性伤害 |
+| <poke-icon class="wx typhoon"></poke-icon> | 大雨 | 水属性+2骰，火系招式无法发动。每轮开始时，除水属性宝可梦外，耐力4及以下者掷耐力，成功数不足2则受2点水属性伤害 |
+| <poke-icon class="wx wind"></poke-icon> | 乱流 | 飞行属性+2骰，飞行属性宝可梦免受效果绝佳的额外伤害。每轮开始时，除飞行属性或拥有「飘浮」特性的宝可梦外，敏捷4及以下者掷敏捷，成功数不足2则受2点无属性伤害 |
 
 ## 连续行动
 
