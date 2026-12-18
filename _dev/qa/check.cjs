@@ -18,12 +18,24 @@ const mime = {
 // updatePhase=2 模拟一次发布：只改 00-introduction.md 和 sw.js 里的对应摘要。
 let updatePhase = 0;
 let updateDownloads = 0;
+const interrupted = 'assets/img/wx-wind.webp';
+let interruptions = 0;
+let resumedDownloads = [];
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const file = url.pathname.replace(/^\/(read|offline)\//, '') || 'index.html';
     if ((file !== 'sw.js' && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
     let body = read(file);
     if (url.pathname.startsWith('/offline/')) {
+        // 故意在响应头已送达后断流，验证重试覆盖正文传输，失败后可继续安装。
+        if (updatePhase === 0 && file === interrupted) {
+            interruptions++;
+            res.writeHead(200, {'Content-Type': mime['.webp'], 'Content-Length': body.length, 'Cache-Control': 'no-store'});
+            res.write(body.subarray(0, 32));
+            setTimeout(() => res.destroy(), 100);
+            return;
+        }
+        if (updatePhase === 1 && url.searchParams.has('v')) resumedDownloads.push(file);
         if (file === 'index.html') {
             body = body.toString().replace('if (isLocal) {', 'if (false) {');
         }
@@ -78,7 +90,8 @@ async function checkReader(page, base) {
     assert(routes.has('07-items'));
     for (const chapter of ['08-pokedex','09-moves','10-abilities']) {
         assert(routes.has(chapter));
-        assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'), '仅简介');
+        assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'),
+            chapter === '08-pokedex' ? '仅简介' : null);
     }
     assert(routes.has('11-game-master'));
     assert.equal(await page.locator('.chapter-track a[href="#/11-game-master"]').count(), 1);
@@ -198,6 +211,18 @@ async function checkReader(page, base) {
             assert.equal(await page.locator('.intro-targets dt').count(), 10);
             assert.equal(await page.locator('.type-grid .type-item').count(), 18);
             assert.equal(await page.locator('.intro-ref').count(), 30);
+            assert.equal(await page.locator('.book-catalog.cat-m').count(), 853);
+            assert.equal(await page.locator('.book-catalog.cat-s').count(), 33);
+            assert.equal(await page.locator('.move-links a').count(), 23);
+            assert.equal(await page.locator('.toc-list [data-target="水属性招式"]').count(), 1);
+            assert.equal(await page.locator('.toc-list [data-target="缩入壳"]').count(), 0);
+            assert.equal(await page.locator('.cat-s table').count(), 5);
+            assert.equal(await page.locator('.cat-m').evaluateAll(cards =>
+                new Set(cards.map(c => c.previousElementSibling.id)).size), 853);
+            await page.locator('[data-entry="m464-R5"] icon-frame.burn2').tap();
+            await page.waitForSelector('#catalog-icon-tip:not([hidden])');
+            assert.match(await page.innerText('#catalog-icon-tip'), /掷3枚概率骰/);
+            await page.keyboard.press('Escape');
             const target = page.locator('.intro-targets .intro-icon').first();
             await target.tap();
             await page.waitForSelector('#catalog-icon-tip:not([hidden])');
@@ -210,6 +235,18 @@ async function checkReader(page, base) {
             assert.equal(await page.locator('.intro-fields dt').count(), 5);
             assert.equal(await page.locator('.intro-example .intro-icon').count(), 3);
             assert.match(await page.innerText('.intro-example'), /掷3枚概率骰/);
+            assert.equal(await page.locator('.cat-a').count(), 305);
+            assert.equal(await page.locator('.cat-a.cat-star').count(), 49);
+            assert.equal(await page.locator('.ability-letters a').count(), 24);
+            assert.equal(await page.locator('.ability-names a').count(), 305);
+            assert.equal(await page.locator('.toc-list [data-target="气闸"]').count(), 0);
+            assert.equal(await page.locator('.cat-a').evaluateAll(cards =>
+                new Set(cards.map(c => c.previousElementSibling.id)).size), 305);
+            assert.equal(await page.locator('[data-entry="a565-7"] tbody tr').count(), 5);
+            await page.locator('[data-entry="a548-4"] [aria-label="掷2颗伤害骰"]').tap();
+            await page.waitForSelector('#catalog-icon-tip:not([hidden])');
+            assert.match(await page.innerText('#catalog-icon-tip'), /掷2颗伤害骰/);
+            await page.keyboard.press('Escape');
         }
         if (/^\d{2}-/.test(route)) {
             const art = page.locator('.markdown-section img.book-art');
@@ -370,7 +407,18 @@ async function checkReader(page, base) {
 
 async function checkOffline(page, base) {
     await page.goto(base);
+    await page.waitForFunction(() => document.querySelector('#bookNotice')?.textContent.includes('离线更新未完成'), null, {timeout:60000});
+    assert.equal(interruptions, 3, '正文中断时应尝试三次');
+    const remaining = await page.evaluate(async () => {
+        const cache = await caches.open('poke-trpg-v63:' + new URL('./', location.href).href);
+        return (await cache.keys()).length;
+    });
+    assert.equal(remaining, files.size - 1);
+    updatePhase = 1;
+    await page.reload();
     await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated', null, {timeout:60000});
+    assert.deepEqual(resumedDownloads, [interrupted], '再次安装仅应补齐中断文件');
+    console.log('通过正文断流重试与续传检查');
     const count = await page.evaluate(async () => {
         const key = (await caches.keys()).find(k => k.includes('/offline/'));
         return (await (await caches.open(key)).keys()).length;
@@ -388,7 +436,29 @@ async function checkOffline(page, base) {
         await page.waitForSelector('.sidebar-nav a.active[href="#/' + route + '"]');
         if (route === '04-pokemon-battles') {
             await page.waitForSelector('.sp-duo');
+            assert.match(await page.innerText('.markdown-section'), /每轮结束时，对目标掷2颗无属性伤害骰/);
             await page.waitForSelector('button.book-term');
+        }
+        if (route === '09-moves') {
+            await page.keyboard.press('Control+k');
+            await page.fill('#searchInput', 'Malignant Chain');
+            await page.locator('.search-item').filter({hasText:'邪毒锁链'}).first().click();
+            await page.waitForFunction(() => {
+                const card = document.querySelector('[data-entry="m508-L1"]');
+                const y = card?.getBoundingClientRect().top;
+                return y > 60 && y < 220;
+            });
+            assert.match(await page.innerText('[data-entry="m508-L1"]'), /掷5枚概率骰/);
+        }
+        if (route === '10-abilities') {
+            await page.keyboard.press('Control+k');
+            await page.fill('#searchInput', 'Rocky Payload');
+            await page.locator('.search-item').filter({hasText:'搬岩'}).first().click();
+            await page.waitForFunction(() => {
+                const y = document.querySelector('[data-entry="a564-5"]')?.getBoundingClientRect().top;
+                return y > 60 && y < 220;
+            });
+            assert.match(await page.innerText('[data-entry="a564-5"]'), /额外增加1颗骰子/);
         }
         await page.evaluate(() => Promise.all(Array.from(document.images, img => {
             img.loading = 'eager';
@@ -439,6 +509,8 @@ async function main() {
         for (const [fn, prefix] of [[checkReader,'read/'], [checkOffline,'offline/']]) {
             const page = await browser.newPage({hasTouch:true});
             page.setDefaultTimeout(10000);
+            // 首次载入与整页刷新可能超过 10 秒，普通交互仍限 10 秒。
+            page.setDefaultNavigationTimeout(35000);
             page.on('pageerror', e => errors.push(e.message));
             page.on('response', r => { if (r.status() >= 400) errors.push(r.status() + ' ' + r.url()); });
             await fn(page, base + '/' + prefix);

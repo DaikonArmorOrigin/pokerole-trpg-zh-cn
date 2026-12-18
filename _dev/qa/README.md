@@ -8,6 +8,8 @@ python _dev/cache_manifest.py
 
 ## 可选浏览器检查
 
+离线测试会故意中断一张插图的响应正文，核对三次尝试失败后其余缓存是否保留，以及重新打开时是否只补下该图。
+
 需要 Node.js、Python 和本机 Chrome。按需安装测试依赖，网站运行与发布均不依赖 Node.js。
 
 ```sh

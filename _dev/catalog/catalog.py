@@ -65,10 +65,22 @@ def check_image(stem, key):
 
 
 BADGES = {'混乱': 'confuse', '中毒': 'poison', '畏缩': 'flinch', '治愈': 'heal',
+          '麻痹': 'paralysis', '着迷': 'love', '睡眠': 'sleep', '冰冻': 'frozen',
+          '剧毒': 'poison2', '灼伤': 'burn', '伤害': 'damage', '闪避': 'buff',
           '命中': 'accuracy', '反应': 'reaction'}
+LABEL_BADGES = {'变更属性', '追加属性', '变更特性', '特性无效', '免疫地面', '永久持续',
+                '体重减半', '敌我皆可', '治愈异常', '能力不降', '禁止反应', '无法闪避',
+                '体重增加', '体重降低', '物防不降', '力量不降', '命中不降', '能力不变',
+                '能力降低', '能力反转', '重置能力', '复制提高', '睡眠减半', '无视变化',
+                '效果绝佳', '高威力', '持有物', '免疫替换', '满血', '不扣命中', '必定要害'}
 BADGE_PATTERN = re.compile(
-    r'(?:力量|敏捷|耐力|特攻|洞察|物防|特防|能力|命中|反应)[↑↓][1-9]\d?'
-    r'|(?:混乱|中毒|畏缩|治愈|概率骰)[1-9]\d?|持续[1-9]\d?轮|完整场景|封锁|替换使用者')
+    r'(?:自身|己方|敌方)?(?:力量|敏捷|耐力|特攻|洞察|物防|特防|能力)[↑↓][1-9]\d?'
+    r'|(?:命中|反应)[↑↓][1-9]\d?|反应[↑↓]×'
+    r'|(?:混乱|中毒|畏缩|麻痹|着迷|睡眠|冰冻|剧毒|灼伤)(?:[1-9]\d?|✓|×)'
+    r'|灼伤[123]级(?:[1-9]|✓|×)|(?:异常|治愈|禁用)(?:✓|×)|异常3|威力0|减伤[1-3]|随机↑1|意志↓[3½]'
+    r'|掷伤害骰[1-9]|伤害(?:0|X|\+[12])|要害(?:×|\+1)|禁用3'
+    r'|敌方命中↓[1-9]|命中骰\+[1-9]|(?:伤害骰[+-]|伤害|闪避|治愈|概率骰[+-]?)[1-9]\d?'
+    r'|持续[1-9]\d?轮|完整场景|封锁|替换使用者|替换对手')
 
 
 def icon_guide():
@@ -82,9 +94,8 @@ def icon_guide():
         m = re.match(r'^\| <poke-icon class="([\w-]+) ([\w-]+)"></poke-icon> \| (.+?) \| (.+?) \|$', line)
         if m:
             tips[f'{m[1]}-{m[2]}'] = (m[3], m[4].replace('**', ''))
-    # 保护的减伤量以各卡为准。第四章的持续伤害时机是回合结束。
+    # 保护的减伤量以各卡为准。
     tips['mv-shield'] = ('保护类招式', '格挡来袭攻击，减伤量见招式说明。连续使用会叠加命中惩罚。')
-    tips['mv-ongoing'] = ('持续伤害', '每回合结束时，对目标掷2颗无属性伤害骰。多个来源不叠加。')
     for line in (ROOT / '02-system-explained.md').read_text('utf8').splitlines():
         if 'class="rank-icon"' not in line:
             continue
@@ -137,12 +148,7 @@ class Catalog:
                         self.hints[key] = self.official[source][oid]
                 if row.get('image'):
                     check_image(row['image'], key)
-                for token in parts(row.get('icons')):
-                    stem = token.removeprefix('*')
-                    if BADGE_PATTERN.fullmatch(stem):
-                        continue
-                    check_image(stem, key)
-                    require(stem in self.icons, key, f'{stem} 缺少图标说明')
+                self.check_icons(row)
         self.check_layout()
         for table, parent, prefix in [('learnset', 'dex_id', 'd'), ('table_rows', 'section_id', 's')]:
             for row in self.tables[table]:
@@ -168,6 +174,23 @@ class Catalog:
             require(all(str(i) == r['position'] for i, r in enumerate(rows, 1)), key, 'position 应从 1 连续排列')
         for key in sorted(self.cards):
             self.check_card(self.cards[key])
+
+    def check_icons(self, row):
+        key = row['id']
+        tokens = parts(row.get('icons'))
+        for i, token in enumerate(tokens):
+            if token.startswith('属性'):
+                require(token[2:] in self.types, key, f'图标属性未知 {token}')
+                continue
+            if token == '→':
+                require(0 < i < len(tokens)-1 and tokens[i-1].startswith('属性')
+                        and tokens[i+1].startswith('属性'), key, '转换箭头两侧必须是属性')
+                continue
+            stem = token.removeprefix('*')
+            if stem in LABEL_BADGES or BADGE_PATTERN.fullmatch(stem):
+                continue
+            check_image(stem, key)
+            require(stem in self.icons, key, f'{stem} 缺少图标说明')
 
     def check_layout(self):
         # 开篇通常占上下两个招式卡位。第 468、480、506 页各留一处空白。

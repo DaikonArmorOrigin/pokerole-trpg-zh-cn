@@ -78,6 +78,31 @@
     .markdown-section .intro-fields dd { padding: .5em .65em .85em; }
 }
 /* 图鉴、招式、特性列表卡片。 */
+.move-links { display: flex; flex-wrap: wrap; gap: .48rem; margin: 1rem 0 2rem; }
+.markdown-section .move-links a {
+    background: var(--paper-tint);
+    border: 1px solid var(--paper-line);
+    border-radius: .45rem;
+    padding: .36em .8em;
+    color: var(--ink-title);
+    text-decoration: none;
+}
+.markdown-section .move-links a:is(:hover,:focus-visible) { outline: 2px solid var(--ch); }
+.ability-letters { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); text-align: center; }
+.markdown-section .ability-letters a { padding-inline: 0; }
+@media (max-width: 1100px) {
+    .ability-letters { grid-template-columns: repeat(8,minmax(0,1fr)); }
+}
+@media (max-width: 480px) {
+    .ability-letters { grid-template-columns: repeat(6,minmax(0,1fr)); }
+}
+.ability-names { display: flex; flex-wrap: wrap; gap: .3rem 1rem; margin-bottom: 1.5rem; }
+.markdown-section .ability-names a { font-size: .94em; padding-block: .2rem; }
+.book-catalog.cat-a .cat-icons table { font-size: .86em; table-layout: auto; text-align: left; }
+.book-catalog.cat-a .cat-icons :is(th,td) { padding: .25em .4em; }
+.book-catalog.cat-a .cat-icons th { background: var(--band); color: white; }
+.book-catalog.cat-a dl { grid-template-columns: 2.5em minmax(0, 1fr); }
+.markdown-section .book-catalog { break-inside: avoid; }
 .book-catalog {
     --band: #43604d;
     background: var(--surface);
@@ -90,7 +115,34 @@
     font-size: .96rem;
 }
 .book-catalog.cat-m { --band: #345b73; }
-.book-catalog.cat-a { --band: #655582; }
+.book-catalog.cat-a { --band: #62636a; }
+.book-catalog.cat-a.cat-star { --band: #292933; }
+.book-catalog.cat-a .cat-band::before {
+    content: "";
+    width: .72rem;
+    height: .72rem;
+    border-radius: 50%;
+    background: #ff5954;
+}
+.book-catalog.cat-star .cat-band::before { background: #ffce42; }
+.book-catalog.cat-a .cat-content { grid-template-columns: minmax(0, 1fr) 32%; }
+.book-catalog.cat-a .cat-icons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .6rem;
+}
+.book-catalog.cat-a .cat-icons p {
+    flex-basis: 100%;
+    font-size: .92em;
+    line-height: 1.5;
+    text-align: center;
+    margin: .2rem 0 0;
+}
+.book-catalog.cat-a .cat-icons img { object-fit: contain; }
+.book-catalog.cat-a .cat-icons .cat-tag { padding: .1em .4em; white-space: nowrap; }
+.book-catalog.cat-a .cat-band { min-height: 3rem; box-sizing: border-box; }
 .book-catalog.cat-s { --band: #91452e; }
 .book-catalog .cat-band {
     background: var(--band);
@@ -176,6 +228,18 @@
     border-radius: .38rem;
 }
 .book-catalog .cat-switch { background: url(img/mv-switcher.webp) left center / 200% 100% no-repeat; }
+.book-catalog .cat-switch.cat-opponent { background-position: right center; }
+.book-catalog .cat-label {
+    width: 2.1rem;
+    min-height: 2.1rem;
+    padding: .12rem .24rem;
+    box-sizing: border-box;
+    text-align: center;
+    border-radius: .35rem;
+    color: white;
+    background: #415069;
+    font: 600 .75rem/1.25 sans-serif;
+}
 .book-catalog .cat-block {
     background:
         linear-gradient(45deg, transparent 45%, #c22114 46% 54%, transparent 55%),
@@ -210,6 +274,9 @@
 .book-catalog .cat-scale { color: var(--ink-soft); margin-left: .8rem; font-size: .82em; letter-spacing: .1em; }
 .book-catalog.cat-s table { margin-bottom: 1rem; }
 .book-catalog.cat-s td .cat-tag { white-space: nowrap; }
+@media (max-width: 650px) {
+    .book-catalog.cat-a .cat-content { display: block; }
+}
 @media (max-width: 540px) {
     .book-catalog .cat-scale { display: none; }
     .book-catalog:has(.cat-scale) th:first-child { width: 31%; }

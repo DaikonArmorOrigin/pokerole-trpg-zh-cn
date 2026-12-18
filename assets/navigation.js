@@ -298,6 +298,8 @@ window.Book.navigation = (function () {
         if (!section) return;
 
         var heads = $$('h2, h3, h4', section).filter(function (h) {
+            // 单卡保留全文搜索与直接定位，目录只列分组和补充规则。
+            if (h.nextElementSibling?.matches('.book-catalog.cat-m, .book-catalog.cat-a')) return false;
             return !h.closest('details, .type-tooltip, [hidden]');
         });
 

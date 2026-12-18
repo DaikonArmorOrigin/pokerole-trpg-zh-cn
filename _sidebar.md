@@ -29,10 +29,10 @@
 - **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-cherish.webp" width="16" height="16" alt="">宝可梦图鉴](08-pokedex.md)**
 
 <!-- 9. 宝可梦招式 -->
-- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-heavy.webp" width="16" height="16" alt="">宝可梦招式](09-moves.md)**
+- **[<img class="side-icon" src="assets/img/ball-heavy.webp" width="16" height="16" alt="">宝可梦招式](09-moves.md)**
 
 <!-- 10. 宝可梦特性 -->
-- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-dream.webp" width="16" height="16" alt="">宝可梦特性](10-abilities.md)**
+- **[<img class="side-icon" src="assets/img/ball-dream.webp" width="16" height="16" alt="">宝可梦特性](10-abilities.md)**
 
 <!-- 11. 游戏主持人 -->
 - **[<img class="side-icon" src="assets/img/ball-master.webp" width="16" height="16" alt="">游戏主持人](11-game-master.md)**

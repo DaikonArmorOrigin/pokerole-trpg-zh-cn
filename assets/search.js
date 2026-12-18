@@ -15,6 +15,7 @@ window.Book.search = (function () {
     var SEARCH_CACHE_KEY = 'poke-trpg-search-v6:' + location.pathname.replace(/index\.html$/, '');
     var indexRequest;
     var SEARCH_TTL = 60 * 60 * 1000;
+    const INDEX_VERSION = 8;
 
     var searchIndex = null;
     var searchLoading = false;
@@ -22,6 +23,7 @@ window.Book.search = (function () {
 
     function stripMd(s) {
         return String(s || '')
+            .replace(/<nav class="ability-names"[^>]*>.*?<\/nav>/g, ' ')
             .replace(/```[\s\S]*?```/g, ' ')
             .split('\n')
             // 表格分隔行（|:---|---:|）整行丢掉，否则摘要里会冒出一串 ":---"
@@ -93,7 +95,7 @@ window.Book.search = (function () {
         if (navigator.serviceWorker?.controller) return null;
         try {
             var obj = JSON.parse(localStorage.getItem(SEARCH_CACHE_KEY) || 'null');
-            if (!obj || !obj.t || Date.now() - obj.t > SEARCH_TTL) return null;
+            if (!obj || obj.version !== INDEX_VERSION || !obj.t || Date.now() - obj.t > SEARCH_TTL) return null;
             // 新增或改名的章节应立即可搜，即使旧索引尚未过期。
             var paths = new Set(obj.items.map(item => item.path));
             if (paths.size !== links.size || [...links.keys()].some(path => !paths.has(path))) return null;
@@ -104,14 +106,16 @@ window.Book.search = (function () {
     function saveIndex(items) {
         if (navigator.serviceWorker?.controller) return;
         try {
-            localStorage.setItem(SEARCH_CACHE_KEY, JSON.stringify({ t: Date.now(), items: items }));
+            localStorage.setItem(SEARCH_CACHE_KEY, JSON.stringify({ version: INDEX_VERSION, t: Date.now(), items: items }));
         } catch (e) { /* 配额满了就每次重抓，不影响使用 */ }
     }
 
     // 在内存中建小写副本，避免每次输入都转换全文，也不占用角色卡的存储配额。
     function prepareIndex(items) {
         searchIndex = items.map(function (item) {
+            // 全角专名「ＡＲ系统」也能用半角 AR 搜索，链接仍用原始标题。
             item.hay = (item.heading + ' ' + item.text).toLowerCase();
+            if (/[Ａ-Ｚａ-ｚ]/.test(item.heading)) item.hay += ' ' + item.heading.normalize('NFKC').toLowerCase();
             return item;
         });
     }

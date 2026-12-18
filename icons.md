@@ -52,7 +52,7 @@
 | <poke-icon class="mv charge"></poke-icon> | 蓄力招式 | 需两回合（两次行动）：先蓄力、下回合释放 |
 | <poke-icon class="mv recharge"></poke-icon> | 使用后下一回合自己将无法动弹的招式 | 直接释放，命中后下轮首个行动必须用于充能 |
 | <poke-icon class="mv never-miss"></poke-icon> | 无法闪避的招式 | 闪不掉，但**可以冲抵**，也吃降低命中 |
-| <poke-icon class="mv ongoing"></poke-icon> | 持续伤害 | 每轮结束时掷2颗无属性伤害骰 |
+| <poke-icon class="mv ongoing"></poke-icon> | 持续伤害 | 每轮结束时，对目标掷2颗无属性伤害骰。多个来源不叠加，最先施加的效果优先。 |
 | <poke-icon class="mv out-of-range"></poke-icon> | 超出攻击范围 | 离开主战场，多数招式够不到 |
 | <poke-icon class="mv crit"></poke-icon> | 容易击中要害的招式 | 比要求多2个成功就击中要害（普通要3个） |
 | <poke-icon class="mv lethal"></poke-icon> | 致命伤害 | 只有开可选规则、且下了「无慈悲」指令才生效 |

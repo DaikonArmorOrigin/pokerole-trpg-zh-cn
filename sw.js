@@ -1,12 +1,12 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = '8c41b12a7b28309b';
+const RELEASE = '4e71ebc284e10001';
 const FILES = [
     ['assets/app.js', '737fbf351156bfec'],
     ['assets/art-sizes.js', '2250c334fc4857f8'],
     ['assets/battle.css', '34f6a5500b7a5b70'],
     ['assets/book-components.css', 'e21a7be53c2e8dfc'],
-    ['assets/catalog.css', '63f259097e05df21'],
+    ['assets/catalog.css', '2acb5c1d7d28398c'],
     ['assets/catalog.js', '320bb7103bbd55cf'],
     ['assets/components.js', '71345a47d775a8c6'],
     ['assets/core.js', '7779d22443c431aa'],
@@ -18,13 +18,13 @@ const FILES = [
     ['assets/icons/icon-512.png', '50ecf667d0c757b9'],
     ['assets/library.css', '2795e2dc99280096'],
     ['assets/library.js', 'd3f53f1a2e1a1aa0'],
-    ['assets/navigation.js', '72edd099ae1702cc'],
+    ['assets/navigation.js', '7af3f5e538ee3c62'],
     ['assets/paper.css', 'c61e3e61d7be86e7'],
     ['assets/paper.js', '8d675c18bcad7132'],
     ['assets/print.css', 'bd4ce40b4a121260'],
     ['assets/reader.css', '94931cd16bb3f25a'],
     ['assets/reader.js', 'd3fe4a26ca04d6ab'],
-    ['assets/search.js', 'de5a0c0850f87577'],
+    ['assets/search.js', 'a2337c8212aad3c0'],
     ['assets/sheets.css', 'de4a80fd35ab290e'],
     ['assets/sheets.js', 'cd3d6d87e4c60be9'],
     ['assets/theme.css', '92417cc4ecc75303'],
@@ -36,27 +36,27 @@ const FILES = [
     ['sheets.html', '8d08e1b79e06fe93'],
     ['vendor/docsify.min.js', '9123f808d3f6ad73'],
     ['vendor/vue.css', '99c6c5296806c5f3'],
-    ['_sidebar.md', '7f8888e34d6a1b5d'],
-    ['README.md', '3c6a2d0c883e964f'],
+    ['_sidebar.md', '1931e72850c1d0dc'],
+    ['README.md', '4324638f130385f6'],
     ['not-found.md', '54c6d37cdd32481d'],
     ['00-introduction.md', '8a40166a7323c1a2'],
     ['01-marvelous-world.md', '7b5526728c6ce698'],
     ['02-system-explained.md', '26c4f1e60da2850f'],
     ['03-character-creation.md', '3b9f9685de4b989c'],
-    ['04-pokemon-battles.md', 'ec05a136775e97da'],
+    ['04-pokemon-battles.md', '8056f0859e4c24fd'],
     ['05-catching.md', 'a83df9648859fd2d'],
     ['06-training.md', '0942cbbdb8703d9d'],
     ['07-items.md', '1b8d500cca0f23a6'],
     ['08-pokedex.md', '80ee324fa39fb3b5'],
-    ['09-moves.md', '1504ec6a207da78c'],
-    ['10-abilities.md', 'd942514dde42031d'],
+    ['09-moves.md', '5d6e32d87e1781ba'],
+    ['10-abilities.md', '2316d18fc7000e18'],
     ['11-game-master.md', '9705b3e91401491c'],
     ['12-spirit.md', '53e879d00bacdb23'],
     ['gm-screen.md', 'f41c9f0d187cb6ad'],
     ['dice.md', 'd21d3708f899966f'],
     ['typechart.md', 'e17e25042b7c11b4'],
     ['itemprice.md', '5693733e21d5ba3a'],
-    ['icons.md', 'dfb37069134b6850'],
+    ['icons.md', 'e6166f3a56b3bf48'],
     ['appendix-glossary.md', '1366dea15379862a'],
     ['assets/img/act-double.webp', 'c2bf95479d701755'],
     ['assets/img/act-successive.webp', '7eab0154aa2e0cd9'],
@@ -625,7 +625,7 @@ const CONCURRENCY = 6;
 const ATTEMPTS = 3;
 const TIMEOUT = 30000;
 
-async function fetchFile(url) {
+async function cacheFile(cache, url) {
     let lastError;
     for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
         const controller = new AbortController();
@@ -636,7 +636,9 @@ async function fetchFile(url) {
                 signal: controller.signal
             }));
             if (!response.ok) throw new Error('HTTP ' + response.status + ' ' + url);
-            return response;
+            // fetch 在收到响应头时就完成，正文断流要等 cache.put 才能发现。
+            await cache.put(url, response);
+            return;
         } catch (err) {
             lastError = err;
         } finally {
@@ -653,17 +655,17 @@ async function installBook() {
     const cache = await caches.open(cacheName);
     const present = new Set((await cache.keys()).map(request => request.url));
     const missing = [];
-    for (const [plain, versioned] of entries) {
-        if (!present.has(versioned)) missing.push([plain, versioned]);
+    for (const versioned of entries.values()) {
+        if (!present.has(versioned)) missing.push(versioned);
     }
     let cursor = 0;
     let failure;
     async function download() {
         while (!failure && cursor < missing.length) {
-            const [plain, versioned] = missing[cursor++];
+            const versioned = missing[cursor++];
             try {
-                const response = await fetchFile(plain);
-                await cache.put(versioned, response);
+                // 下载也带上摘要，避免把 CDN 里的旧响应存进新版本的缓存键。
+                await cacheFile(cache, versioned);
             } catch (err) {
                 failure = err;
             }

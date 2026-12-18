@@ -6,7 +6,8 @@ import sqlite3
 import tempfile
 import unittest
 
-from build import render
+from ability_batch import batch, check, export
+from build import ability_groups, card, render, sync_abilities, sync_moves
 from catalog import Catalog, FIELDS, HERE, READY, read_csv
 
 
@@ -59,6 +60,37 @@ class CatalogTest(unittest.TestCase):
         self.assertIn('aria-label="中毒2"', sample)
         self.assertIn('aria-label="敏捷↓2"', sample)
 
+    def test_move_chapter(self):
+        db = self.load()
+        moves = [r for r in db.tables['moves'] if r['group_en'] != 'Typeless']
+        self.assertEqual(len(moves), 844)
+        self.assertEqual({r['group_en'] for r in moves}, set(db.types))
+        for r in moves:
+            self.assertEqual(r['status'], READY, r['id'])
+            self.assertEqual(r['name_zh'], db.hints[r['id']]['zh'], r['id'])
+            self.assertNotRegex(r['accuracy'], r'([一-龥]{2})/\1')
+        self.assertEqual(db.cards['m456-R2']['accuracy'], '洞察 + 取悦/表演')
+        self.assertEqual(db.cards['m488-L1']['accuracy'], '强壮 + 表演')
+        self.assertIn('灼伤2级，3枚概率骰', card(db, db.cards['m464-R5']))
+        self.assertIn('cat-opponent', card(db, db.cards['m459-R1']))
+        self.assertNotIn('使用者自己也算一个目标', card(db, db.cards['m459-R3']))
+        self.assertIn('持续1轮', db.cards['m491-L5']['icons'])
+        self.assertIn('中毒5', db.cards['m508-L1']['icons'])
+        render(db, self.folder)
+        target = self.folder / 'chapter.md'
+        target.write_text('前言<!-- moves:start -->旧稿<!-- moves:end -->后记', encoding='utf8')
+        sync_moves(db, self.folder, target)
+        result = target.read_text('utf8')
+        self.assertEqual(result.count('data-entry="'), 886)
+        self.assertTrue(result.startswith('前言') and result.endswith('后记'))
+        self.assertNotIn('旧稿', result)
+        sync_moves(db, self.folder, target)
+        self.assertEqual(result, target.read_text('utf8'))
+        db.cards['m528-L3']['status'] = '翻译中'
+        with self.assertRaisesRegex(ValueError, '尚未全部校对'):
+            sync_moves(db, self.folder, target)
+        self.assertEqual(result, target.read_text('utf8'))
+
     def test_typeless_and_reference_tables(self):
         db = self.load()
         cards = [r for r in db.tables['moves'] if r['group_en'] == 'Typeless']
@@ -84,6 +116,80 @@ class CatalogTest(unittest.TestCase):
         self.assertNotIn('待填', html)
         self.assertIn('替身 · 断尾', html)
 
+    def test_ability_template(self):
+        db = self.load()
+        first = batch(db, 536, 536)
+        self.assertEqual(len(first), 7)
+        self.assertEqual(len(batch(db, 537, 579)), 298)
+        self.assertEqual(len(batch(db, 579, 579)), 4)
+        self.assertIn('每轮结束时', db.icons['mv-ongoing'][1])
+        for r in first:
+            self.assertEqual(r['status'], READY)
+            self.assertEqual(r['name_zh'], db.hints[r['id']]['zh'])
+        self.assertIn('伤害骰+1', card(db, first[0]))
+        self.assertIn('type-flying', card(db, first[1]))
+        self.assertIn('class="damage"', card(db, first[2]))
+        self.assertIn('专属特性无法被复制或替换', card(db, first[3]))
+        self.assertEqual(card(db, first[-1]).count('class="buff"'), 5)
+        with self.assertRaisesRegex(ValueError, '图标属性未知'):
+            db.check_icons(dict(first[1], icons='属性Unknown'))
+        with self.assertRaisesRegex(ValueError, '转换箭头'):
+            db.check_icons(dict(first[1], icons='属性Normal|→|tgt-self'))
+
+    def test_ability_chapter(self):
+        db = self.load()
+        rows = db.tables['abilities']
+        self.assertEqual(len(rows), 305)
+        self.assertEqual(len(ability_groups(db)), 24)
+        self.assertEqual(len({r['name_zh'] for r in rows}), 305)
+        self.assertEqual(sum(r['banner'] == 'star' for r in rows), 49)
+        for r in rows:
+            self.assertEqual(r['status'], READY)
+            self.assertEqual(r['name_zh'], db.hints[r['id']]['zh'])
+            self.assertTrue(r['icons'] or r['summary'])
+            self.assertNotRegex(card(db, r), r'XXX|\?\?\?|待填|待主校')
+        self.assertIn('伤害骰+1', db.cards['a564-5']['icons'])
+        for key in ('a548-4', 'a552-3', 'a564-6'):
+            self.assertIn('掷2颗伤害骰', card(db, db.cards[key]))
+            self.assertNotIn('伤害2', db.cards[key]['icons'])
+        self.assertIn('每隔一个回合', db.cards['a576-1']['effect'])
+        self.assertIn('每轮结束时', db.cards['a556-4']['effect'])
+        render(db, self.folder)
+        target = self.folder / 'chapter.md'
+        target.write_text('前言<!-- abilities:start -->旧稿<!-- abilities:end -->后记', encoding='utf8')
+        sync_abilities(db, self.folder, target)
+        result = target.read_text('utf8')
+        self.assertEqual(result.count('data-entry="'), 306)
+        self.assertIn('id=ＡＲ系统', result)
+        self.assertIn('同伴抵达时间', result)
+        self.assertIn('特性图鉴结语', result)
+        self.assertTrue(result.startswith('前言') and result.endswith('后记'))
+        self.assertNotIn('旧稿', result)
+        sync_abilities(db, self.folder, target)
+        self.assertEqual(target.read_text('utf8'), result)
+        db.cards['s579-5']['status'] = '待译'
+        with self.assertRaisesRegex(ValueError, '尚未全部校对'):
+            sync_abilities(db, self.folder, target)
+        self.assertEqual(target.read_text('utf8'), result)
+
+    def test_ability_handoff(self):
+        db = self.load()
+        source = batch(db, 537, 537)
+        # 模拟分组交稿，不依赖后续各页的翻译进度。
+        source = [dict(r, status='待译', note='') for r in source]
+        draft = [dict(r, status='翻译中', name_zh=db.hints[r['id']]['zh'],
+                      description='测试', effect='说明', summary='图示') for r in source]
+        path = export(draft, self.folder / 'batch')
+        self.assertEqual(check(db, source, path), draft)
+        with self.assertRaisesRegex(ValueError, '已有译稿'):
+            export(source, path.parent)
+        swapped = export(draft[::-1], self.folder / 'swapped')
+        with self.assertRaisesRegex(ValueError, '固定字段'):
+            check(db, source, swapped)
+        missing = export(draft[1:], self.folder / 'missing')
+        with self.assertRaisesRegex(ValueError, '本组应有'):
+            check(db, source, missing)
+
     def test_bad_link(self):
         self.rows['learnset'][0]['move_id'] = 'a536-1'
         with self.assertRaisesRegex(ValueError, '引用无效'):
@@ -100,7 +206,7 @@ class CatalogTest(unittest.TestCase):
             self.load()
 
     def test_incomplete_translation(self):
-        self.cards['a536-1'].update(status=READY, name_zh='测试')
+        self.cards['a536-1'].update(status=READY, name_zh='测试', description='')
         with self.assertRaisesRegex(ValueError, 'description'):
             self.load()
 
