@@ -8,20 +8,37 @@ const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file));
-const files = new Set(Array.from(read('sw.js').toString().matchAll(/^    '([\w./-]+)',$/gm), m => m[1]));
+const files = new Set(Array.from(read('sw.js').toString().matchAll(/^    \['([\w./-]+)', '[0-9a-f]+'\],$/gm), m => m[1]));
 const mime = {
     '.md': 'text/markdown', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
     '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json'
 };
 
 // 只提供实际站点资源。/offline/ 用同一套文件模拟非本地注册分支。
+// updatePhase=2 模拟一次发布：只改 00-introduction.md 和 sw.js 里的对应摘要。
+let updatePhase = 0;
+let updateDownloads = 0;
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const file = url.pathname.replace(/^\/(read|offline)\//, '') || 'index.html';
     if ((file !== 'sw.js' && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
     let body = read(file);
-    if (file === 'index.html' && url.pathname.startsWith('/offline/')) {
-        body = body.toString().replace('if (isLocal) {', 'if (false) {');
+    if (url.pathname.startsWith('/offline/')) {
+        if (file === 'index.html') {
+            body = body.toString().replace('if (isLocal) {', 'if (false) {');
+        }
+        if (updatePhase === 2) {
+            if (file === 'sw.js') {
+                body = body.toString()
+                    .replace(/const RELEASE = '[0-9a-f]+'/, "const RELEASE = 'ffffffffffffffff'")
+                    .replace(/^(\s*\['00-introduction\.md', ')[0-9a-f]+('\],)$/m, "$1bbbbbbbbbbbbbbbb$2");
+            } else {
+                updateDownloads++;
+                if (file === '00-introduction.md') {
+                    body = Buffer.concat([body, Buffer.from('\n\n离线更新测试标记\n')]);
+                }
+            }
+        }
     }
     res.writeHead(200, {'Content-Type': mime[path.extname(file)], 'Cache-Control': 'no-store'});
     res.end(body);
@@ -59,6 +76,10 @@ async function checkReader(page, base) {
     const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
     assert.deepEqual(routes, new Set(chapters));
     assert(routes.has('07-items'));
+    for (const chapter of ['08-pokedex','09-moves','10-abilities']) {
+        assert(routes.has(chapter));
+        assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'), '仅简介');
+    }
     assert(routes.has('11-game-master'));
     assert.equal(await page.locator('.chapter-track a[href="#/11-game-master"]').count(), 1);
     assert(routes.has('12-spirit'));
@@ -108,7 +129,7 @@ async function checkReader(page, base) {
         }
         if (route === '11-game-master') {
             assert.equal(await page.getAttribute('body', 'data-chapter'), '11');
-            assert.equal(await page.getAttribute('#navPrev', 'title'), '旅途必备物品');
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '宝可梦特性');
             assert.equal(await page.getAttribute('#navNext', 'title'), '冠军之魂');
             assert.equal(await page.locator('.markdown-section h1').count(), 1);
             assert.equal(await page.locator('.markdown-section h4 .type-chip').count(), 19);
@@ -164,10 +185,37 @@ async function checkReader(page, base) {
                 imgs.map(i => i.src.split('/').pop()));
             assert.deepEqual(steps, ['battle-initiative.webp', 'battle-duo.webp']);
         }
+        if (route === '08-pokedex') {
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '旅途必备物品');
+            assert.equal(await page.getAttribute('#navNext', 'title'), '宝可梦招式');
+            assert.equal(await page.locator('.intro-fields dt').count(), 12);
+            assert(refs.includes('10-abilities'));
+            assert(refs.includes('09-moves'));
+        }
+        if (route === '09-moves') {
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '宝可梦图鉴');
+            assert.equal(await page.getAttribute('#navNext', 'title'), '宝可梦特性');
+            assert.equal(await page.locator('.intro-targets dt').count(), 10);
+            assert.equal(await page.locator('.type-grid .type-item').count(), 18);
+            assert.equal(await page.locator('.intro-ref').count(), 30);
+            const target = page.locator('.intro-targets .intro-icon').first();
+            await target.tap();
+            await page.waitForSelector('#catalog-icon-tip:not([hidden])');
+            assert.match(await page.innerText('#catalog-icon-tip'), /单一目标/);
+            await page.keyboard.press('Escape');
+        }
+        if (route === '10-abilities') {
+            assert.equal(await page.getAttribute('#navPrev', 'title'), '宝可梦招式');
+            assert.equal(await page.getAttribute('#navNext', 'title'), '游戏主持人');
+            assert.equal(await page.locator('.intro-fields dt').count(), 5);
+            assert.equal(await page.locator('.intro-example .intro-icon').count(), 3);
+            assert.match(await page.innerText('.intro-example'), /掷3枚概率骰/);
+        }
         if (/^\d{2}-/.test(route)) {
             const art = page.locator('.markdown-section img.book-art');
-            assert(await art.count() > 0, route + ' 正文缺图');
-            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '11-game-master': 32};
+            // 特性简介只有静电示例卡和行内图标，没有独立大图。
+            if (route !== '10-abilities') assert(await art.count() > 0, route + ' 正文缺图');
+            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '08-pokedex': 3, '09-moves': 2, '11-game-master': 32};
             if (counts[route]) assert.equal(await art.count(), counts[route], route + ' 正文插图数量有误');
             const loaded = await art.evaluateAll(images => Promise.all(images.map(async img => {
                 const lazy = img.loading === 'lazy';
@@ -350,6 +398,31 @@ async function checkOffline(page, base) {
     await page.goto(base + 'sheets.html');
     await page.waitForSelector('#sheet-tf');
     console.log('通过离线包检查', count, '个文件');
+
+    // 发布新版本后再次打开：只应下载有改动的文件，并自动切换成新版。
+    await page.context().setOffline(false);
+    updatePhase = 2;
+    updateDownloads = 0;
+    await page.goto(base + '#/00-introduction');
+    await page.waitForSelector('.markdown-section h1');
+    let updated = false;
+    for (let i = 0; i < 60 && !updated; i++) {
+        await page.waitForTimeout(500);
+        updated = (await page.innerText('.markdown-section').catch(() => '')).includes('离线更新测试标记');
+    }
+    assert(updated, '新版本就绪后应自动加载新版正文');
+    assert.equal(updateDownloads, 1, '更新应只下载有改动的文件');
+    const afterUpdate = await page.evaluate(async () => {
+        const own = (await caches.keys()).find(k => k.startsWith('poke-trpg-v63:'));
+        return {
+            keys: await caches.keys(),
+            count: (await (await caches.open(own)).keys()).length,
+            controller: navigator.serviceWorker.controller?.state
+        };
+    });
+    assert.equal(afterUpdate.count, files.size);
+    assert.equal(afterUpdate.controller, 'activated');
+    console.log('通过离线增量更新检查，仅下载', updateDownloads, '个文件');
 }
 
 async function main() {

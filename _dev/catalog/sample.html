@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../../../">
+<title><!--TITLE--> · PokeRole 3.0</title>
+<link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/icons.css">
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="assets/catalog.css">
+<script src="assets/core.js"></script>
+<script src="assets/type-data.js"></script>
+<script src="assets/types.js"></script>
+<script defer src="assets/catalog.js"></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: auto; padding: 1.6rem 1rem 3rem; max-width: 73rem; color: var(--ink); background: var(--paper);
+       font: 16px/1.65 system-ui,"Microsoft YaHei",sans-serif; }
+header { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; border-top: 5px solid #87951c; padding-top: 1rem; }
+header a { color: var(--accent); font-weight: bold; }
+header span { margin-right: auto; color: var(--ink-soft); font-size: .9rem; }
+button, input { padding: .45rem .75rem; border-radius: .5rem; background: var(--surface); color: var(--ink);
+                border: 1px solid var(--paper-line); font: inherit; }
+button { cursor: pointer; }
+main { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1.4rem; }
+article { display: flex; flex-direction: column; min-width: 0; scroll-margin-top: 1rem; }
+article[hidden] { display: none; }
+article h2 { margin: 0 0 .5rem; font-size: 1.25rem; color: var(--ink-title); }
+article small[lang] { margin-left: .35rem; font-weight: 500; font-size: .8em; color: var(--ink-soft); }
+article[id^="s"], #m529-L4 { grid-column: 1/-1; }
+article:first-child h2 { font-size: 1.8rem; }
+.rules { max-width: 65rem; }
+.rules header { border-color: #9d402d; }
+.rules .book-catalog.cat-s { --band: #8d3728; }
+.rules .book-catalog.cat-m { --band: #4b5359; }
+.rules .cat-s p { line-height: 1.9; }
+.rules .cat-s .cat-band small { margin-left: auto; }
+.rules nav { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0 0 1.2rem; }
+.rules nav button { padding: .24rem .65rem; font-size: .9rem; }
+.rules nav button:hover { border-color: var(--accent); color: var(--accent); }
+.book-catalog.cat-m, .book-catalog.cat-s { --band: #566116; box-shadow: var(--shadow); }
+.book-catalog.cat-m { display: flex; flex-direction: column; flex: 1; }
+.book-catalog .cat-content { flex: 1; }
+.book-catalog .cat-band b { margin-left: auto; }
+.book-catalog.cat-m .cat-band small { margin-left: .3rem; }
+.book-catalog .cat-icons { gap: .65rem; }
+.book-catalog .cat-tag { margin-bottom: .12em; }
+.cat-s dl { align-items: baseline; }
+.controls { display: flex; align-items: center; gap: .6rem; margin: 1rem 0; }
+.controls input { flex: 1; min-width: 0; }
+@media (max-width: 850px) {
+    main { grid-template-columns: 1fr; }
+    header { gap: .5rem; }
+    header span { font-size: .8rem; }
+    .book-catalog .cat-band { gap: .4rem; }
+}
+@media (max-width: 420px) {
+    body { padding: .8rem .75rem 2rem; }
+    header { display: grid; grid-template-columns: 1fr auto; gap: .1rem; padding-top: .6rem; }
+    header button { grid-column: 2; grid-row: 1/3; }
+    .controls { margin-top: .7rem; }
+    .controls output { font-size: .85rem; }
+}
+@media print { header, .controls { display: none; } article { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<header><a href="_dev/tmp/catalog/index.html">‹ 列表校对台</a><span>PokeRole 3.0　/　p.<!--PAGES--></span><button id="theme">夜间</button></header>
+<div class="controls"><input id="search" aria-label="搜索本页" type="search" placeholder="搜名称、骰池或效果"><output id="count"></output></div>
+<main><!--CARDS--></main>
+<script>
+Book.types.bindTypeTooltip();
+const query = document.getElementById('search');
+const rules = !!document.getElementById('s528-L4');
+const cards = Array.from(document.querySelectorAll(rules ? 'article' : 'article[id^="m"]'));
+if (rules) {
+    document.body.classList.add('rules');
+    query.placeholder = '搜战技、规则或表格';
+    const nav = document.createElement('nav');
+    nav.setAttribute('aria-label', '快速跳转');
+    for (const id of ['s528-L4','s529-R1','s530-L4','s530-R3','s531-L3','s531-R2','s532-R1','s532-R3']) {
+        const section = document.getElementById(id);
+        if (!section) continue;
+        const btn = document.createElement('button');
+        btn.textContent = section.querySelector('h2').firstChild.textContent.trim();
+        btn.onclick = () => {
+            query.value = '';
+            filter();
+            section.tabIndex = -1;
+            section.focus({preventScroll:true});
+            section.scrollIntoView();
+        };
+        nav.append(btn);
+    }
+    document.querySelector('main').before(nav);
+}
+function filter() {
+    const terms = query.value.trim().toLowerCase().split(/\s+/);
+    let n = 0;
+    for (const card of cards) {
+        const content = card.textContent.toLowerCase();
+        card.hidden = !terms.every(term => content.includes(term));
+        if (!card.hidden) n++;
+    }
+    document.getElementById('s440-L1')?.toggleAttribute('hidden', !!query.value.trim());
+    document.getElementById('count').textContent = n + ' / ' + cards.length + (rules ? ' 条' : ' 招式');
+}
+query.addEventListener('input', filter);
+document.getElementById('theme').onclick = e => {
+    const night = document.documentElement.dataset.paper !== 'night';
+    document.documentElement.dataset.paper = night ? 'night' : 'day';
+    e.target.textContent = night ? '日间' : '夜间';
+};
+filter();
+</script>
+</body>
+</html>

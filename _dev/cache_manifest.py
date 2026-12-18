@@ -82,14 +82,19 @@ def sync_cache(root=ROOT, write=False):
         raise ValueError('sw.js 缺少清单生成标记')
     # 提交及跨系统检出可能转换换行符，对文本采用同一套摘要。
     digest = hashlib.sha256((head + tail).encode('utf8'))
+    file_hashes = []
     for path in paths:
         data = (root / path).read_bytes()
         if not path.endswith(('.png', '.webp')):
             data = data.replace(b'\r\n', b'\n')
-        digest.update(path.encode('utf8') + b'\0' + hashlib.sha256(data).digest())
+        content = hashlib.sha256(data)
+        # 每个文件带上内容摘要：Service Worker 按「地址?v=摘要」缓存，
+        # 更新时只下载摘要变了的文件，未改动的直接复用旧副本。
+        file_hashes.append((path, content.hexdigest()[:16]))
+        digest.update(path.encode('utf8') + b'\0' + content.digest())
     version = digest.hexdigest()[:16]
     lines = [START, f"const RELEASE = '{version}';", 'const FILES = [']
-    lines.extend(f"    '{path}'," for path in paths)
+    lines.extend(f"    ['{path}', '{file_hash}']," for path, file_hash in file_hashes)
     source = head + '\n'.join([*lines, '];', END]) + tail
     if source != text:
         if not write:

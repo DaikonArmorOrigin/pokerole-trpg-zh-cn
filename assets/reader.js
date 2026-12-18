@@ -281,6 +281,7 @@ window.bookReader = (function () {
     function installOffline() {
         const sw = navigator.serviceWorker;
         let hadController = !!sw.controller;
+        let updatePending = false;
         const notice = q('#bookNotice');
         let timeout;
         function announce(text, update) {
@@ -299,21 +300,53 @@ window.bookReader = (function () {
             notice.append(close);
             if (!update) timeout = setTimeout(close.onclick, 7000);
         }
+        // 新版本接管时，读者还没开始读（在顶部、没开弹窗、没在输入）就直接重载成新版，
+        // 不需要手动清缓存；正在阅读时只提示，等翻到别的章节再自动切到新版。
+        function canReloadNow() {
+            return scrollY < 120 &&
+                !q('dialog[open]') &&
+                !q('input:focus, textarea:focus, select:focus');
+        }
+        let lastPath = location.hash.split('?')[0];
+        addEventListener('hashchange', () => {
+            const path = location.hash.split('?')[0];
+            if (updatePending && path !== lastPath) location.reload();
+            lastPath = path;
+        });
         sw.addEventListener('controllerchange', () => {
             // controllerchange 可能早于 activate 完成，等清理旧缓存并接管页面后再提示。
             const worker = sw.controller;
             if (!worker) return;
             function ready() {
                 if (worker.state === 'activated' && worker === sw.controller) {
-                    if (hadController) announce('新版规则书已就绪', true);
-                    else announce('离线准备完成，规则和配图已保存');
+                    if (hadController) {
+                        updatePending = true;
+                        if (canReloadNow()) {
+                            location.reload();
+                            return;
+                        }
+                        announce('新版规则书已就绪', true);
+                    } else {
+                        announce('离线准备完成，规则和配图已保存');
+                    }
                     hadController = true;
                 }
             }
             if (worker.state === 'activated') ready();
-            else worker.addEventListener('statechange', ready, { once: true });
+            else {
+                const onChange = () => {
+                    if (worker.state === 'activated') {
+                        worker.removeEventListener('statechange', onChange);
+                        ready();
+                    } else if (worker.state === 'redundant') {
+                        worker.removeEventListener('statechange', onChange);
+                    }
+                };
+                worker.addEventListener('statechange', onChange);
+            }
         });
-        sw.register('sw.js').then(reg => {
+        // updateViaCache: 'none' 让浏览器检查 sw.js 时不走 HTTP 缓存（GitHub Pages 有 10 分钟缓存）。
+        sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
             function track() {
                 const worker = reg.installing;
                 if (!worker) return;

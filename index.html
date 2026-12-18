@@ -32,6 +32,7 @@
     <link rel="stylesheet" href="assets/book-components.css">
     <link rel="stylesheet" href="assets/battle.css">
     <link rel="stylesheet" href="assets/tools.css">
+    <link rel="stylesheet" href="assets/catalog.css">
     <link rel="stylesheet" href="assets/reader.css">
     <link rel="stylesheet" href="assets/library.css">
     <link rel="stylesheet" href="assets/print.css" media="print">
@@ -176,6 +177,7 @@
     <script defer src="assets/components.js"></script>
     <script defer src="assets/navigation.js"></script>
     <script defer src="assets/types.js"></script>
+    <script defer src="assets/catalog.js"></script>
     <script defer src="assets/search.js"></script>
     <script defer src="assets/dice.js"></script>
     <script defer src="assets/reader.js"></script>
@@ -187,7 +189,8 @@
          离线支持（PWA）
          只在真正的线上环境注册；file:// 直接跳过，本地 http:// 也跳过
          （本地开发开着 SW 会让「改了没生效」变成日常）。
-         首次下载完整离线包。后续按发布版本整体更新，成功后提示读者刷新。
+         首次下载完整离线包。后续只增量下载有改动的文件，
+         装好后自动切换版本；正在阅读时提示读者刷新。
          ============================================================ -->
     <script>
         (function () {

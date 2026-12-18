@@ -25,6 +25,15 @@
 <!-- 7. 旅途必备物品 -->
 - **[<img class="side-icon" src="assets/img/ball-heal.webp" width="16" height="16" alt="">旅途必备物品](07-items.md)**
 
+<!-- 8. 宝可梦图鉴 -->
+- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-cherish.webp" width="16" height="16" alt="">宝可梦图鉴](08-pokedex.md)**
+
+<!-- 9. 宝可梦招式 -->
+- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-heavy.webp" width="16" height="16" alt="">宝可梦招式](09-moves.md)**
+
+<!-- 10. 宝可梦特性 -->
+- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-dream.webp" width="16" height="16" alt="">宝可梦特性](10-abilities.md)**
+
 <!-- 11. 游戏主持人 -->
 - **[<img class="side-icon" src="assets/img/ball-master.webp" width="16" height="16" alt="">游戏主持人](11-game-master.md)**
 
@@ -32,10 +41,7 @@
 - **[<img class="side-icon" src="assets/img/ch-12-spirit.webp" width="16" height="16" alt="">冠军之魂](12-spirit.md)**
 
 <details class="pending-chapters">
-<summary>待上线章节（4）</summary>
-<span>宝可梦图鉴</span>
-<span>宝可梦招式</span>
-<span>宝可梦特性</span>
+<summary>待上线章节（1）</summary>
 <span>终章寄语</span>
 </details>
 

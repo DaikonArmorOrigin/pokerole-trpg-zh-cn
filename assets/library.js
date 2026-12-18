@@ -38,7 +38,9 @@ window.Book.library = (function () {
         const section = node('section', 'project-progress');
         section.setAttribute('aria-label', '翻译进度');
         const title = node('div', 'label', '翻译进度');
-        title.append(node('span', '', '含引言 · 已上线 ' + chapters.length + ' / ' + total + ' 章'));
+        const intros = chapters.filter(ch => ch.element.dataset.status === '仅简介').length;
+        title.append(node('span', '', '含引言 · 已上线 ' + chapters.length + ' / ' + total + ' 章' +
+            (intros ? '（含 ' + intros + ' 章简介）' : '')));
         const track = node('div', 'chapter-track');
         const list = node('details', 'chapter-breakdown');
         let art = 0;

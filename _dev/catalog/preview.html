@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<base href="../../../">
+<title>3.0 列表校对台</title>
+<link rel="stylesheet" href="assets/paper.css">
+<link rel="stylesheet" href="assets/icons.css">
+<link rel="stylesheet" href="assets/tools.css">
+<link rel="stylesheet" href="assets/catalog.css">
+<script src="assets/core.js"></script>
+<script src="assets/type-data.js"></script>
+<script src="assets/types.js"></script>
+<script src="assets/catalog.js" defer></script>
+<style>
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 72rem; padding: 2rem 1rem; color: var(--ink); background: var(--paper);
+       font: 16px/1.6 system-ui,"Microsoft YaHei",sans-serif; }
+h1, h2 { color: var(--ink-title); margin: 0; line-height: 1.35; }
+h1 { font-size: 1.75rem; }
+h2 { font-size: 1.2rem; }
+p { margin: .45rem 0; }
+.preview .cat-band small { display: none; }
+header { border-top: .35rem solid var(--accent); padding: 1rem 0; }
+header p, .cat-blank { color: var(--ink-faint); }
+nav, footer, .meta, .heading { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+input, select, button { font: inherit; color: inherit; background: var(--surface); border: 1px solid var(--paper-line);
+                       padding: .45rem .72rem; border-radius: .45rem; }
+button, select { cursor: pointer; }
+input { width: 100%; min-width: 14rem; flex: 1; }
+button:disabled { opacity: .48; cursor: default; }
+button:enabled:hover { background: var(--hover-wash); }
+a, button[data-ref] { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+button[data-ref] { padding: 0; background: none; border: none; }
+#theme, .meta a, #next, #bottomNext { margin-left: auto; }
+footer { margin: 1rem 0; font-size: .92rem; }
+main { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1.2rem; align-items: start; }
+article { min-width: 0; padding-top: .75rem; border-top: 1px solid var(--paper-line); overflow-wrap: anywhere; }
+.meta { font-size: .87rem; margin-bottom: .28rem; }
+code { font-weight: bold; color: var(--accent); }
+.hint { font-size: .86rem; color: var(--ink-soft); }
+.note { color: var(--warm); background: var(--note); padding: .32rem .65rem; border-radius: .3rem; }
+.preview { margin-top: .75rem; }
+@media(max-width: 530px) { body { padding-top: .55rem; } nav > * { flex-grow: 1; } footer { font-size: .82rem; } }
+</style>
+<header>
+<div class="heading"><h1>3.0 列表校对台</h1><a href="_dev/tmp/catalog/bug.html">虫属性样板</a><a href="_dev/tmp/catalog/typeless.html">战技与补充规则</a><button id="theme">夜间</button></div>
+<p>本机预览 · 悬停或点按图标查看说明，点击名称查看关联条目，点击页码核对原书。</p>
+</header>
+<nav aria-label="筛选">
+<input type="search" id="query" placeholder="中英文名、编号、属性或页码" aria-label="搜索条目">
+<select id="kind" aria-label="类别">
+<option value="">全部类别</option><option value="d">图鉴</option><option value="m">招式与战技</option>
+<option value="a">特性</option><option value="s">导言与杂项</option>
+</select>
+<select id="status" aria-label="翻译状态">
+<option value="">全部状态</option><option>待译</option><option>已定名</option><option>翻译中</option><option>已校对</option><option>有备注</option>
+</select>
+<button id="clear">重置</button>
+</nav>
+<footer><button id="previous">上一页</button><span id="count" role="status"></span><button id="next">下一页</button></footer>
+<main id="list"></main>
+<footer><button id="bottomPrevious">上一页</button><button id="bottomNext">下一页</button></footer>
+<template id="entry">
+<article>
+<div class="meta"><code></code><span></span><a target="_blank" rel="noopener"></a></div>
+<h2></h2>
+<p class="hint"></p><p class="note"></p>
+<div class="preview"></div>
+</article>
+</template>
+<script>
+'use strict';
+Book.types.bindTypeTooltip();
+const entries = /*ENTRIES*/;
+const $ = id => document.getElementById(id);
+const perPage = 12;
+let offset = 0;
+for (const row of entries) {
+    const plainText = row.html.replace(/<[^>]*>/g, ' ');
+    row.search = [row.id, row.title, row.zh, row.hint, row.group, row.note, plainText].join(' ').toLowerCase();
+}
+function show() {
+    const terms = $('query').value.trim().toLowerCase().split(/\s+/);
+    const status = $('status').value;
+    const rows = entries.filter(r => r.id.startsWith($('kind').value) &&
+        (!status || (status === '有备注' ? r.note : r.status === status)) &&
+        terms.every(t => /^\d{3}$/.test(t) ? r.page === +t :
+            /^[dmas]\d{3}-[lr]?\d$/.test(t) ? r.id.toLowerCase() === t : r.search.includes(t)));
+    const last = Math.min(offset + perPage, rows.length);
+    $('previous').disabled = $('bottomPrevious').disabled = !offset;
+    $('next').disabled = $('bottomNext').disabled = last >= rows.length;
+    $('count').textContent = rows.length ? (offset + 1) + '–' + last + ' / ' + rows.length + ' 条' : '暂无匹配条目';
+    $('list').replaceChildren();
+    for (const row of rows.slice(offset, last)) {
+        const item = $('entry').content.firstElementChild.cloneNode(true);
+        const put = (selector, content) => {
+            const el = item.querySelector(selector);
+            el.textContent = content;
+            el.hidden = !content;
+        };
+        put('code', row.id);
+        put('.meta span', [row.status, row.group].filter(Boolean).join(' · '));
+        put('a', '原书 p.' + row.page + ' ↗');
+        item.querySelector('a').href = row.pdf;
+        put('h2', [row.zh, row.title].filter(Boolean).join(' / '));
+        put('.hint', row.hint && '专名参考 · ' + row.hint);
+        put('.note', row.note);
+        item.querySelector('.preview').innerHTML = row.html;
+        $('list').append(item);
+    }
+}
+function jump(n) {
+    offset = n;
+    show();
+    window.scrollTo(0, 0);
+}
+function lookup(id) {
+    $('kind').value = $('status').value = '';
+    $('query').value = id;
+    jump(0);
+}
+$('clear').onclick = () => lookup('');
+$('theme').onclick = () => {
+    const dark = document.documentElement.dataset.paper !== 'night';
+    document.documentElement.dataset.paper = dark ? 'night' : 'day';
+    $('theme').textContent = dark ? '日间' : '夜间';
+};
+$('list').onclick = e => { if (e.target.dataset.ref) lookup(e.target.dataset.ref); };
+$('previous').onclick = $('bottomPrevious').onclick = () => jump(offset - perPage);
+$('next').onclick = $('bottomNext').onclick = () => jump(offset + perPage);
+for (const id of ['query','kind','status']) $(id).oninput = () => { offset = 0; show(); };
+show();
+</script>
+</html>
