@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = '4e71ebc284e10001';
+const RELEASE = 'd3ba689008b290a0';
 const FILES = [
     ['assets/app.js', '737fbf351156bfec'],
     ['assets/art-sizes.js', '2250c334fc4857f8'],
@@ -47,9 +47,9 @@ const FILES = [
     ['05-catching.md', 'a83df9648859fd2d'],
     ['06-training.md', '0942cbbdb8703d9d'],
     ['07-items.md', '1b8d500cca0f23a6'],
-    ['08-pokedex.md', '80ee324fa39fb3b5'],
-    ['09-moves.md', '5d6e32d87e1781ba'],
-    ['10-abilities.md', '2316d18fc7000e18'],
+    ['08-pokedex.md', 'fc25d5368d60b8eb'],
+    ['09-moves.md', 'ea448b28561235e9'],
+    ['10-abilities.md', '38def58411ca8dfd'],
     ['11-game-master.md', '9705b3e91401491c'],
     ['12-spirit.md', '53e879d00bacdb23'],
     ['gm-screen.md', 'f41c9f0d187cb6ad'],
