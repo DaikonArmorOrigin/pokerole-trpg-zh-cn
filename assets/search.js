@@ -15,7 +15,7 @@ window.Book.search = (function () {
     var SEARCH_CACHE_KEY = 'poke-trpg-search-v6:' + location.pathname.replace(/index\.html$/, '');
     var indexRequest;
     var SEARCH_TTL = 60 * 60 * 1000;
-    const INDEX_VERSION = 9;
+    const INDEX_VERSION = 13;
 
     var searchIndex = null;
     var searchLoading = false;
@@ -23,6 +23,8 @@ window.Book.search = (function () {
 
     function stripMd(s) {
         return String(s || '')
+            .replace(/<template id="dex-cells">.*?<\/template>/g, ' ')
+            .replace(/<a class="gm-ref"[^>]*>[^<]*<\/a>/g, ' ')
             .replace(/<nav class="ability-names"[^>]*>.*?<\/nav>/g, ' ')
             .replace(/```[\s\S]*?```/g, ' ')
             .split('\n')

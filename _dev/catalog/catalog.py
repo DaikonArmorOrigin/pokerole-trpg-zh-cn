@@ -13,7 +13,7 @@ BASE = 'id page slot title_en '
 FIELDS = {
     'pokedex': BASE + 'species_id form_id region_en type1 type2 base_hp rank ability_en ability_ids '
                'status name_zh classification height weight strength dexterity vitality special insight '
-               'stage evolution_time evolution_ids description image note',
+               'stage evolution_time evolution_ids description image note initial',
     'moves': BASE + 'official_id group_en category power status name_zh accuracy damage target effect description icons note',
     'abilities': BASE + 'official_id banner status name_zh description effect icons summary note',
     'sections': BASE + 'kind group_en move_ids columns row_count status name_zh body strong weak immune '
@@ -32,6 +32,11 @@ CHAPTERS = {
     '10-abilities': (536, 579, '3.0特性列表（536-579）.pdf'),
 }
 READY = '已校对'
+DEX_REQUIRED = 'name_zh species_id classification height weight ability_ids stage evolution_ids description initial ' + ' '.join(STATS)
+
+
+def curse_id(row):
+    return 'm472-R2' if 'Ghost' in (row['type1'], row['type2']) else 'm472-R3'
 
 
 def read_csv(path, fields=None):
@@ -116,11 +121,14 @@ def icon_guide():
 
 
 class Catalog:
-    def __init__(self, folder=HERE):
-        self.tables = {t: list(read_csv(folder / (t + '.csv'), fields)) for t, fields in FIELDS.items()}
+    def __init__(self, folder=HERE, *, tables=None):
+        self.tables = tables if tables is not None else {
+            t: list(read_csv(folder / (t + '.csv'), fields)) for t, fields in FIELDS.items()}
         self.official = {t: {r['id']: r for r in read_csv(HERE.parent / 'official' / (t + '.csv'))}
                          for t in ('pokemon', 'forms', 'moves', 'abilities', 'types')}
         self.types = {r['en']: r['zh'] for r in self.official['types'].values() if int(r['id']) <= 18}
+        self.regions = {r['en']: r['zh'] for r in read_csv(HERE.parent / 'official/regions.csv')}
+        self.regions['Kitakami'] = '北上乡'
         self.icons = icon_guide()
         self.cards = {}
         self.hints = {}
@@ -162,10 +170,13 @@ class Catalog:
                     if row['move_id']:
                         require(not row['label_zh'], key, '已关联招式，不应另填名称')
                         self.link(key, 'learnset', row['move_id'], 'm', int(row['position']))
+                        if row['source_en'] == 'Curse':
+                            require(row['move_id'] == curse_id(self.cards[key]), key, '咒术版本与使用者属性不符')
+                        require(row['source_en'] != 'Any Move', key, '任意招式不能绑定具体招式')
                     else:
                         require(row['type_override'] and row['source_en'], key, '未关联的招式须保留原名和属性')
                         if self.cards[key]['status'] == READY:
-                            require(row['label_zh'] and row['source_en'] == 'Any Move', key,
+                            require(row['label_zh'] == '任意招式' and row['source_en'] == 'Any Move' and row['type_override'] == '???', key,
                                     f"招式尚未关联 {row['source_en']}")
                 else:
                     require(self.cards[key]['kind'] == 'table', key, '该小节没有表格')
@@ -239,17 +250,22 @@ class Catalog:
             require('\n' not in r['name_zh'] and '\r' not in r['name_zh'], key, '标题不能换行')
         if key.startswith('d'):
             required(r, 'type1 base_hp rank')
+            require(r['initial'] in ('', '0', '1'), key, '最初的伙伴标记应为 0 或 1')
+            chain = parts(r['evolution_ids'])
+            if chain:
+                require(key in chain and len(chain) == len(set(chain)), key, '进化链应包含本卡且不重复')
             require(r['type1'] in self.types and (not r['type2'] or r['type2'] in self.types), key, '属性无效')
             require(r['rank'] in RANKS and r['base_hp'].isdigit() and int(r['base_hp']) > 0, key, '等级或 HP 无效')
             if r['form_id']:
                 form = self.official['forms'].get(r['form_id'])
                 require(form and form['species_id'] == r['species_id'], key, '形态与物种不符')
+                self.hints[key] = form
             for k in STATS:
                 if r[k]:
                     m = re.fullmatch(r'(\d+)/(\d+)', r[k])
                     require(m and int(m[1]) <= int(m[2]), key, f'{k} 应为初值/上限')
             if ready:
-                required(r, 'species_id classification height weight ability_ids stage description ' + ' '.join(STATS))
+                required(r, DEX_REQUIRED)
                 require(self.children[key], key, '尚未填写招式表')
         elif key.startswith('m'):
             required(r, 'category power')

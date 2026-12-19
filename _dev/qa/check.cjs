@@ -56,6 +56,174 @@ const server = http.createServer((req, res) => {
     res.end(body);
 });
 
+async function checkDexQuery(page) {
+    const query = page.locator('.dex-lookup');
+    const wild = page.locator('.wild-generator');
+    const generate = wild.locator('[type=submit]');
+    const results = query.locator('.dex-results a');
+    await query.locator('.type-grass').click();
+    await query.locator('.type-poison').click();
+    await query.locator('[name=region]').selectOption('关都');
+    await query.locator('[name=rank]').selectOption('新手级');
+    await query.locator('[name=stage]').selectOption('一阶');
+    await query.locator('[name=ability]').fill('茂盛');
+    await query.locator('[name=move]').fill('撞击 寄生种子');
+    assert.deepEqual(await results.allTextContents(), ['#001 妙蛙种子']);
+    await query.locator('[name=count]').selectOption('1');
+    assert(await generate.isDisabled());
+    await query.locator('[name=count]').selectOption('2');
+    await wild.locator('[name=amount]').selectOption('2');
+    await generate.click();
+    const cards = wild.locator('.wild-card');
+    assert.equal(await cards.count(), 2);
+    const first = cards.first();
+    assert.match(await first.innerText(), /新手级.*收服需 4 个成功/);
+    assert.deepEqual((await first.locator('.wild-moves a').allTextContents()).sort(),
+        ['撞击', '叫声', '生长', '藤鞭', '寄生种子'].sort());
+    await first.locator('summary').click();
+    await first.locator('.wild-edit select').first().selectOption('叶绿素');
+    assert.equal(await first.locator('.wild-ability a').innerText(), '叶绿素');
+    await cards.last().locator('.wild-reroll').click();
+    assert.equal(await first.locator('.wild-ability a').innerText(), '叶绿素');
+    await query.locator('.mq-reset').click();
+    assert.equal(await results.count(), 0);
+    await query.locator('[name=keyword]').fill('#151');
+    assert(await generate.isDisabled());
+    await wild.locator('[name=scope]').selectOption('rare');
+    await wild.locator('[name=level]').selectOption('6');
+    await wild.locator('[name=amount]').selectOption('1');
+    await generate.click();
+    assert.match(await first.innerText(), /梦幻\s+大师级/);
+    assert.match(await first.innerText(), /技能掷骰 \+2/);
+    await query.locator('[name=keyword]').fill('基格尔德 10%');
+    await wild.locator('[name=level]').selectOption('');
+    await generate.click();
+    assert.match(await first.innerText(), /最早可在大师级习得/);
+    await wild.locator('[name=level]').selectOption('random');
+    await generate.click();
+    assert(await first.locator('.wild-moves a').count());
+    await wild.locator('.wild-clear').click();
+    await wild.locator('[name=scope]').selectOption('normal');
+    await wild.locator('[name=level]').selectOption('');
+    await query.locator('.mq-reset').click();
+}
+
+async function checkMoveQuery(page) {
+    const form = page.locator('.move-query');
+    const field = name => form.locator('[name="' + name + '"]');
+    const results = () => page.locator('.cat-m:not([hidden])').evaluateAll(cards =>
+        cards.map(c => c.previousElementSibling.id));
+    const toggle = value => form.locator('input[value="' + value + '"]').check();
+    await field('keyword').fill('FLAMEthrower');
+    await field('category').selectOption('Special');
+    await field('power').selectOption('3');
+    await field('stat').selectOption('敏捷');
+    await field('skill').selectOption('制导');
+    await form.locator('.type-fire').tap();
+    assert.deepEqual(await results(), ['喷射火焰']);
+    assert(await page.locator('.toc-list [data-target="喷射火焰"]').count());
+    assert.equal(await page.locator('.cat-type:visible').count(), 0);
+    await field('power').selectOption('2');
+    assert.deepEqual(await results(), []);
+    assert(await form.locator('[type="submit"]').isDisabled());
+    await form.locator('.mq-reset').click();
+    await field('keyword').fill('臂贝武器');
+    await field('category').selectOption('Physical');
+    await field('stat').selectOption('特攻');
+    await field('skill').selectOption('斗殴');
+    assert.deepEqual(await results(), []);
+    await field('stat').selectOption('力量');
+    assert.deepEqual(await results(), ['臂贝武器']);
+    await form.locator('.mq-reset').click();
+    await toggle('tgt-self');
+    await toggle('tgt-ally');
+    assert((await results()).includes('自我再生'));
+    await field('targetMode').selectOption('all');
+    assert.deepEqual(await results(), ['祈愿','新月祈祷']);
+    await form.locator('.mq-effects summary').click();
+    await toggle('mv-heal-basic');
+    assert.deepEqual(await results(), ['祈愿']);
+    await toggle('mv-heal-complete');
+    assert.deepEqual(await results(), []);
+    await field('effectMode').selectOption('any');
+    assert.deepEqual(await results(), ['祈愿','新月祈祷']);
+    await form.locator('[type="submit"]').click();
+    await page.waitForFunction(() => Math.abs(document.getElementById('祈愿').getBoundingClientRect().top - 84) < 3);
+    await form.locator('.mq-reset').click();
+    assert.equal((await results()).length, 853);
+    assert.equal(await field('targetMode').inputValue(), 'any');
+    assert.equal(await field('effectMode').inputValue(), 'all');
+}
+
+async function checkDesktopToc(page, base) {
+    await page.setViewportSize({width: 1280, height: 600});
+    const toc = page.locator('#pageToc');
+    const heading = id => toc.locator('[data-target="' + id + '"]');
+    const next = toc.locator('.toc-next');
+    const aligned = id => page.waitForFunction(target =>
+        Math.abs(document.getElementById(target)?.getBoundingClientRect().top - 84) < 3, id);
+    await page.goto(base + '#/04-pokemon-battles');
+    await heading('战斗机制').click();
+    await heading('多重行动').click();
+    await aligned('多重行动');
+    const before = page.url();
+    const y = await page.evaluate(() => scrollY);
+    await heading('战斗机制').click();
+    assert.equal(page.url(), before);
+    assert.equal(await page.evaluate(() => scrollY), y);
+    assert(await heading('多重行动').isHidden());
+    assert.equal(await heading('战斗机制').getAttribute('aria-expanded'), 'false');
+    await page.evaluate(() => document.getElementById('伤害骰池').scrollIntoView());
+    await toc.locator('.active[data-target="伤害骰池"]').waitFor({state:'attached'});
+    assert(await heading('伤害骰池').isHidden());
+    await heading('战斗机制').press('Enter');
+    await aligned('战斗机制');
+    assert(await heading('伤害骰池').isVisible());
+    assert(await toc.evaluate(el => el.scrollHeight > el.clientHeight));
+    await heading('闪避').click();
+    await aligned('闪避');
+    assert(await toc.evaluate(el => el.scrollTop > 0 && el.scrollWidth <= el.clientWidth));
+    await next.click();
+    await aligned('实用策略');
+    assert(await heading('闪避').isHidden());
+    assert(await heading('追加效果').isVisible());
+
+    await page.goto(base + '#/02-system-explained');
+    await heading('技能').click();
+    await heading('对战类技能').click();
+    await heading('斗殴').click();
+    await aligned('斗殴');
+    await heading('对战类技能').click();
+    assert(await heading('斗殴').isHidden());
+    assert(await heading('生存类技能').isVisible());
+    await heading('技能').click();
+    assert(await heading('生存类技能').isHidden());
+    await heading('训练点').click();
+    assert(await heading('训练课程').isVisible());
+    await page.setViewportSize({width: 320, height: 844});
+    await aligned('训练点');
+    await toc.locator('.active[data-target="训练点"]').waitFor({state:'attached'});
+    await page.tap('#tocButton');
+    await page.locator('#bookDialog details[open]').filter({hasText:'训练点'})
+        .getByText('前往本节', {exact:true}).tap();
+    await aligned('训练点');
+
+    // 速查页末尾两节并排且无法滚到顶栏下方，下一节仍应向前推进。
+    await page.setViewportSize({width: 1280, height: 900});
+    await page.goto(base + '#/gm-screen');
+    // 上一章也有「等级」，先确认目录已经切换到速查页。
+    await heading('判定三步').waitFor();
+    await heading('等级').click();
+    await aligned('等级');
+    await next.click();
+    await toc.locator('.active[data-target="年龄"]').waitFor();
+    await next.click();
+    await toc.locator('.active[data-target="时间计量"]').waitFor();
+    assert(await next.isHidden());
+    await page.setViewportSize({width: 320, height: 844});
+    console.log('通过右侧目录收起、逐级展开、下一节与手机目录跳转检查');
+}
+
 async function checkReader(page, base) {
     await page.goto(base);
     await page.waitForSelector('.cover');
@@ -90,8 +258,7 @@ async function checkReader(page, base) {
     assert(routes.has('07-items'));
     for (const chapter of ['08-pokedex','09-moves','10-abilities']) {
         assert(routes.has(chapter));
-        assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'),
-            chapter === '08-pokedex' ? '仅简介' : null);
+        assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'), null);
     }
     assert(routes.has('11-game-master'));
     assert.equal(await page.locator('.chapter-track a[href="#/11-game-master"]').count(), 1);
@@ -202,6 +369,38 @@ async function checkReader(page, base) {
             assert.equal(await page.getAttribute('#navPrev', 'title'), '旅途必备物品');
             assert.equal(await page.getAttribute('#navNext', 'title'), '宝可梦招式');
             assert.equal(await page.locator('.intro-fields dt').count(), 12);
+            assert.equal(await page.locator('h3 + .cat-d').count(), 1194);
+            assert.equal(await page.locator('.dex-regions a').count(), 11);
+            assert.equal(await page.locator('.cat-d table').count(), 0);
+            await checkDexQuery(page);
+            const query = page.getByRole('searchbox', {name:'查找宝可梦'});
+            await query.fill('1024');
+            assert.equal(await page.locator('.dex-results a').count(), 3);
+            await query.fill('Huntail');
+            assert.match(await page.innerText('.dex-results'), /#367 猎斑鱼/);
+            await query.fill('任意招式');
+            assert.match(await page.innerText('.dex-results'), /#151 梦幻/);
+            await query.fill('');
+            await page.check('.dex-lookup input[type=checkbox]');
+            assert.equal(await page.locator('.dex-results a').count(), 316);
+            await query.fill('妙蛙种子');
+            await page.locator('.dex-results a').click();
+            const dex = page.locator('[data-entry="d134-1"]');
+            await dex.locator('summary').click();
+            await dex.locator('td a').first().waitFor();
+            assert.equal(await dex.locator('tbody tr').count(), 21);
+            assert.equal(await dex.locator('a[href="#/10-abilities?id=茂盛"]').count(), 1);
+            assert.equal(await dex.locator('a[href="#/08-pokedex?id=妙蛙草"]').count(), 1);
+            assert.equal(await dex.locator('a[href="#/09-moves?id=撞击"]').count(), 1);
+            const moves = await page.evaluate(() => {
+                const cells = document.querySelector('#dex-cells').content.children;
+                const ids = [...document.querySelectorAll('[data-learnset]')].flatMap(d => d.dataset.learnset.split(' '));
+                return {count: ids.length / 3, valid: ids.every(i => !!cells[i]),
+                    refs: [...document.querySelector('#dex-cells').content.querySelectorAll('a')].map(a => decodeURIComponent(a.hash.slice(2)))};
+            });
+            assert.equal(moves.count, 25344);
+            assert(moves.valid);
+            for (const ref of moves.refs) assert(index.some(i => i.path + '?id=' + i.id === ref), ref);
             assert(refs.includes('10-abilities'));
             assert(refs.includes('09-moves'));
         }
@@ -213,12 +412,35 @@ async function checkReader(page, base) {
             assert.equal(await page.locator('.intro-ref').count(), 30);
             assert.equal(await page.locator('.book-catalog.cat-m').count(), 853);
             assert.equal(await page.locator('.book-catalog.cat-s').count(), 33);
-            assert.equal(await page.locator('.move-links a').count(), 23);
+            assert.equal(await page.locator('.move-filter button').count(), 20);
+            assert.equal(await page.locator('.move-extras a').count(), 4);
             assert.equal(await page.locator('.toc-list [data-target="水属性招式"]').count(), 1);
             assert.equal(await page.locator('.toc-list [data-target="缩入壳"]').count(), 0);
             assert.equal(await page.locator('.cat-s table').count(), 5);
             assert.equal(await page.locator('.cat-m').evaluateAll(cards =>
                 new Set(cards.map(c => c.previousElementSibling.id)).size), 853);
+            assert.equal(await page.locator('.markdown-section > h3 + .cat-m').count(), 853);
+            const colors = selector => page.locator(selector).evaluateAll(bands =>
+                new Set(bands.map(el => getComputedStyle(el).backgroundColor)).size);
+            assert.equal(await colors('.cat-m .cat-band'), 19);
+            assert.equal(await colors('.cat-s:not(.cat-type) .cat-band'), 5);
+            const before = page.url();
+            await page.locator('.move-filter .type-water').tap();
+            assert.equal(page.url(), before);
+            assert.equal(await page.locator('.cat-m:visible').count(), 45);
+            assert.equal(await page.locator('.cat-type:visible').count(), 1);
+            assert(await page.locator('.cat-type.type-water').isVisible());
+            assert.equal(await page.locator('.toc-list [data-target="火属性招式"]').count(), 0);
+            assert.equal(await page.locator('.cat-table:visible').count(), 5);
+            assert.match(await page.innerText('.move-summary'), /水属性招式.*45/);
+            assert(!await page.locator('#大晴天').isVisible());
+            await page.locator('.move-filter .type-typeless').press('Enter');
+            assert.equal(await page.locator('.cat-m:visible').count(), 9);
+            assert(await page.locator('#冲抵').isVisible());
+            await page.locator('.move-filter button[value=""]').tap();
+            assert.equal(await page.locator('.cat-m:not([hidden])').count(), 853);
+            assert.equal(await page.locator('.toc-list [data-target="火属性招式"]').count(), 1);
+            await checkMoveQuery(page);
             await page.locator('[data-entry="m464-R5"] icon-frame.burn2').tap();
             await page.waitForSelector('#catalog-icon-tip:not([hidden])');
             assert.match(await page.innerText('#catalog-icon-tip'), /掷3枚概率骰/);
@@ -252,7 +474,7 @@ async function checkReader(page, base) {
             const art = page.locator('.markdown-section img.book-art');
             // 特性简介只有静电示例卡和行内图标，没有独立大图。
             if (route !== '10-abilities') assert(await art.count() > 0, route + ' 正文缺图');
-            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '08-pokedex': 3, '09-moves': 2, '11-game-master': 32};
+            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '08-pokedex': 1197, '09-moves': 2, '11-game-master': 32};
             if (counts[route]) assert.equal(await art.count(), counts[route], route + ' 正文插图数量有误');
             const loaded = await art.evaluateAll(images => Promise.all(images.map(async img => {
                 const lazy = img.loading === 'lazy';
@@ -277,6 +499,7 @@ async function checkReader(page, base) {
         await page.click('#paperToggle');
     }
     console.log('通过页面检查', routes.size + 1, '页，标题', index.length, '条');
+    await checkDesktopToc(page, base);
     // 从第一章进入冠军之路，再跳转到同章的传说等级和第六章的训练课程。
     await page.goto(base + '#/01-marvelous-world');
     for (const [route, id] of [['12-spirit','冠军之路'], ['12-spirit','传说等级'], ['06-training','训练课程']]) {
@@ -369,18 +592,85 @@ async function checkReader(page, base) {
     await page.fill('.item-filter input', '解毒药');
     assert(await page.locator('.markdown-section tbody tr:visible').count());
     assert.equal(await page.locator('.markdown-section img:not([loading=lazy])').count(), 0);
+    const priceRows = page.locator('.item-table tbody tr');
+    const shown = page.locator('.item-table tbody tr:visible');
+    await page.fill('.item-filter input', '卡娜莉 1300');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /1,300/);
+    await page.click('.item-categories [aria-label="精灵球"]');
+    assert(await page.isVisible('.item-empty'));
+    await page.fill('.item-filter input', '友友球');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /忠诚度/);
+    assert.equal(await page.locator('#pageToc .toc-l2').count(), 1);
+    const itemRule = page.locator('.item-rule:visible').filter({hasText:'折算规则'});
+    assert(!await itemRule.locator('.rule-card').isVisible());
+    await itemRule.locator('summary').click();
+    assert(await itemRule.locator('.rule-card').isVisible());
+    await page.click('#clearItems');
+    assert.equal(await shown.count(), await priceRows.count());
+    assert(await page.locator('.item-table, .item-table td').evaluateAll(nodes =>
+        nodes.every(el => el.scrollWidth <= el.clientWidth + 2)));
+    await page.click('.item-guide summary');
+    assert(await page.isVisible('.item-guide .rule-card'));
     await page.goto(base + '#/typechart');
+    await page.click('#tcGrid .type-electric');
+    assert.match(await page.innerText('#tcRelations .immune'), /地面/);
+    await page.click('[aria-controls="typeDual"]');
     await page.click('.td-chip[data-type="fire"]');
     await page.click('.td-chip[data-type="flying"]');
     assert.match(await page.innerText('#tdResult .is-x4'), /岩石/);
+    await page.selectOption('#tdAttack', 'rock');
+    assert.match(await page.innerText('.td-match'), /伤害 \+2/);
+    await page.click('[data-unit="game"]');
+    assert.match(await page.innerText('.td-match'), /4×/);
+    await page.check('#tdThird');
+    await page.click('.td-chip.type-bug');
+    assert.match(await page.innerText('.td-match'), /8×/);
+    await page.click('[data-unit="trpg"]');
+    assert.match(await page.innerText('.td-match'), /裁定/);
+    await page.selectOption('#tdAttack', 'ground');
+    assert.match(await page.innerText('.td-match'), /免疫/);
+    await page.click('[aria-controls="teamChart"]');
     const selects = page.locator('#tmList select');
     await selects.first().selectOption('fire');
     assert(await selects.last().locator('option[value=fire]').isDisabled());
+    await selects.last().selectOption('flying');
+    await page.click('#tmAdd');
+    await selects.nth(2).selectOption('steel');
+    assert.equal(await page.locator('.tm-heat td').count(), 36);
+    assert.match(await page.innerText('.tm-risk'), /2 号\s*可抵抗或免疫/);
+    await page.reload();
+    await page.waitForSelector('#teamChart:visible');
+    assert.equal(await selects.nth(1).inputValue(), 'flying');
+    const cards = JSON.stringify({'pb@0':{type:'水 / 飞行'}, 'pb@1':{type:'未知'}, 'pb@2':{type:'Grass/Steel'}});
+    await page.evaluate(data => localStorage.setItem('poketrpg.sheets.v1', data), cards);
+    await page.click('#tmImport');
+    assert.match(await page.innerText('#tmNotice'), /跳过/);
+    assert.equal(await selects.first().inputValue(), 'fire');
+    await page.locator('#tmNotice button').first().click();
+    assert.equal(await selects.first().inputValue(), 'water');
+    assert.equal(await selects.last().inputValue(), 'steel');
+    assert.equal(await page.evaluate(() => localStorage.getItem('poketrpg.sheets.v1')), cards);
+    await page.evaluate(() => localStorage.removeItem('poketrpg.sheets.v1'));
+    for (const type of ['bug', 'electric', 'psychic', 'ice']) {
+        await page.click('#tmAdd');
+        await page.locator('.tm-row').last().locator('select').first().selectOption(type);
+    }
+    assert.equal(await page.locator('.tm-heat td').count(), 108);
+    assert(await page.locator('#tmAdd').isDisabled());
+    assert(await page.locator('.tm-heat, .tm-heat td').evaluateAll(nodes =>
+        nodes.every(el => el.scrollWidth <= el.clientWidth + 1)));
+    await page.evaluate(() => localStorage.setItem('poketrpg.dicelog.v1',
+        JSON.stringify([{t:Date.now(), n:2, d:[2,5], s:1}])));
     await page.click('#quickDice');
+    await page.waitForSelector('#bookDialog #drRoll');
+    assert.match(await page.innerText('#bookDialog #drOutput'), /1 个成功/);
     await page.click('#bookDialog #drRoll');
     assert(!await page.isVisible('#tocTop'));
     assert.match(await page.innerText('#bookDialog #drOutput'), /成功/);
     await page.keyboard.press('Escape');
+    await checkDice(page, base);
     if (await page.getAttribute('html','data-paper') !== 'night') await page.click('#paperToggle');
     await page.goto(base + 'sheets.html');
     assert.equal(await page.getAttribute('html', 'data-paper'), 'night');
@@ -403,6 +693,58 @@ async function checkReader(page, base) {
     assert.equal(png.readUInt32BE(16), 1644);
     assert.equal(png.readUInt32BE(20), 1151);
     console.log('通过移动目录、工具、夜间主题与角色卡检查');
+}
+
+async function checkDice(page, base) {
+    // 临时浏览器内固定骰面，覆盖临界值和重掷，不依赖随机出现失败骰。
+    await page.goto(base + '#/dice');
+    await page.waitForSelector('#drRoll');
+    assert.equal(await page.locator('#drLogList li').count(), 2);
+    const output = () => page.innerText('#drOutput');
+    const roll = () => page.click('#drRoll');
+    await page.evaluate(() => { window.prevRandom = Math.random; Math.random = () => 0; });
+    try {
+        await page.click('[data-pool="3"]');
+        await page.click('[data-action="3"]');
+        await roll();
+        assert.match(await output(), /大失败/);
+        await page.click('#drBonus');
+        assert.match(await output(), /判定失败/);
+        assert(await page.isHidden('#drRetry'));
+        await page.click('#drLogList [data-repeat="0"]');
+        assert.match(await output(), /大失败/);
+        await page.click('#drOutput [data-index="2"]');
+        await page.evaluate(() => { Math.random = () => 0.99; });
+        await page.click('#drRetry');
+        assert.match(await output(), /第 3 枚 1 → 6/);
+        assert(await page.isHidden('#drBonus'));
+        await roll();
+        assert.match(await output(), /判定成功/);
+        await page.click('[data-mode="chance"]');
+        await roll();
+        assert.match(await output(), /已触发/);
+        await page.evaluate(() => { Math.random = () => 0.75; });
+        await roll();
+        assert.match(await output(), /未触发/);
+        await page.evaluate(() => { Math.random = () => 0.99; });
+        await page.click('[data-mode="initiative"]');
+        await page.fill('#drBase', '7');
+        await roll();
+        assert.match(await output(), /先攻 13/);
+        await page.click('[data-mode="damage"]');
+        await page.selectOption('#drModifier', '2');
+        await roll();
+        assert.match(await output(), /5 点伤害/);
+        await page.evaluate(() => { Math.random = () => 0; });
+        await roll();
+        assert.match(await output(), /1 点伤害/);
+        await page.selectOption('#drModifier', '-1');
+        await roll();
+        assert.match(await output(), /0 点伤害/);
+        assert(await page.isHidden('#drBonus'));
+    } finally {
+        await page.evaluate(() => { Math.random = window.prevRandom; delete window.prevRandom; });
+    }
 }
 
 async function checkOffline(page, base) {
@@ -445,7 +787,18 @@ async function checkOffline(page, base) {
             assert.match(battle, /自己的回合开始时掷洞察/);
             await page.waitForSelector('button.book-term');
         }
+        if (route === '08-pokedex') {
+            await page.keyboard.press('Control+k');
+            await page.fill('#searchInput', 'Pecharunt');
+            await page.locator('.search-item').filter({hasText:'桃歹郎'}).first().click();
+            const card = page.locator('[data-entry="d432-2"]');
+            await card.locator('summary').click();
+            await card.locator('td a[href="#/09-moves?id=邪毒锁链"]').waitFor();
+        }
         if (route === '09-moves') {
+            await page.fill('.move-query [name=keyword]', '火焰拳');
+            await page.locator('.move-filter .type-fire').click();
+            assert.equal(await page.locator('.cat-m:not([hidden])').count(), 1);
             await page.keyboard.press('Control+k');
             await page.fill('#searchInput', 'Malignant Chain');
             await page.locator('.search-item').filter({hasText:'邪毒锁链'}).first().click();
@@ -455,6 +808,8 @@ async function checkOffline(page, base) {
                 return y > 60 && y < 220;
             });
             assert.match(await page.innerText('[data-entry="m508-L1"]'), /掷5枚概率骰/);
+            assert.equal(await page.getAttribute('.move-filter .type-poison', 'aria-pressed'), 'true');
+            assert.equal(await page.inputValue('.move-query [name=keyword]'), '');
         }
         if (route === '10-abilities') {
             await page.keyboard.press('Control+k');

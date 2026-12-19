@@ -1343,163 +1343,242 @@ body[data-chapter="02"] .markdown-section ul:has(> li .attribute-dots) > li::bef
     margin: .35rem auto 0;
 }
 
-/* ---------- 25. 开团速查台（gm-screen.md） ----------
-   这一页不是章节，是一张「叙事者挡板」：十几块面板摊在一屏里，
-   每块一个颜色，扫一眼就能找到要找的那条。
-   颜色借的是原书各章的主色，但只当**面板标签**用，不改变页面主题
-   （速查页整体仍然回落到灰色，这条别改）。 */
+/* ---------- 25. 开团速查台（gm-screen.md） ---------- */
+.gm-banner {
+    margin: 0 calc(-1 * var(--pad-x)) 1.2rem;
+    padding: 22px var(--pad-x);
+    border-radius: 4px 4px 0 0;
+    background:
+        url(img/gm-storyteller.webp) no-repeat right center / min(32%, 245px) auto,
+        radial-gradient(circle at 72% 10%, #63788555, transparent 55%),
+        linear-gradient(115deg, #343d47, #293446);
+}
+.markdown-section .gm-banner h1 {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    font-size: 1.8rem;
+    letter-spacing: .08em;
+}
+.gm-tools {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+.markdown-section .gm-tools a:not(.anchor) {
+    padding: 5px 12px;
+    font-size: .86rem;
+    line-height: 1.55;
+    font-weight: 600;
+    color: #fffced;
+    background: #ffffff10;
+    border: 1px solid #ffffff45;
+    border-radius: 6px;
+}
+.markdown-section .gm-tools a:is(:hover,:focus-visible) {
+    color: #28343f;
+    background: #ffda92;
+    border-color: #ffda92;
+}
+
+/* 根据纸面可用宽度分栏，侧栏开合时也不会把卡片挤得过窄。 */
 .gm-screen {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
     gap: 16px;
-    margin: 1.6rem 0 2rem;
-    align-items: start;
+    counter-reset: gm;
+    margin-bottom: 2rem;
 }
-
-@media (max-width: 820px) {
-    .gm-screen { grid-template-columns: minmax(0, 1fr); gap: 12px; }
-}
-
 .gm-panel {
-    --ac: #8d9092;
-    background: var(--paper-tint);
-    border-radius: 14px;
-    padding: 16px 18px 14px;
-    box-shadow: 0 1px 0 rgba(70, 60, 35, .07), 0 6px 18px -12px rgba(70, 60, 35, .45);
+    --ac: #258ca5;
+    --tone: color-mix(in srgb, var(--ac) 44%, var(--ink-title));
+    --wash: color-mix(in srgb, var(--ac) 10%, var(--surface));
+    counter-increment: gm;
     min-width: 0;
+    padding: 0 16px 15px;
+    background: var(--surface);
+    border: 1px solid color-mix(in srgb, var(--paper-line) 80%, transparent);
+    border-radius: 12px;
+    box-shadow: 0 2px 4px #31270709;
+    color: var(--ink);
+    font-size: .92rem;
+    line-height: 1.68;
+    font-variant-numeric: tabular-nums;
 }
+.gm-panel:is([data-topic="先攻与轮次"], [data-topic="闪避与冲抵"]) { --ac: #527cc0; }
+.gm-panel:is([data-topic="伤害骰池"], [data-topic="伤害结算"]) { --ac: #dc6534; }
+.gm-panel:is([data-topic="伤痛惩罚"], [data-topic="意志值"]) { --ac: #b85877; }
+.gm-panel:is([data-topic="常见状态"], [data-topic="常见天气"]) { --ac: #8971bc; }
+.gm-panel:is([data-topic="遭遇难度"], [data-topic="投球与封印"], [data-topic="收服结果"]) { --ac: #268b66; }
+.gm-panel:is([data-topic="战后训练点"], [data-topic="训练课程"]) { --ac: #b58019; }
+.gm-panel:is([data-topic="遭遇难度"], [data-topic="等级"], [data-topic="双防方案"]) { grid-column: 1 / -1; }
 
-/* 面板配色：判定 / 难度 / 行动 / 伤害 / 意志 / 双防 / 等级 / 时间 / 属性 */
-.gm-panel:nth-child(1) { --ac: #2899c1; }   /* 判定三步 */
-.gm-panel:nth-child(2) { --ac: #f4823a; }   /* 伤害骰池 */
-.gm-panel:nth-child(3) { --ac: #7b6fc4; }   /* 意志值 */
-.gm-panel:nth-child(4) { --ac: #4fae7a; }   /* 双防方案 */
-.gm-panel:nth-child(5) { --ac: #d4a017; }   /* 等级 */
-.gm-panel:nth-child(6) { --ac: #e8962f; }   /* 年龄 */
-.gm-panel:nth-child(7) { --ac: #3f8fd2; }   /* 时间计量 */
-
-/* 等级表是七列，半栏宽会把「名称」压成一列单字，让它横跨两栏 */
-.gm-panel:nth-child(5) { grid-column: 1 / -1; }
-/* 等级表横跨两栏，宽度也让它铺满 —— 七列挤在左边一小条，
-   右边空一大片，看着像表格没做完。 */
-.gm-panel:nth-child(5) table { font-size: 0.9rem; width: 100%; }
-
-.gm-panel > h2 {
-    margin: 0 0 0.75rem !important;
-    padding: 0 0 0.5rem !important;
-    font-size: 1rem !important;
-    font-weight: 800 !important;
-    color: color-mix(in srgb, var(--ac) 40%, var(--ink-title)) !important;
-    border-bottom: 2px solid color-mix(in srgb, var(--ac) 34%, transparent);
+.gm-heading {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    line-height: 1.4;
+    justify-content: space-between;
+    gap: 4px;
+    padding: 8px 14px;
+    margin: 0 -16px 13px;
+    border-radius: 11px 11px 0 0;
+    background: var(--wash);
+    border-bottom: 1px solid color-mix(in srgb, var(--ac) 17%, transparent);
 }
-
-/* 面板标题不画那排圆点，改成一个小色块。
-   注意 h2::before 原本是 position:absolute 的整行点线，这里必须
-   把 position / left / right / top 全部复位，否则色块会浮在标题上。 */
-.gm-panel > h2::before {
-    content: "" !important;
-    position: static !important;
-    inset: auto !important;
-    display: block !important;
-    width: 0.62em;
-    height: 0.62em;
-    border-radius: 2px;
-    background: var(--ac) !important;
-    background-image: none !important;
-    flex: 0 0 auto;
+.gm-panel h2 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    padding: 0;
+    font-size: 1.08rem;
+    color: var(--tone);
+}
+.gm-panel h2::before {
+    position: static;
+    content: counter(gm, decimal-leading-zero);
+    width: 1.95em;
+    height: 1.95em;
+    border-radius: 7px;
+    background: color-mix(in srgb, var(--ac) 70%, #152632);
+    color: white;
     opacity: 1;
+    font: 700 .82rem/1.95 system-ui, sans-serif;
+    text-align: center;
 }
-
-.gm-panel > h2 .anchor,
-.gm-panel > h2 .anchor span { color: inherit !important; }
-
-.gm-panel > p {
-    margin: 0.5rem 0 0.6rem;
-    font-size: 0.9rem;
-    line-height: 1.72;
-    color: var(--ink);
-}
-
-.gm-panel > p:first-of-type { margin-top: 0; }
-
-.gm-panel > ol,
-.gm-panel > ul {
-    margin: 0.4rem 0 0.6rem;
-    padding-left: 1.25rem;
-    font-size: 0.9rem;
-    line-height: 1.7;
-}
-
-.gm-panel > ol > li,
-.gm-panel > ul > li { margin-bottom: 0.3rem; }
-
-/* 面板里的表格：表头不用实心章节色，改成浅底 + 深字，免得几块面板打架 */
-.gm-panel table {
-    margin: 0.4rem 0 0.5rem;
-    font-size: 0.86rem;
-    border-collapse: collapse;
-}
-
-.gm-panel thead th {
-    background: color-mix(in srgb, var(--ac) 22%, var(--paper)) !important;
-    color: color-mix(in srgb, var(--ac) 30%, var(--ink-title)) !important;
-    font-weight: 800;
-    border-radius: 0;
-    padding: 0.4rem 0.55rem;
-    font-size: 0.8rem;
-}
-
-/* 表格不写死 100% 宽：让它按内容自然分配列宽，
-   再用 max-width 兜住超宽的情况。
-   （写死 100% 时浏览器会把多出来的宽度平均分给每一列，
-   「低 / 优秀」这种一两个字的列会空出一大片。） */
-.gm-panel table { width: auto; max-width: 100%; }
-
-.gm-panel th:first-child,
-.gm-panel td:first-child { text-align: center; }
-
-.gm-panel th:not(:first-child),
-.gm-panel td:not(:first-child) { text-align: left; }
-
-.gm-panel td {
-    padding: 0.4rem 0.55rem;
-    border-bottom: 1px solid var(--paper-line) !important;
+.markdown-section .gm-heading a.gm-ref {
+    flex: none;
+    padding: 5px 0 5px 4px;
+    font-size: .78rem;
     line-height: 1.6;
+    color: var(--tone);
+    border: 0;
+}
+.gm-ref::after { content: " ›"; font-weight: bold; }
+.markdown-section .gm-panel a:not(.anchor):hover { text-decoration: underline; }
+
+.gm-panel > :is(p, ol, ul, .gm-table) {
+    margin: 10px 0 0;
+    font-size: inherit;
+    line-height: inherit;
+    text-align: left;
+}
+.gm-panel > :is(ol, ul) { padding-left: 1.35em; }
+.gm-panel li + li { margin-top: .4em; }
+.gm-panel li:last-child { margin-bottom: 0; }
+.markdown-section .gm-panel li::marker { color: var(--tone); }
+.gm-panel > p > strong:only-child { color: var(--tone); }
+.gm-roll {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    margin-top: 12px;
+    color: var(--tone);
+}
+.gm-panel .gm-roll .dr-die {
+    width: 32px;
+    height: 32px;
+    background-size: 27px;
+    border-radius: 7px;
+    print-color-adjust: exact;
+}
+.gm-roll b { margin-left: 6px; }
+
+.gm-table { overflow-x: auto; container-type: inline-size; }
+.gm-panel table {
+    display: table;
+    width: 100%;
+    margin: 0;
+    font-size: .94em;
+    line-height: 1.55;
+}
+.gm-panel table :is(th, td) {
+    padding: .35em .5em;
+    vertical-align: middle;
+    border-bottom: 1px solid color-mix(in srgb, var(--paper-line) 68%, transparent);
+}
+.gm-panel table th {
+    font-size: .96em;
+    background: var(--paper-tint);
+    color: var(--ink-title);
+}
+.gm-panel table [align="center"] { text-align: center; }
+/* 行内图标宽度固定，给首列计算最小宽度时也要算上它。 */
+.gm-panel .rank-icon { max-width: none; }
+.gm-panel table td:first-child {
+    white-space: nowrap;
+    font-weight: 600;
+    color: var(--tone);
+}
+.gm-panel table tr:nth-child(2n) { background: color-mix(in srgb, var(--paper) 58%, transparent); }
+.gm-panel table tbody tr:hover { background: var(--wash); }
+.gm-panel:is([data-topic="等级"], [data-topic="遭遇难度"]) td { white-space: nowrap; }
+.gm-panel[data-topic="收服结果"] td { font-weight: 700; color: var(--tone); font-size: 1.12em; }
+.gm-panel:is([data-topic="伤痛惩罚"], [data-topic="双防方案"]) table td:first-child { white-space: normal; }
+.gm-panel[data-topic="双防方案"] td[align="center"] { white-space: nowrap; }
+.gm-panel[data-topic="闪避与冲抵"] td:nth-child(2) { white-space: nowrap; }
+
+@container (max-width: 410px) {
+    .gm-panel:is([data-topic="等级"], [data-topic="遭遇难度"]) table :is(th, td) {
+        padding-inline: .35em;
+        font-size: .94em;
+    }
+}
+/* 小屏让表头分行，保留整行对照需要的数字。 */
+@container (max-width: 395px) {
+    .gm-panel:is([data-topic="等级"], [data-topic="遭遇难度"]) table { table-layout: fixed; }
+    .gm-panel[data-topic="等级"] table th,
+    .gm-panel[data-topic="遭遇难度"] table :is(th, td) {
+        white-space: normal;
+        text-wrap: balance;
+        letter-spacing: 0;
+        line-height: 1.4;
+    }
+    .gm-panel[data-topic="等级"] table :is(th, td) { padding-inline: .1em; }
+    .gm-panel[data-topic="等级"] th:nth-child(2) { width: 22%; }
+    .gm-panel[data-topic="遭遇难度"] th:first-child { width: 26%; }
+    .gm-panel[data-topic="遭遇难度"] table td:first-child { text-wrap: wrap; }
+    .gm-panel[data-topic="遭遇难度"] td + td { border-left: 1px solid var(--paper-line); }
+}
+@container (max-width: 320px) {
+    .gm-panel[data-topic="等级"] .rank-icon { display: none; }
+    .gm-panel[data-topic="等级"] th:nth-child(2) { width: 18%; }
+    .gm-panel[data-topic="遭遇难度"] table :is(th, td) { padding-inline: .15em; }
+    .gm-panel:is([data-topic="收服结果"], [data-topic="战后训练点"]) table th {
+        padding-inline: .18em;
+        letter-spacing: 0;
+        font-size: .9em;
+    }
 }
 
-.gm-panel tr:nth-child(2n) { background: transparent !important; }
-.gm-panel tr:nth-child(odd) { background: var(--surface) !important; }
-
-/* 面板里的旁注压扁，别把面板撑成两倍高 */
-.gm-panel .tip-card,
-.gm-panel .rule-card,
-.gm-panel .trainer-tip,
-.gm-panel .storyteller-note {
-    margin: 0.6rem 0 0.2rem;
-    padding: 12px 14px;
-    border-radius: 10px;
-    font-size: 0.86rem;
+@media screen and (max-width: 620px), screen and (min-width: 769px) and (max-width: 900px) {
+    .gm-banner {
+        padding-block: 18px 14px;
+        background-position: right top, center, center;
+        background-size: min(38%, 145px) auto, auto, auto;
+    }
+    .markdown-section .gm-banner h1 { font-size: 1.48rem; }
+    .gm-tools { gap: 5px; margin-top: 22px; }
+    .markdown-section .gm-tools a:not(.anchor) {
+        flex: 1;
+        padding: 7px 0;
+        font-size: .8rem;
+        text-align: center;
+        background-color: #465361;
+    }
+    .markdown-section .gm-tools a:is(:hover,:focus-visible) { background-color: #ffda92; }
+    .gm-screen { gap: 12px; }
+    .gm-panel { padding-inline: 12px; }
+    .gm-heading { margin-inline: -12px; padding-inline: 12px; }
+    .gm-panel table :is(th, td) { padding-inline: .35em; }
 }
-
-.gm-panel .trainer-tip,
-.gm-panel .storyteller-note { padding: 12px 14px 12px 74px; min-height: 72px; }
-
-.gm-panel .trainer-tip .tip-label,
-.gm-panel .storyteller-note .note-label {
-    left: 10px;
-    width: 54px;
-    height: 54px;
-    font-size: 0.56rem;
+@media print {
+    .gm-tools { display: none; }
+    .gm-banner { background: none; margin: 0 0 12px; padding: 0; }
+    .gm-panel { break-inside: avoid; box-shadow: none; font-size: 9pt; background: none; }
+    .gm-heading { background: none; }
+    .gm-table { overflow: visible; }
 }
-
-.gm-panel .trainer-tip .tip-label .ico,
-.gm-panel .storyteller-note .note-label .ico { font-size: 0.92rem; margin-bottom: 1px; }
-
-.gm-panel p { font-size: 0.88rem; }
 
 /* ---------- 26. 性格卡（原书 p.44–47） ----------
    原书二十五个性格是**两列卡片**：橙色名字条（居中）+ 深灰特质条（斜体白字）

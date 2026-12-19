@@ -58,7 +58,7 @@ def sync_art_sizes(root, write):
     sizes = {}
     for image in sorted((root / 'assets/img').glob('*.webp')):
         size = webp_size(image)
-        if max(size) >= 240:
+        if max(size) >= 240 or image.stem.startswith('dex-d'):
             sizes[image.stem] = size
     source = ('// 由 _dev/cache_manifest.py 生成，提前为正文插图预留版面。\n'
               'window.Book.artSizes = ' + json.dumps(sizes, indent=4) + ';\n')

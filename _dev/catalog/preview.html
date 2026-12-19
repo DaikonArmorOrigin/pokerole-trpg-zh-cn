@@ -44,7 +44,7 @@ code { font-weight: bold; color: var(--accent); }
 @media(max-width: 530px) { body { padding-top: .55rem; } nav > * { flex-grow: 1; } footer { font-size: .82rem; } }
 </style>
 <header>
-<div class="heading"><h1>3.0 列表校对台</h1><a href="_dev/tmp/catalog/bug.html">虫属性样板</a><a href="_dev/tmp/catalog/typeless.html">战技与补充规则</a><a href="_dev/tmp/catalog/abilities.html">特性样板</a><button id="theme">夜间</button></div>
+<div class="heading"><h1>3.0 列表校对台</h1><a href="_dev/tmp/catalog/pokedex.html">图鉴样板</a><a href="_dev/tmp/catalog/bug.html">虫属性样板</a><a href="_dev/tmp/catalog/typeless.html">战技与补充规则</a><a href="_dev/tmp/catalog/abilities.html">特性样板</a><button id="theme">夜间</button></div>
 <p>本机预览 · 悬停或点按图标查看说明，点击名称查看关联条目，点击页码核对原书。</p>
 </header>
 <nav aria-label="筛选">
@@ -130,6 +130,6 @@ $('list').onclick = e => { if (e.target.dataset.ref) lookup(e.target.dataset.ref
 $('previous').onclick = $('bottomPrevious').onclick = () => jump(offset - perPage);
 $('next').onclick = $('bottomNext').onclick = () => jump(offset + perPage);
 for (const id of ['query','kind','status']) $(id).oninput = () => { offset = 0; show(); };
-show();
+lookup(new URLSearchParams(location.search).get('entry') || '');
 </script>
 </html>

@@ -5,9 +5,10 @@ from pathlib import Path
 import sqlite3
 import tempfile
 import unittest
+import pokedex_batch as dex
 
 from ability_batch import batch, check, export
-from build import ability_groups, card, render, sync_abilities, sync_moves
+from build import ability_groups, card, render, sync_abilities, sync_moves, sync_pokedex
 from catalog import Catalog, FIELDS, HERE, READY, read_csv
 
 
@@ -189,6 +190,101 @@ class CatalogTest(unittest.TestCase):
         missing = export(draft[1:], self.folder / 'missing')
         with self.assertRaisesRegex(ValueError, '本组应有'):
             check(db, source, missing)
+
+    def test_pokedex(self):
+        db = self.load()
+        page = dex.batch(db, 134, 134)
+        self.assertEqual(len(page['learnset']), 90)
+        self.assertEqual(len(dex.batch(db, 432, 432)['pokedex']), 2)
+        self.assertEqual([m['dex_id'] for m in self.rows['learnset'] if not m['move_id']], ['d184-2'])
+        self.assertEqual(db.hints['d134-4']['zh'], '超级妙蛙花')
+        render(db, self.folder)
+        html = (self.folder / 'pokedex.html').read_text('utf8')
+        self.assertEqual(html.count('<article '), 4)
+        self.assertEqual(html.count('id="ref-m472-R3"'), 1)
+        self.assertIn('aria-label="最初的伙伴"', html)
+        md = (self.folder / '08-pokedex.md').read_text('utf8')
+        for href in ('09-moves?id=咒术（非幽灵使用者）', '10-abilities?id=茂盛', '08-pokedex?id=妙蛙草'):
+            self.assertIn('href="#/' + href + '"', md)
+        self.assertNotIn('data-ref=', md)
+        self.assertNotIn('待填', md)
+
+    def test_pokedex_chapter(self):
+        db = self.load()
+        rows = db.tables['pokedex']
+        self.assertEqual({int(r['species_id']) for r in rows}, set(range(1, 1026)))
+        self.assertEqual(len({r['name_zh'] for r in rows}), 1194)
+        self.assertEqual(len({r['image'] for r in rows}), 1194)
+        for r in rows:
+            self.assertIn(db.official['pokemon'][r['species_id']]['zh'], r['name_zh'])
+            self.assertEqual(r['status'], READY)
+        self.assertEqual(db.cards['d144-1']['evolution_time'], '使用月之石')
+        self.assertEqual(db.cards['d192-2']['form_id'], '10145')
+        self.assertEqual(db.cards['d283-4']['insight'], '12/12')
+        self.assertEqual([m['dex_id'] for m in db.tables['learnset'] if m['rank'] == '-'],
+                         ['d192-3', 'd212-2', 'd374-2', 'd430-2'])
+        render(db, self.folder)
+        path = self.folder / 'chapter.md'
+        path.write_text('简介<!-- pokedex:start -->旧稿<!-- pokedex:end -->后记', encoding='utf8')
+        sync_pokedex(db, self.folder, path)
+        result = path.read_text('utf8')
+        self.assertTrue(result.startswith('简介') and result.endswith('后记'))
+        self.assertEqual(result.count('data-learnset="'), 1194)
+        self.assertEqual(result.count('id="dex-cells"'), 1)
+        self.assertIn('## 城都图鉴\n\n### 菊草叶', result)
+        self.assertIn('Huntail', result)
+        self.assertIn('任意招式', result)
+        self.assertIn('data-entry="s432-3"', result)
+        self.assertNotRegex(result, '旧稿|#000 Name|【总校】|预填|待填')
+        sync_pokedex(db, self.folder, path)
+        self.assertEqual(path.read_text('utf8'), result)
+        db.cards['s432-3']['status'] = '翻译中'
+        with self.assertRaisesRegex(ValueError, '尚未全部校对'):
+            sync_pokedex(db, self.folder, path)
+        self.assertEqual(path.read_text('utf8'), result)
+
+    def test_pokedex_batch(self):
+        db = self.load()
+        source = dex.batch(db, 134, 134)
+        folder = self.folder / 'batch'
+        dex.export(db, source, folder)
+        with self.assertRaisesRegex(ValueError, '已有译稿'):
+            dex.export(db, source, folder)
+        dex.check(db, source, folder)
+        path = folder / 'pokedex.csv'
+        data = path.read_text('utf-8-sig')
+        path.write_text(data.replace('妙蛙种子', '未审'), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, '已有校对稿'):
+            dex.check(db, source, folder)
+        # 同一进化链整批交稿，避免已校对卡引用尚未定名的目标。
+        for r in source['pokedex']:
+            r.update(status='待译', name_zh='', initial='')
+        data = data.replace(READY, '翻译中')
+        path.write_text(data, encoding='utf8')
+        staged, _ = dex.check(db, source, folder)
+        self.assertEqual(staged.cards['d134-1']['name_zh'], '妙蛙种子')
+        self.assertEqual(db.cards['d134-1']['name_zh'], '')
+        path.write_text(data.replace('d134-1|d134-2', 'd134-2', 1), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, '进化链'):
+            dex.check(db, source, folder)
+        path.write_text(data, encoding='utf8')
+        path = folder / 'learnset.csv'
+        data = path.read_text('utf-8-sig')
+        path.write_text(data.replace('Tackle', 'Growl', 1), encoding='utf8')
+        with self.assertRaisesRegex(ValueError, 'source_en'):
+            dex.check(db, source, folder)
+        path.write_text(data.rsplit('\n', 2)[0], encoding='utf8')
+        with self.assertRaisesRegex(ValueError, '应有 90 行'):
+            dex.check(db, source, folder)
+
+    def test_pokedex_variants(self):
+        self.cards['d134-4']['form_id'] = '10134'
+        with self.assertRaisesRegex(ValueError, '形态与物种'):
+            self.load()
+        self.cards['d134-4']['form_id'] = '10133'
+        next(m for m in self.rows['learnset'] if m['source_en'] == 'Curse')['move_id'] = 'm472-R2'
+        with self.assertRaisesRegex(ValueError, '咒术版本'):
+            self.load()
 
     def test_bad_link(self):
         self.rows['learnset'][0]['move_id'] = 'a536-1'

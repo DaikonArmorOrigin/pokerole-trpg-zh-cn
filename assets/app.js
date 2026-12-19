@@ -63,20 +63,22 @@
                     components.markBattleTables();
                     components.wrapRankSections();
                     components.wrapNatureCards();
-                    components.wrapBattleCards();
-                    components.wrapManeuverCards();
+                    // 第九章也有“大晴天”“冲抵”等同名标题，不能搬进第四章的卡组。
+                    if (path === '04-pokemon-battles') {
+                        components.wrapBattleCards();
+                        components.wrapManeuverCards();
+                    }
                     components.buildActTrackers();
-                    components.wrapPanels();
+                    components.wrapPanels(path);
                     components.tintRegions();
                     components.applyChapterTheme(path);
                     components.fitPortraitFigures();
                     navigation.updateBreadcrumbAndNav();
 
+                    types.initTypeChart();
                     navigation.buildTOC(vm);
                     window.bookReader.render(path, function () { navigation.buildTOC(vm); });
                     dice.initDiceRoller();
-                    types.initTypeDual();
-                    types.initTeamChart();
                     navigation.closeSidebar();
 
                     // 带锚点：等这一帧的布局稳定后再定位，之后一段时间内持续校正

@@ -75,3 +75,4 @@ details.translator-note[open] .note-body { display: block; }
 .img-zoom { display: none !important; }
 .page-toc { display: none !important; }
 #bookDialog, #bookNotice:not([hidden]), .item-filter, .custom-breadcrumb { display: none; }
+.book-items :is(.item-rule,.item-guide) > summary { display: none; }

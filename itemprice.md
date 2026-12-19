@@ -80,9 +80,11 @@
 > [!tip] 自制药物
 > 医术技能足够高、材料也齐的话，可以自己配药。需要什么材料则由叙事者自由心证。
 
-### 补充状态治愈（汉化组 DIY）
+### 补充治愈道具（汉化组 DIY）
 
 *哐哐DIY，意气风发啊伙计们！*
+
+#### 地方特产（仅限战斗外使用）
 
 表里的价格是**当地购买价**，没写购买价、在其他地方购买就请叙事者自由心证，网购说不定也要邮费是吧。
 
@@ -100,7 +102,7 @@
 
 > [!tip] 它们也是甜点
 > 
-> 不在战斗里使用时，可以按[“甜点”](#甜点)计算幸福度，我说大家谁不爱来点没见过的特产。
+> 上表的特产在战斗中都没有效果。战斗外喂给宝可梦时，每份特产也算作1份[甜点](#甜点)，可以累计提升幸福度。*我说大家谁不爱来点没见过的特产。*
 
 #### 玻璃哨（可重复使用）
 
@@ -135,10 +137,16 @@
 | 道具 | 价格 | 效果 |
 |------|--------:|------|
 | <img class="item-icon" width="18" height="18" src="assets/img/item-sweet-heart.webp" alt="心形甜点">心形甜点 | 100 | 非常甜腻的巧克力。一次性恢复1点伤害。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-canari-bread.webp" alt="卡娜莉面包">卡娜莉面包 | 1,300 | 以卡娜莉的脸为造型制作的面包。一次性恢复4点伤害（无视治疗限制）。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-herbal-medicine.webp" alt="中药">中药（汉化组扩充） | 300 | 一次性恢复2点伤害。味道很苦，喂多了会让幸福度的提升变得困难。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-good-herbal-medicine.webp" alt="好中药">好中药 | 500 | 一次性恢复4点伤害。同样很苦，和伤药同效。味道很苦，喂多了会让幸福度的提升变得困难。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-super-herbal-medicine.webp" alt="厉害中药">厉害中药 | 900 | 一次性恢复14点伤害。同样很苦，和伤药同效。味道很苦，喂多了会让幸福度的提升变得困难。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-canari-bread.webp" alt="卡娜莉面包">卡娜莉面包 | 1,300 | 以卡娜莉的脸为造型制作的面包，**仅在卡洛斯·密阿雷市出售**。战斗中也能使用，一次性恢复4点伤害。战斗外喂食时也算作1份甜点。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-herbal-medicine.webp" alt="中药">中药（汉化组扩充） | 300 | 一次性恢复2点伤害。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-good-herbal-medicine.webp" alt="好中药">好中药 | 500 | 一次性恢复4点伤害。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-super-herbal-medicine.webp" alt="厉害中药">厉害中药 | 900 | 一次性恢复14点伤害。 |
+
+> [!rule] 战斗中的治愈上限
+>
+> 和全满药、全复药一样，**卡娜莉面包和上表三种中药**都可以绕过<a href="#/04-pokemon-battles?id=战斗治愈">每轮最多恢复3点HP的限制</a>。
+>
+> 这三种中药都得一次吃完，味道很苦，喂多了会让幸福度更难提升。下文的**中药（原书）**按剂使用，仍受每轮治愈上限约束。
 
 ### 树果
 
@@ -234,7 +242,9 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 
 #### 降能力果
 
-和[“维生素”](#维生素)正好相反：**幸福度+1，但对应能力-1，持续30天**。
+吃下降能力果后，宝可梦的**幸福度提高1点**，对应能力降低1点，30天后该能力恢复。
+
+**每只宝可梦每30天最多通过降能力果获得1点幸福度**。下表六种树果共用这一限额，换一种喂也不能额外提升幸福度。
 
 *如果有人想不通为什么要DIY能力换幸福度，那我说你肯定没看牵绊变身有多离谱。*
 
@@ -341,9 +351,11 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 
 > [!rule] 折算规则
 >
-> 本作里：精灵球4骰 = 原作1×，超级球6颗 = 原作1.5×，高级球8颗 = 原作2×。
-> 也就是说 **1 骰 ≈ 0.25× 的倍率**，最高封顶**9颗**（等于高级球再往上半档）。
-> 有条件才生效的球，一律写成「基础4颗，满足条件时给到 X 颗」。
+> 精灵球4骰、超级球6骰、高级球8骰，分别对应原作的1倍、1.5倍和2倍捕获率。
+> 折算时，原作每0.25倍约合1颗骰。**下表各球的封印强度最高为9骰**。目标受伤或陷入异常状态带来的额外成功数另计。
+> 标有「*」的是基础骰数。满足条件时，按效果栏给出的骰数结算。
+>
+> 补充球按获取难度和实战效果分为**少见、稀有、极稀有**三档。
 
 | 精灵球 | 封印强度 | 效果 |
 |------|:---:|------|
@@ -351,18 +363,18 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-repeat.webp" alt="重复球">重复球（少见）<br><span class="ball-note">更容易捕捉到以前捕获过的宝可梦的精灵球。</span> | 4骰* | 目标种类**已经收服过**时8骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-nest.webp" alt="巢穴球">巢穴球（少见）<br><span class="ball-note">更容易捕捉到弱小的宝可梦的精灵球。</span> | 4骰* | 根据遭遇的宝可梦等级判断，入门级8骰、新手级7骰、正式级6骰、资深级5骰，专家级及以上4骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-level.webp" alt="等级球">等级球（稀有）<br><span class="ball-note">要捕捉的宝可梦比自己宝可梦的等级越低，就会越容易捕捉的球。</span> | 4骰* | 目标等级**每比你低1级+1 颗**，最多8颗。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-net.webp" alt="捕网球">捕网球（常见）<br><span class="ball-note">更容易捕捉到水属性和虫属性宝可梦的精灵球。</span> | 4骰* | 目标带水或虫属性时8骰。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-dive.webp" alt="潜水球">潜水球（常见）<br><span class="ball-note">更容易捕捉海底的宝可梦的精灵球。</span> | 4骰* | 在水下或贴着水面战斗时8骰。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-lure.webp" alt="诱饵球">诱饵球（常见）<br><span class="ball-note">能很容易地捕捉钓上来的宝可梦的球。</span> | 4骰* | 对用钓竿钓上来的宝可梦8骰。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-net.webp" alt="捕网球">捕网球（少见）<br><span class="ball-note">更容易捕捉到水属性和虫属性宝可梦的精灵球。</span> | 4骰* | 目标带水或虫属性时8骰。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-dive.webp" alt="潜水球">潜水球（少见）<br><span class="ball-note">更容易捕捉海底的宝可梦的精灵球。</span> | 4骰* | 在水下或贴着水面战斗时8骰。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-lure.webp" alt="诱饵球">诱饵球（稀有）<br><span class="ball-note">能很容易地捕捉钓上来的宝可梦的球。</span> | 4骰* | 对用钓竿钓上来的宝可梦8骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-moon.webp" alt="月亮球">月亮球（稀有）<br><span class="ball-note">能很容易地捕捉使用月之石进化的宝可梦。</span> | 4骰* | 对靠月之石进化的种类8骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-love.webp" alt="甜蜜球">甜蜜球（稀有）<br><span class="ball-note">和自己的宝可梦性别不同的时候，能很容易地捕捉宝可梦。</span> | 4骰* | 目标与你的宝可梦**同种且性别相反**时8骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-dream.webp" alt="梦境球">梦境球（极稀有）<br><span class="ball-note">在连入之森中，不知何时出现在包包里的梦中球。能捉到任何宝可梦。</span> | 4骰* | 对已经睡着的宝可梦8骰。 |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-ub.webp" alt="究极球">究极球（极稀有）<br><span class="ball-note">为捕捉究极异兽而制作的特殊精灵球。很难捕捉究极异兽之外的宝可梦。</span> | 1骰* | 对异界来客（究极异兽）9骰。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-friend.webp" alt="友友球">友友球（少见）<br><span class="ball-note">捉到的野生宝可梦会立刻变得和训练家亲密起来的球。</span> | 4骰 | 收服后幸福度再+2（基础2，加上去是4，上限5）。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-premier.webp" alt="纪念球">纪念球（常见）<br><span class="ball-note">为了纪念某些事件制作的稀有的精灵球。</span> | 4骰 | 在友好商店买任意种类精灵球10个会获赠1个。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-safari.webp" alt="狩猎球">狩猎球（常见）<br><span class="ball-note">能在狩猎地带中捕捉野生宝可梦的球。</span> | 6骰 | 狩猎区专用。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-park.webp" alt="公园球">公园球（极稀有）<br><span class="ball-note">在伙伴公园里使用的特殊的球。</span> | 6骰 | 伙伴公园内**必定收服**。 |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-sport.webp" alt="竞赛球">竞赛球（常见）<br><span class="ball-note">在捕虫大赛上使用的特殊的球。</span> | 4骰 | 捕虫大赛专用。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-friend.webp" alt="友友球">友友球（极稀有）<br><span class="ball-note">捉到的野生宝可梦会立刻变得和训练家亲密起来的球。</span> | 4骰 | 用它收服的宝可梦，忠诚度+1。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-premier.webp" alt="纪念球">纪念球（少见）<br><span class="ball-note">为了纪念某些事件制作的稀有的精灵球。</span> | 4骰 | 在友好商店买任意种类精灵球10个会获赠1个。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-safari.webp" alt="狩猎球">狩猎球（稀有）<br><span class="ball-note">能在狩猎地带中捕捉野生宝可梦的球。</span> | 6骰 | 狩猎区专用。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-park.webp" alt="公园球">公园球（极稀有）<br><span class="ball-note">在伙伴公园里使用的特殊的球。</span> | 6骰* | 在伙伴公园内使用时为9骰。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-sport.webp" alt="竞赛球">竞赛球（稀有）<br><span class="ball-note">在捕虫大赛上使用的特殊的球。</span> | 4骰 | 捕虫大赛专用。 |
 
 ### 洗翠地区的球
 
@@ -551,10 +563,10 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 
 | 道具 | 效果 |
 |------|------|
-| <img class="item-icon" width="18" height="18" src="assets/img/item-assault-vest.webp" alt="突击背心">突击背心 | 特防+1；但**不能使用变化招式**，只能打物理与特殊招式。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-black-sludge.webp" alt="黑色污泥">黑色污泥 | 毒属性宝可梦每轮结束恢复1点伤害；非毒属性每轮结束受到1点伤害。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-big-root.webp" alt="大根茎">大根茎 | 吸取类招式的回复量+1点。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-shell-bell.webp" alt="贝壳之铃">贝壳之铃 | 每轮结束时，只要本轮造成过伤害，回复1点。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-assault-vest.webp" alt="突击背心">突击背心 | 特防+2，**不能使用变化招式**，只能打物理与特殊招式。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-black-sludge.webp" alt="黑色污泥">黑色污泥 | 每轮结束时，毒属性宝可梦恢复1点HP，每场战斗累计最多恢复3点。非毒属性宝可梦每轮结束时受到1点伤害。黑色污泥不会消耗。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-big-root.webp" alt="大根茎">大根茎 | 吸取类招式的回复量+1点，每轮最多额外恢复1点HP。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-shell-bell.webp" alt="贝壳之铃">贝壳之铃 | 每轮结束时，若携带者本轮累计造成至少3点伤害，则恢复1点HP。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-punching-glove.webp" alt="拳击手套">拳击手套 | 拳击类招式威力+1，且**不被视作接触类招式**。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-soul-dew.webp" alt="心之水滴">心之水滴 | 拉帝亚斯/拉帝欧斯专用：超能力与龙属性招式威力+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-metal-powder.webp" alt="金属粉">金属粉 | 百变怪专用：未变身时物防+2。 |
@@ -563,7 +575,7 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 | <img class="item-icon" width="18" height="18" src="assets/img/item-deep-sea-scale.webp" alt="深海鳞片">深海鳞片 | 珍珠贝专用：特防+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-muscle-band.webp" alt="力量头带">力量头带 | 物理招式威力+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-wise-glasses.webp" alt="博识眼镜">博识眼镜 | 特殊招式威力+1。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-scope-lens.webp" alt="焦点镜">焦点镜 | 所有物理与特殊招式获得容易击中要害的效果。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-scope-lens.webp" alt="焦点镜">焦点镜 | 所有物理与特殊招式获得容易击中要害的效果，命中掷骰+1骰。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-timid-ball.webp" alt="胆怯球">胆怯球 | 携带者受到**威吓**时敏捷+1（本场战斗），随后消耗掉。 |
 
 ### 补充场地种子（汉化组 DIY）
@@ -589,8 +601,11 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 
 > [!rule] 使用规则
 >
-> - 使用时**消耗一次行动**，效果只持续到**本场战斗结束**，打完不保留。<br>
-> - **不与招式叠加**，但**与特性叠加**
+> - 使用战斗道具**消耗一次行动**。
+> - 能力强化道具的效果持续到**本场战斗结束或宝可梦离场**，以先发生的为准。宝可梦再次上场时，原有的强化效果不会恢复。
+> - 战斗道具和招式提供的增益按同一套规则结算。**同一项增益只取最高值**，不同项的增益可同时生效，也可以**与特性叠加**。
+>
+> 例如，用过力量强化（力量+1）再使出「剑舞」（力量+2），力量总共提高2点。若吃过双倍腌菜再使出「充电」，下一次使用伤害类电属性招式时，两者合计只给伤害骰池增加2颗骰。
 
 ### 能力强化
 
@@ -604,13 +619,13 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 | <img class="item-icon" width="18" height="18" src="assets/img/item-x-accuracy.webp" alt="命中强化">命中强化 | 950 | 命中掷骰+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-x-evasion.webp" alt="闪避强化">闪避强化 | —— | 以它为目标的招式追加「降低1命中」。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-dire-hit.webp" alt="要害攻击">要害攻击 | 650 | 所有物理与特殊招式获得容易击中要害的效果。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-guard-spec.webp" alt="能力防守">能力防守 | 700 | 本场战斗内，能力不会被降低。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-guard-spec.webp" alt="能力防守">能力防守 | 700 | 能力不会被降低。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-x-all-stats.webp" alt="多重强化">多重强化 | —— | 力量、物防、特攻、特防各+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-offense-pill.webp" alt="进攻药丸">进攻药丸 | —— | 力量+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-defense-pill.webp" alt="防守药丸">防守药丸 | —— | 物防+2。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-double-pickle.webp" alt="双倍腌菜">双倍腌菜 | —— | 本场战斗内，招式伤害骰池+2。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-double-pickle.webp" alt="双倍腌菜">双倍腌菜 | —— | 招式伤害骰池+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-focus-zongzi.webp" alt="讲究粽">讲究粽 | —— | 选定一个招式：它的威力+3，但你受到的所有伤害+1。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-upside-down-yaki.webp" alt="颠倒烧">颠倒烧 | —— | 力量与物防互换，直到战斗结束。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-upside-down-yaki.webp" alt="颠倒烧">颠倒烧 | —— | 力量与物防互换。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-max-mushroom.webp" alt="极巨菇菇">极巨菇菇 | —— | 五项能力各+1。 |
 
 ### 特殊

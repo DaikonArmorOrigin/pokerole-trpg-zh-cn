@@ -71,4 +71,25 @@
     window.addEventListener('scroll', close, {capture: true, passive: true});
     window.addEventListener('resize', close);
     window.addEventListener('hashchange', close);
+
+    // 等级、属性和招式使用构建时生成的同一套单元格，展开后再装配表格。
+    function showLearnset(details) {
+        if (details.querySelector('table')) return;
+        const cells = document.getElementById('dex-cells').content.children;
+        const table = document.createElement('table');
+        table.innerHTML = '<thead><tr><th scope="col">等级</th><th scope="col">属性</th><th scope="col">招式</th></tr></thead>';
+        const body = table.createTBody();
+        let row;
+        details.dataset.learnset.split(' ').forEach((id, i) => {
+            if (i % 3 === 0) row = body.insertRow();
+            row.insertCell().append(cells[id].cloneNode(true));
+        });
+        details.append(table);
+    }
+    document.addEventListener('toggle', e => {
+        if (e.target.matches('details[data-learnset][open]')) showLearnset(e.target);
+    }, true);
+    window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('details[data-learnset]').forEach(showLearnset);
+    });
 })();

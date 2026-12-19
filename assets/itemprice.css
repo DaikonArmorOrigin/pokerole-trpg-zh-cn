@@ -1,0 +1,255 @@
+/* 价目表的速查视图。保留原始标题、表格和锚点，打印沿用书页排版。 */
+.book-items .markdown-section {
+    container: inventory / inline-size;
+    --market: #206660;
+    --market-ink: #1d605b;
+    --market-wash: color-mix(in srgb, var(--market) 9%, var(--paper));
+}
+[data-paper="night"] .book-items .markdown-section {
+    --market-ink: #93dcd0;
+    --market-wash: #2c4642;
+}
+.book-items .markdown-section h1 {
+    min-height: 122px;
+    padding-block: 20px;
+    margin-bottom: 0;
+    box-shadow: none;
+    background: url(img/items-mart.webp) no-repeat right var(--pad-x) bottom -4px / 37% auto;
+    text-shadow: none;
+    border-bottom: 2px solid var(--market);
+}
+.book-items .markdown-section h1 .anchor {
+    display: block;
+    color: var(--ink-title);
+    letter-spacing: .02em;
+}
+.book-items h1 .anchor::after {
+    content: "价格单位 · 宝可元（₽）";
+    display: block;
+    margin-top: 10px;
+    color: var(--market-ink);
+    font-size: 14px;
+    font-weight: 500;
+}
+.item-filter { margin: 20px 0 0; font-size: 14px; }
+.item-filter button {
+    background: none;
+    border: 0;
+    font: inherit;
+    line-height: 1.4;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 0;
+}
+.item-filter button:focus-visible, .item-guide summary:focus-visible {
+    outline: 2px solid var(--market-ink);
+    outline-offset: 1px;
+}
+.item-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-inline: 15px;
+    border: 1px solid var(--paper-line);
+    border-radius: 9px;
+    background: var(--surface);
+}
+.item-search:focus-within { border-color: var(--market-ink); box-shadow: 0 0 0 2px var(--market-wash); }
+.item-search svg { width: 20px; color: var(--market-ink); }
+.item-search input {
+    flex: 1;
+    width: 0;
+    padding: 0;
+    background: none;
+    color: var(--ink);
+    outline: 0;
+    border: 0;
+    font: inherit;
+    font-size: 16px;
+    height: 48px;
+}
+.item-search input::placeholder { color: var(--ink-faint); }
+.item-search [role=status] { font-variant-numeric: tabular-nums; color: var(--ink-soft); }
+.item-search button { padding: 0 0 0 12px; color: var(--market-ink); border-left: 1px solid var(--paper-line); }
+.item-search button:disabled { color: var(--ink-faint); opacity: .7; cursor: default; }
+.item-categories {
+    display: grid;
+    grid-template-columns: repeat(10, minmax(0,1fr));
+    gap: 4px;
+    margin: 14px 0 10px;
+}
+.item-categories button {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 4px;
+    min-height: 76px;
+    border-radius: 8px;
+}
+.item-categories :is(svg,img) { width: 32px; height: 32px; object-fit: contain; }
+.item-categories svg { padding: 3px; }
+.item-categories button[aria-pressed=false]:hover { background: var(--paper-tint); }
+.item-categories [aria-pressed=true] { background: var(--market); color: white; font-weight: bold; }
+.item-empty { padding: 32px 0; color: var(--ink-soft); text-align: center; }
+.book-items .item-guide {
+    margin: 0;
+    border-block: 1px solid var(--paper-line);
+    font-size: 14px;
+}
+.item-guide summary { cursor: pointer; padding: 9px 4px; color: var(--market-ink); }
+.item-guide summary::marker { font-size: 12px; }
+.item-guide summary:hover { color: var(--ink-title); }
+.book-items .markdown-section > hr { display: none; }
+.book-items .markdown-section h2 {
+    color: var(--market-ink);
+    margin: 26px 0 14px;
+    padding: 0;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+}
+.book-items .markdown-section h2::before { display: none; }
+.book-items .markdown-section h2::after { content: ""; height: 1px; flex: 1; background: var(--paper-line); }
+.book-items .markdown-section h3 { margin: 22px 0 8px; font-size: 17px; color: var(--ink-title); }
+.book-items .markdown-section h2 + h3 { margin-top: 0; }
+.book-items .markdown-section h3::before { width: 4px; height: 1em; background: var(--market-ink); }
+.book-items .markdown-section :is(.tip-card,.rule-card) { margin-block: 14px; padding: 12px 16px; }
+.book-items .markdown-section :is(.tip-card,.rule-card) p { margin-block: 5px 0; font-size: 15px; }
+.book-items .item-rule {
+    margin-block: 12px;
+    padding: 8px 14px;
+    background: var(--note);
+    border-radius: 8px;
+}
+.item-rule summary { color: var(--warm); font-weight: bold; font-size: 14px; cursor: pointer; }
+.item-rule .rule-title { display: none; }
+.book-items .markdown-section .item-rule .rule-card { margin: 0; padding: 0; background: none; }
+.book-items .markdown-section > p { margin-block: 8px; font-size: 15px; }
+.book-items .markdown-section table.item-table {
+    display: table;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 12px 0 20px;
+    background: var(--surface);
+    font-size: 15px;
+    line-height: 1.65;
+    border-radius: 8px;
+    overflow: hidden;
+}
+.book-items .markdown-section .item-table :is(th,td) {
+    text-align: left;
+    padding: 10px 14px;
+    vertical-align: middle;
+    white-space: normal;
+    width: auto;
+}
+.book-items .markdown-section .item-table th {
+    color: #fff;
+    background: var(--market);
+    padding-block: 7px;
+    font-size: 14px;
+    white-space: nowrap;
+}
+.book-items .item-table tbody tr:hover { background: var(--market-wash); }
+.book-items .markdown-section table.item-table :is(th,td):first-child {
+    width: 26%;
+    font-weight: 600;
+}
+.book-items .markdown-section table.item-balls :is(th,td):first-child { width: 38%; }
+.book-items .item-table td:first-child { color: var(--ink-title); }
+.book-items .markdown-section .item-table td :is(.item-icon,.ball-icon) {
+    width: 30px;
+    height: 30px;
+    margin: 0 9px 0 0;
+    vertical-align: middle;
+    object-fit: contain;
+}
+.book-items .item-table td .ball-note { font-weight: 400; font-size: 13px; margin-top: 5px; }
+.book-items .markdown-section table.item-table .item-meta,
+.book-items .markdown-section table.item-table .item-price {
+    width: 6.6em;
+    white-space: nowrap;
+    text-align: center;
+}
+.book-items .markdown-section table.item-table .item-price {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-weight: 600;
+}
+.book-items td.item-money { color: var(--market-ink); }
+.book-items .item-money::before { content: "₽"; font-size: .86em; margin-right: 4px; }
+.book-items [data-field="封印强度"] { font-weight: 700; }
+.book-items td[data-rarity]::before {
+    content: "";
+    display: inline-block;
+    width: .5em;
+    height: .5em;
+    margin-right: 6px;
+    vertical-align: .08em;
+    border-radius: 50%;
+    background: var(--ink-faint);
+}
+.book-items td[data-rarity="少见"]::before { background: #4389b5; }
+.book-items td[data-rarity="稀有"]::before { background: #ac69bc; }
+
+@container inventory (max-width: 610px) {
+    .book-items .markdown-section h1 { min-height: 98px; font-size: 23px; }
+    .item-categories { grid-template-columns: repeat(5, minmax(0,1fr)); gap: 3px; }
+    .item-categories button { min-height: 64px; gap: 2px; font-size: 13px; }
+    .item-categories :is(svg,img) { width: 28px; height: 28px; }
+    .item-search { gap: 6px; padding-inline: 10px; font-size: 13px; }
+    .item-search input { height: 44px; }
+    .item-search button { padding-left: 8px; }
+    .item-filter { margin-top: 14px; }
+    .book-items .markdown-section table.item-table, .book-items .item-table tbody { display: block; }
+    .book-items .item-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+    .book-items .item-table tbody tr {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 5px 10px;
+        align-items: center;
+        padding: 12px;
+        border-bottom: 1px solid var(--paper-line);
+    }
+    .book-items .markdown-section table.item-table tbody tr :is(td:first-child, td.item-price, td.item-meta, td.item-description) {
+        display: block;
+        width: auto;
+        padding: 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        max-width: 100%;
+    }
+    .book-items .item-table td:first-child { flex: 1 1 auto; }
+    .book-items .item-table td.item-description { flex-basis: 100%; font-size: 14px; color: var(--ink-soft); }
+    .book-items .item-table td:is(.item-price,.item-meta) { font-size: 14px; }
+    .book-items .markdown-section table.item-table tbody tr td.item-blank { display: none; }
+    .book-items .item-table td[data-field="封印强度"]::before,
+    .book-items .item-table td[data-field="降低"]::before,
+    .book-items .item-table td[data-field="提升"]::before,
+    .book-items .item-table td[data-field="招式威力"]::before {
+        content: attr(data-field) " ";
+        color: var(--ink-faint);
+        font-size: 13px;
+        font-weight: 400;
+    }
+    .book-items .item-table td.item-price { margin-left: auto; }
+    .book-items .item-table td:is([data-field="招式威力"],[data-field="产地"],[data-field="提升"]) {
+        order: 1;
+        flex-basis: 100%;
+        color: var(--ink-soft);
+    }
+    .book-items .item-table td.item-description { order: 2; }
+    .book-items .item-table.item-balls td:first-child { flex-basis: 100%; }
+}
+@container inventory (max-width: 430px) {
+    .book-items .markdown-section h1 { min-height: 88px; font-size: 20px; padding-block: 14px; background-size: 36% auto; }
+    .book-items h1 .anchor::after { font-size: 12px; margin-top: 6px; }
+    .book-items .markdown-section h2 { font-size: 20px; margin: 20px 0 12px; }
+}
+@container inventory (max-width: 330px) {
+    .book-items .markdown-section h1 { background-size: 30% auto; font-size: 18px; }
+    .item-search svg { display: none; }
+    .item-search input::placeholder { font-size: 14px; }
+}

@@ -2,7 +2,7 @@
    页内目录（右侧 TOC）
    ------------------------------------------------------------
    侧栏负责"去哪一章"，这一列负责"去哪一节"。
-   H2/H3 常驻；H4 由 JS 在当前小节里加 .is-open 才显示。
+   顶层标题常驻，子标题按当前阅读位置和手动收起状态显示。
    1280px 以下不显示，把宽度让给正文。
    ============================================================ */
 .page-toc {
@@ -33,7 +33,7 @@
     .content { padding-right: 250px !important; }
 
     /* 这一页没有目录（首页 / 标题太少）时，把位置还给正文 */
-    body.toc-off .content { padding-right: 0 !important; }
+    body.toc-off:not(.book-items) .content { padding-right: 0 !important; }
 }
 
 .page-toc .toc-head {
@@ -79,7 +79,7 @@
     background: var(--paper-tint);
 }
 
-.page-toc .toc-list a.active {
+.page-toc .toc-list a.is-current {
     color: var(--ch-text);
     font-weight: 700;
     background: var(--ch-wash);
@@ -89,12 +89,23 @@
 .page-toc .toc-l3 a { padding-left: 18px; }
 .page-toc .toc-l4 a { padding-left: 30px; font-size: 0.94em; }
 
-/* 逐级展开：只显示「当前 H2 下的 H3」和「当前 H3 下的 H4」。
-   否则 02 章 78 个标题会整列铺开，等于把侧栏的老问题搬到这里。 */
-.page-toc .toc-l3,
-.page-toc .toc-l4 { display: none; }
-.page-toc .toc-l3.is-open,
-.page-toc .toc-l4.is-open { display: block; }
+.page-toc .toc-list a[aria-expanded] {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+}
+.page-toc .toc-list a[aria-expanded]::after {
+    content: "";
+    flex: none;
+    width: 6px;
+    height: 6px;
+    margin-right: 3px;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(-45deg);
+}
+.page-toc .toc-list a[aria-expanded="true"]::after { transform: rotate(45deg); }
 
 /* 站点外壳、窄屏目录与速查工具 */
 .book-brand, .book-actions, .book-actions > * {
@@ -180,7 +191,7 @@
 #bookDialog[open] { display: flex; flex-direction: column; max-height: 92dvh; }
 #bookDialog::backdrop { background: rgb(24 24 20 / .52); }
 body:has(#bookDialog[open]) { overflow: hidden; }
-.dialog-head, .item-filter, #bookNotice:not([hidden]) { display: flex; align-items: center; gap: 10px; }
+.dialog-head, #bookNotice:not([hidden]) { display: flex; align-items: center; gap: 10px; }
 .dialog-head { flex: none; justify-content: space-between; padding: 8px 14px; background: var(--paper-tint); }
 .dialog-head strong { padding-left: 6px; }
 .dialog-body {
@@ -191,7 +202,7 @@ body:has(#bookDialog[open]) { overflow: hidden; }
     overscroll-behavior: contain;
     padding: 10px 16px 18px;
 }
-.dialog-head button, .item-filter button, #bookNotice button {
+.dialog-head button, #bookNotice button {
     font: inherit;
     cursor: pointer;
     border: 0;
@@ -229,29 +240,7 @@ body:has(#bookDialog[open]) { overflow: hidden; }
     color: white;
 }
 #bookNotice button { color: #ffe8ae; flex: none; }
-.item-filter {
-    margin: 24px 0 12px;
-    padding: 6px 10px;
-    font-size: 14px;
-    background: var(--paper-tint);
-    border-radius: 10px;
-}
-.item-filter input {
-    border: 1px solid var(--paper-line);
-    border-radius: 7px;
-    font: inherit;
-    font-size: 16px;
-    color: inherit;
-    background: var(--surface);
-    padding: 9px;
-    flex: 1;
-    min-width: 0;
-}
-.item-filter button { color: var(--ch-text); }
-.item-filter button:disabled { opacity: .55; }
 .book-items .markdown-section [hidden] { display: none !important; }
-.book-items .short-table td:first-child { min-width: 7em; }
-.book-items td:first-child img { vertical-align: middle; }
 .page-toc .toc-head { background: var(--paper-tint); border-color: var(--paper-line); color: var(--ink); }
 
 @media (max-width:1279px) {
@@ -275,7 +264,6 @@ body:has(#bookDialog[open]) { overflow: hidden; }
     .custom-header .title-group h1 { font-size: 14px; }
     .custom-breadcrumb { font-size: 13px; gap: 6px; flex-wrap: wrap; }
     .custom-header { padding-inline: 6px; }
-    .item-filter { gap: 5px; padding: 5px; }
 }
 @media (max-width:365px) {
     .book-brand .poke-ball { display: none; }

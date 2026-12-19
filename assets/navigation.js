@@ -244,13 +244,14 @@ window.Book.navigation = (function () {
      * 5. 页内目录（右侧 TOC）
      *
      * 侧栏只负责"去哪一章"，这一列负责"去哪一节"。
-     * H2/H3 常驻显示；H4 只在当前小节展开时出现——02 章光标题
-     * 就有 78 个，全列出来等于把侧栏的老问题原样搬过来。
+     * 只展开阅读位置所在的分支。手动收起后，滚动到其他分支再恢复自动展开。
      * ========================================================== */
     var tocEl = null;
     var tocLinks = [];
     var tocHeadings = [];
-    var tocPath = '';
+    let tocParents = [];
+    let collapsed = -1;
+    let settlingHeading = null;
 
     function ensureTOC() {
         if (tocEl && document.body.contains(tocEl)) return tocEl;
@@ -268,17 +269,22 @@ window.Book.navigation = (function () {
             e.preventDefault();
             e.stopPropagation();
 
-            var id = a.getAttribute('data-target');
-            var href = '#/' + tocPath + '?id=' + encodeURIComponent(id);
-            if (window.history && history.replaceState) {
-                history.replaceState(null, '', href);
+            if (a.getAttribute('aria-expanded') === 'true') {
+                collapsed = tocLinks.indexOf(a);
+                syncTOCActive();
+                return;
             }
-            anchorSettle(id);
-            syncTOCActive();
+            jumpToHeading(a);
         });
 
         document.body.appendChild(tocEl);
         return tocEl;
+    }
+
+    function jumpToHeading(link) {
+        history.replaceState(null, '', link.getAttribute('href'));
+        anchorSettle(link.dataset.target);
+        syncTOCActive();
     }
 
     function backToTop() {
@@ -297,9 +303,11 @@ window.Book.navigation = (function () {
         var toc = ensureTOC();
         if (!section) return;
 
+        const querying = !!$('.move-query.is-querying', section);
         var heads = $$('h2, h3, h4', section).filter(function (h) {
-            // 单卡保留全文搜索与直接定位，目录只列分组和补充规则。
-            if (h.nextElementSibling?.matches('.book-catalog.cat-m, .book-catalog.cat-a')) return false;
+            // 组合查询时用命中的招式名作为目录，浏览整章时只列分组。
+            if (h.nextElementSibling?.matches('.cat-a, .cat-d') ||
+                (!querying && h.nextElementSibling?.matches('.cat-m'))) return false;
             return !h.closest('details, .type-tooltip, [hidden]');
         });
 
@@ -316,21 +324,27 @@ window.Book.navigation = (function () {
         }
         document.body.classList.remove('toc-off');
 
-        var path = curPath;
-        tocPath = path;
+        collapsed = -1;
+        tocParents = [];
+        const ancestors = [];
         var ul = document.createElement('ul');
         ul.className = 'toc-list';
 
         heads.forEach(function (h, i) {
             if (!h.id) h.id = 'h-' + i;
+            // 有些章节从 H2 直接到 H4，按实际层级寻找父标题。
+            while (ancestors.length && heads[ancestors.at(-1)].tagName >= h.tagName) ancestors.pop();
+            tocParents.push(ancestors.at(-1) ?? -1);
+            ancestors.push(i);
 
             var li = document.createElement('li');
             li.className = 'toc-l' + h.tagName.charAt(1);
 
             var a = document.createElement('a');
-            a.href = '#/' + path + '?id=' + encodeURIComponent(h.id);
+            a.href = '#/' + curPath + '?id=' + encodeURIComponent(h.id);
             a.textContent = h.textContent.trim();
             a.setAttribute('data-target', h.id);
+            if (heads[i + 1]?.tagName > h.tagName) a.setAttribute('aria-expanded', 'false');
             li.appendChild(a);
             ul.appendChild(li);
         });
@@ -338,6 +352,11 @@ window.Book.navigation = (function () {
         var head = document.createElement('div');
         head.className = 'toc-head';
         head.textContent = '本页目录';
+        const next = document.createElement('button');
+        next.type = 'button';
+        next.className = 'toc-next';
+        next.textContent = '下一节 ↓';
+        head.append(next);
         const top = document.createElement('button');
         top.type = 'button';
         top.textContent = '回顶部 ↑';
@@ -358,58 +377,55 @@ window.Book.navigation = (function () {
     function syncTOCActive() {
         if (!tocLinks.length || !tocHeadings.length) return;
 
-        var level = function (i) { return +tocHeadings[i].tagName.charAt(1); };
-
         var offset = 110;   // 顶栏 64px + 一点余量
-        var active = 0;
+        var active = -1;
         for (var i = 0; i < tocHeadings.length; i++) {
             if (tocHeadings[i].getBoundingClientRect().top <= offset) active = i;
             else break;
         }
 
-        // 当前所在的 H2 区间
-        var h2Start = -1;
-        for (var a1 = active; a1 >= 0; a1--) {
-            if (level(a1) === 2) { h2Start = a1; break; }
-        }
-        if (h2Start === -1) h2Start = 0;
-
-        var h2End = tocHeadings.length - 1;
-        for (var b1 = h2Start + 1; b1 < tocHeadings.length; b1++) {
-            if (level(b1) === 2) { h2End = b1 - 1; break; }
-        }
-
-        // 当前所在的 H3 区间（没有 H3 的页面留空）
-        var h3Start = -1;
-        var h3End = h2End;
-        for (var a2 = active; a2 >= h2Start; a2--) {
-            if (level(a2) === 3) { h3Start = a2; break; }
-        }
-        if (h3Start !== -1) {
-            for (var b2 = h3Start + 1; b2 <= h2End; b2++) {
-                if (level(b2) <= 3) { h3End = b2 - 1; break; }
+        // 图片加载可能让正文暂时偏离锚点。校正期间仍按选中的标题计算下一节。
+        // 定位结束后，只对并排同高或页末无法滚到顶栏下方的标题保留锚点优先级。
+        const id = settlingHeading?.id || new URLSearchParams(location.hash.split('?')[1]).get('id');
+        if (id && tocHeadings[active]?.id !== id) {
+            const target = tocHeadings.findIndex(h => h.id === id);
+            if (target >= 0) {
+                const top = tocHeadings[target].getBoundingClientRect().top;
+                const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 1;
+                if (settlingHeading === tocHeadings[target] || Math.abs(top - ANCHOR_OFFSET) <= 2 ||
+                    (atEnd && top > offset)) active = target;
             }
         }
 
-        // 逐级展开：H2 常驻 → 当前 H2 的 H3 → 当前 H3 的 H4
-        for (var n = 0; n < tocLinks.length; n++) {
-            var lvl = level(n);
-            var show = true;
-            if (lvl === 3) show = (n >= h2Start && n <= h2End);
-            if (lvl === 4) show = (h3Start !== -1 && n > h3Start && n <= h3End);
+        const branch = [];
+        for (let i = active; i >= 0; i = tocParents[i]) branch.unshift(i);
+        if (!branch.includes(collapsed)) collapsed = -1;
+        const expanded = collapsed < 0 ? branch : branch.slice(0, branch.indexOf(collapsed));
+        const visible = collapsed < 0 ? active : collapsed;
+        tocLinks.forEach((link, i) => {
+            const hidden = tocParents[i] >= 0 && !expanded.includes(tocParents[i]);
+            if (link.parentElement.hidden !== hidden) link.parentElement.hidden = hidden;
+            if (link.hasAttribute('aria-expanded')) {
+                link.setAttribute('aria-expanded', String(expanded.includes(i)));
+            }
+            // 继续阅读仍记录实际小标题，目录高亮则落在可见的父标题上。
+            link.classList.toggle('active', i === active);
+            link.classList.toggle('is-current', i === visible);
+        });
 
-            tocLinks[n].parentNode.classList.toggle('is-open', show);
-            tocLinks[n].classList.toggle('active', n === active);
-        }
-
-        keepTOCVisible(tocLinks[active]);
+        const next = $('.toc-next', tocEl);
+        const target = tocLinks[tocParents.indexOf(-1, active + 1)];
+        next.hidden = !target;
+        next.title = target ? '前往' + target.textContent : '';
+        next.onclick = target ? () => jumpToHeading(target) : null;
+        keepTOCVisible(tocLinks[visible]);
     }
 
     function keepTOCVisible(link) {
         if (!link || !tocEl) return;
         var box = tocEl.getBoundingClientRect();
         var r = link.getBoundingClientRect();
-        var headH = 38;
+        var headH = $('.toc-head', tocEl).offsetHeight;
         if (r.top < box.top + headH) {
             tocEl.scrollTop -= (box.top + headH - r.top) + 6;
         } else if (r.bottom > box.bottom - 8) {
@@ -502,6 +518,7 @@ window.Book.navigation = (function () {
     function anchorSettle(id) {
         if (!id) return;
         cancelAnchor();
+        collapsed = -1;
 
         // 地址栏里的 id 可能是百分号编码过的，先解开，
         // 否则 getElementById 找不到元素，校正会在第一帧就放弃
@@ -510,9 +527,19 @@ window.Book.navigation = (function () {
 
         const current = currentHeading(getCurrentPath(), key);
         if (current !== key) id = key = current;
+        // 同章搜索、收藏或历史记录可能指向当前筛选隐藏的招式。
+        const target = document.getElementById(key);
+        if (target?.matches('#tcTabs [aria-selected="false"]')) target.click();
+        if (target?.hidden && target.nextElementSibling?.matches('.book-catalog')) {
+            const card = target.nextElementSibling;
+            $('.move-query')?.reset();
+            $$('.move-filter button').find(b => b.value && card.classList.contains(b.value))?.click();
+        }
         var controls = new AbortController();
         var timer;
+        settlingHeading = target;
         cancelAnchor = function () {
+            settlingHeading = null;
             controls.abort();
             clearInterval(timer);
         };
@@ -580,5 +607,5 @@ window.Book.navigation = (function () {
     }
 
     return { bindSidebar, closeSidebar, getSidebarLinks, ensureChrome, updateBreadcrumbAndNav,
-        buildTOC, ensureTOC, bindTOCScrollSpy, backToTop, ANCHOR_OFFSET, currentHeading, anchorSettle, cancelAnchor: () => cancelAnchor() };
+        buildTOC, ensureTOC, bindTOCScrollSpy, jumpToHeading, backToTop, ANCHOR_OFFSET, currentHeading, anchorSettle, cancelAnchor: () => cancelAnchor() };
 })();

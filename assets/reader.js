@@ -62,7 +62,7 @@ window.bookReader = (function () {
                 <div class="desc">召集 2～6 名伙伴，准备好六面骰，开始冒险。</div>
                 <div class="start-links"><a class="go" href="#/00-introduction">从引言开始 ${icon('go')}</a></div>
             </div>
-            <div class="label">跑团工具<a href="#/itemprice">道具查价 ›</a></div>
+            <div class="label">跑团工具<a href="#/09-moves?id=招式列表">招式查询器 ›</a><a href="#/itemprice">道具查价 ›</a></div>
             <div class="tools">${tools.map(([path, glyph, title, sub]) =>
                 '<a href="' + (path === 'sheets.html' ? path : '#/' + path) + '"><i>' + icon(glyph) + '</i><span>' + title + '<small>' + sub + '</small></span></a>').join('')}</div>
             <div class="label">第一次跑团<span>阅读顺序</span></div>
@@ -105,51 +105,127 @@ window.bookReader = (function () {
         window.Book.library.project(intro, about);
     }
 
+    // 分类、目录和结果数均取自价目表正文，不再维护第二份道具数据。
     function filterItems(root, rebuild) {
+        const categories = {
+            '旅途装备': ['旅途', 'item-big-camping-tent'],
+            '治愈道具': ['治愈', 'item-potion'],
+            '精灵球': ['精灵球', 'ball-poke'],
+            '宝可梦养护': ['养护', 'item-gourmet-food'],
+            '进化道具': ['进化', 'item-fire-stone'],
+            '招式学习器与记录': ['学习器', 'item-tm-basic-move'],
+            '持有物': ['持有物', 'item-leftovers'],
+            '战斗道具': ['战斗', 'item-x-attack'],
+            '换金道具': ['换金', 'item-nugget']
+        };
+        const title = q('h1', root);
+        const label = q('.anchor span', title);
+        if (label) label.textContent = label.textContent.replace(/^💊\s*/, '');
+        const guide = document.createElement('details');
+        guide.className = 'item-guide';
+        guide.innerHTML = '<summary>查价说明与使用规则</summary>';
+        while (title.nextElementSibling?.matches('.tip-card,.rule-card')) {
+            guide.append(title.nextElementSibling);
+        }
         const bar = document.createElement('div');
         bar.className = 'item-filter';
-        bar.innerHTML = '<input type="search" placeholder="筛选道具、价格或效果" aria-label="筛选道具"><span role="status"></span><button type="button" id="clearItems">清空</button>';
-        q('h1', root).after(bar);
+        bar.innerHTML = `<div class="item-search">${icon('find')}
+            <input type="search" placeholder="搜道具名、价格或效果" aria-label="筛选道具" autocomplete="off">
+            <span role="status"></span><button type="button" id="clearItems">重置</button>
+            </div><div class="item-categories" role="group" aria-label="按类别筛选"></div>
+            <div class="item-empty" hidden>没有找到匹配的道具，试试其他关键词或切换到全部分类。</div>`;
+        title.after(bar, guide);
         const input = q('input', bar);
-        const sections = [];
-        const rows = [];
-        const groups = [];
-        // 保留命中行的全部上级标题，尤其是汉化组 DIY 的来源说明。
+        const menu = q('.item-categories', bar);
+        const reset = q('#clearItems', bar);
+        const sections = [], rows = [], groups = [];
+        let category = null;
+        function addCategory(heading) {
+            const name = heading?.textContent.split('（')[0].trim() || '全部';
+            const [short, image] = categories[name] || [name];
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.title = name;
+            btn.setAttribute('aria-label', name);
+            btn.innerHTML = image ? `<img loading="lazy" alt="" width="32" height="32" src="assets/img/${image}.webp" data-no-zoom>` : icon('bag');
+            btn.append(short);
+            btn.onclick = () => { category = heading; apply(); };
+            menu.append(btn);
+            return { btn, heading };
+        }
+        const choices = [addCategory(null)];
+        const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[,₽]/g, '');
         for (const el of Array.from(root.children)) {
+            if (el === bar || el === guide || el === title) continue;
+            if (el.tagName === 'H2') choices.push(addCategory(el));
             if (/^H[234]$/.test(el.tagName)) {
                 while (sections.length && sections.at(-1).tagName >= el.tagName) sections.pop();
                 sections.push(el);
             }
-            if (el === bar || el.tagName === 'H1') continue;
-            groups.push(el);
+            // 搜索时折起小节规则，手机上也能先看到命中的道具。
+            let rule;
+            if (el.matches('.rule-card')) {
+                rule = document.createElement('details');
+                rule.className = 'item-rule';
+                const summary = document.createElement('summary');
+                summary.textContent = q('.rule-title', el)?.textContent || '使用规则';
+                el.before(rule);
+                rule.append(summary, el);
+            }
+            groups.push({ el: rule || el, rule, parent: sections[0], section: sections.at(-1) });
             if (el.tagName !== 'TABLE') continue;
-            if (el.rows[0]?.cells.length <= 3) el.classList.add('short-table');
             const context = [...sections, el];
             const names = sections.map(h => h.textContent).join(' ');
+            const headers = [...el.rows[0].cells].map(c => c.textContent.trim());
+            el.classList.add('item-table');
+            if (headers[0] === '精灵球') el.classList.add('item-balls');
+            for (const row of el.rows) {
+                [...row.cells].forEach((cell, i) => {
+                    const field = headers[i];
+                    if (/价格|售价|购买价/.test(field)) {
+                        cell.classList.add('item-price');
+                        if (/^[\d,]+$/.test(cell.textContent.trim())) cell.classList.add('item-money');
+                    } else if (field === '效果' || field === '说明') {
+                        cell.classList.add('item-description');
+                        if (cell.textContent.trim() === '——') cell.classList.add('item-blank');
+                    } else if (i) {
+                        cell.classList.add('item-meta');
+                        cell.dataset.field = field;
+                        if (field === '稀有度') cell.dataset.rarity = cell.textContent.trim();
+                    }
+                });
+            }
             for (const row of all('tbody tr', el)) {
-                rows.push({ row, context, text: (names + ' ' + row.textContent).toLowerCase() });
+                const text = [...row.cells].map(c => c.textContent).join(' ');
+                rows.push({ row, context, text: normalize(names + ' ' + text) });
             }
         }
         function apply() {
-            const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+            const terms = normalize(input.value).trim().split(/\s+/).filter(Boolean);
             const visible = new Set();
             let count = 0;
             for (const item of rows) {
-                const match = terms.every(term => item.text.includes(term));
+                const match = (!category || category === item.context[0]) &&
+                    terms.every(term => item.text.includes(term));
                 item.row.hidden = !match;
                 if (match) {
                     count++;
                     item.context.forEach(el => visible.add(el));
                 }
             }
-            groups.forEach(el => { el.hidden = !!terms.length && !visible.has(el); });
-            q('span', bar).textContent = count ? count + ' 项' : '没有匹配项';
-            q('button', bar).disabled = !terms.length;
+            for (const { el, rule, parent, section } of groups) {
+                if (rule) rule.open = !terms.length;
+                el.hidden = terms.length ? !visible.has(rule ? section : el) : !!category && category !== parent;
+            }
+            for (const { btn, heading } of choices) btn.setAttribute('aria-pressed', heading === category);
+            q('[role=status]', bar).textContent = count + ' 项';
+            q('.item-empty', bar).hidden = count > 0;
+            reset.disabled = !category && !input.value;
             rebuild();
             refreshTocButton();
         }
         input.addEventListener('input', apply);
-        q('button', bar).onclick = () => { input.value = ''; apply(); input.focus(); };
+        reset.onclick = () => { category = null; input.value = ''; apply(); input.focus(); };
         apply();
     }
 
@@ -177,12 +253,13 @@ window.bookReader = (function () {
                 panel.append(group);
             }
             const jump = link.cloneNode(true);
+            jump.removeAttribute('aria-expanded');
             if (group && group.children.length === 1) jump.textContent = '前往本节';
             if (group && jump.classList.contains('active')) group.open = true;
             jump.onclick = e => {
                 e.preventDefault();
                 dialog.close();
-                link.click();
+                window.Book.navigation.jumpToHeading(link);
                 const target = document.getElementById(link.dataset.target);
                 if (target) {
                     target.tabIndex = -1;
@@ -264,6 +341,8 @@ window.bookReader = (function () {
         decorateNav();
         if (home && !q('.cover', root)) cover(root);
         if (path === 'itemprice' && !q('.item-filter', root)) filterItems(root, rebuild);
+        if (path === '08-pokedex') window.Book.initDex(root);
+        if (path === '09-moves') window.Book.initMoveQuery(root, () => { rebuild(); progress(); });
         refreshTocButton();
         window.Book.library.render(root, path);
         try {

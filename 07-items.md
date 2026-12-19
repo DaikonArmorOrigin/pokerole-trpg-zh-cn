@@ -30,7 +30,7 @@
 
 ### 交通工具
 
-城镇之间的路途往往十分遥远，训练家们都想尽可能赶快赶路。虽说阔绰的人会开汽车或骑摩托车，但大多数人还是更喜欢骑自行车——不用花钱加油，速度也能快上不少。你还会看到有些训练家去哪儿都骑着自己的宝可梦。要是这些条件你一样都没有，那就挑双舒服的鞋子，迈开步子徒步吧。
+城镇之间的路途往往十分遥远，训练家们都想尽可能快些赶路。虽说阔绰的人会开汽车或骑摩托车，但大多数人还是更喜欢骑自行车——不用花钱加油，速度也能快上不少。你还会看到有些训练家去哪儿都骑着自己的宝可梦。要是这些条件你一样都没有，那就挑双舒服的鞋子，迈开步子徒步吧。
 
 ## 训练家装备
 
@@ -227,7 +227,7 @@
 | 道具 | 效果 | 价格 | 说明 |
 | --- | --- | ---: | --- |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-revive.webp" alt="活力碎片">活力碎片 | 恢复意识并恢复1点HP | 1,500 | 小块能量碎片，能让昏厥的人类或宝可梦恢复意识，并稳定其全部伤势。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-max-revive.webp" alt="活力块">活力块 | 恢复意识并回满HP | 非卖品 | 更大、效果更强的晶石碎片。仅以原石形态出没于深邃洞穴中，极为稀有，商店无售。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-max-revive.webp" alt="活力块">活力块 | 恢复意识并回满HP | 非卖品 | 更大、效果更强的晶石碎片。仅以原石形态见于深邃洞穴中，极为稀有，商店无售。 |
 
 活力碎片一经使用便会耗尽能量，变回一块普通的石头。只有少数友好商店会限量进货；它无法手工制作，只能在极深的洞穴中寻获。建议随身至少备上一块，以防万一。
 
@@ -491,15 +491,15 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-air-balloon.webp" alt="气球">气球 | 免疫地面属性。受到伤害时气球破裂。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-amulet-coin.webp" alt="护符金币">护符金币 | 战斗奖金翻倍。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-bright-powder.webp" alt="光粉">光粉 | 以携带者为目标的招式额外获得「降低1命中」。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-band.webp" alt="讲究头带">讲究头带 | 选一个物理招式，威力+3；其它招式威力-3。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-scarf.webp" alt="讲究围巾">讲究围巾 | 先攻+3；选一个招式获即时反应5；其它招式威力-3。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-specs.webp" alt="讲究眼镜">讲究眼镜 | 选一个特殊招式，威力+3；其它招式威力-3。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-clear-amulet.webp" alt="清净坠饰">清净坠饰 | 持有者的能力不会被其它宝可梦降低。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-band.webp" alt="讲究头带">讲究头带 | 选一个物理招式，威力+3；其他招式威力-3。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-scarf.webp" alt="讲究围巾">讲究围巾 | 先攻+3；选一个招式获即时反应5；其他招式威力-3。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-choice-specs.webp" alt="讲究眼镜">讲究眼镜 | 选一个特殊招式，威力+3；其他招式威力-3。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-clear-amulet.webp" alt="清净坠饰">清净坠饰 | 持有者的能力不会被其他宝可梦降低。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-destiny-knot.webp" alt="红线">红线 | 这只宝可梦陷入着迷时，对方也会同样着迷。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-eject-button.webp" alt="逃脱按键">逃脱按键 | 受到伤害后，对携带者触发替换效果。每轮至多触发一次。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-eviolite.webp" alt="进化奇石">进化奇石 | 一阶或二阶宝可梦的物防与特防+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-expert-belt.webp" alt="达人带">达人带 | 效果绝佳的招式额外造成1点伤害。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-flame-orb.webp" alt="火焰宝珠">火焰宝珠 | 携带者陷入1级灼伤。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-flame-orb.webp" alt="火焰宝珠">火焰宝珠 | 每轮结束时，携带者陷入1级灼伤。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-focus-sash.webp" alt="气势披带">气势披带 | 首次因招式伤害即将昏厥时，保留1点HP。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-heavy-duty-boots.webp" alt="厚底靴">厚底靴 | 免疫<a href="#/04-pokemon-battles?id=对入场宝可梦有效的招式">对入场宝可梦有效的招式</a>（如撒菱、隐形岩）。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-iron-ball.webp" alt="黑色铁球">黑色铁球 | 敏捷-1，并失去地面免疫。 |
@@ -509,7 +509,7 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-life-orb.webp" alt="生命宝珠">生命宝珠 | 物理与特殊招式的伤害骰池+2骰，并获得「反作用力」效果。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-light-ball.webp" alt="电气球">电气球 | 皮卡丘专用：力量与特攻+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-loaded-dice.webp" alt="机变骰子">机变骰子 | 带概率骰的招式，每个效果再+2颗概率骰。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-lucky-punch.webp" alt="吉利拳">吉利拳 | 吉利蛋专用：所有物理招式获得容易击中要害的效果，力量 +2。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-lucky-punch.webp" alt="吉利拳">吉利拳 | 吉利蛋专用：所有物理招式获得容易击中要害的效果，力量+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-metronome.webp" alt="节拍器">节拍器 | 双重、三重与连续行动招式的伤害骰池+1骰。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-power-herb.webp" alt="强力香草">强力香草 | 蓄力招式无需蓄力即可发动，一次性。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-power-weight.webp" alt="力量负重">力量负重 | 本书将力量负重、力量护腕等力量系列道具合为一类。敏捷-1，自选另一项能力+2。 |
@@ -520,13 +520,13 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-red-card.webp" alt="红牌">红牌 | 受到伤害后，对对手触发替换效果。每轮至多触发一次。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-ring-target.webp" alt="标靶">标靶 | 移除持有者的所有免疫。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-rocky-helmet.webp" alt="凸凸头盔">凸凸头盔 | 用非远程物理招式击中持有者的一方，受到1点伤害。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-safety-goggles.webp" alt="防尘护目镜">防尘护目镜 | 免疫名称中含有「孢子」「粉末」或「花粉」的招式的追加效果。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-safety-goggles.webp" alt="防尘护目镜">防尘护目镜 | 免疫粉末类招式（名称含「孢子」「粉」「花粉」等）的追加效果，并免疫沙暴天气造成的伤害。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-sticky-barb.webp" alt="附着针">附着针 | 每轮结束对持有者造成1点伤害；被非远程物理招式击中时，把针传给对方。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-thick-club.webp" alt="粗骨头">粗骨头 | 卡拉卡拉与嘎啦嘎啦专用：力量+2。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-throat-spray.webp" alt="爽喉喷雾">爽喉喷雾 | 使用声音类招式后，特攻+1。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-toxic-orb.webp" alt="剧毒宝珠">剧毒宝珠 | 持有者陷入中毒。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-toxic-orb.webp" alt="剧毒宝珠">剧毒宝珠 | 每轮结束时，持有者陷入中毒。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-utility-umbrella.webp" alt="万能伞">万能伞 | 无视「大晴天」「下雨」与「冰雹」的效果。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-weakness-policy.webp" alt="弱点保险">弱点保险 | 被效果绝佳的招式击中后，力量与特攻 +1。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-weakness-policy.webp" alt="弱点保险">弱点保险 | 被效果绝佳的招式击中后，力量与特攻+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-white-herb.webp" alt="白色香草">白色香草 | 恢复所有被降低的能力，一次性。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-wide-lens.webp" alt="广角镜">广角镜 | 命中掷骰+2骰。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-zoom-lens.webp" alt="对焦镜">对焦镜 | 招式的「降低命中」惩罚至多减少2点，例如从「降低5命中」变为「降低3命中」。 |

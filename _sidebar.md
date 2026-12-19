@@ -26,7 +26,7 @@
 - **[<img class="side-icon" src="assets/img/ball-heal.webp" width="16" height="16" alt="">旅途必备物品](07-items.md)**
 
 <!-- 8. 宝可梦图鉴 -->
-- **[<img class="side-icon" data-status="仅简介" src="assets/img/ball-cherish.webp" width="16" height="16" alt="">宝可梦图鉴](08-pokedex.md)**
+- **[<img class="side-icon" src="assets/img/ball-cherish.webp" width="16" height="16" alt="">宝可梦图鉴](08-pokedex.md)**
 
 <!-- 9. 宝可梦招式 -->
 - **[<img class="side-icon" src="assets/img/ball-heavy.webp" width="16" height="16" alt="">宝可梦招式](09-moves.md)**

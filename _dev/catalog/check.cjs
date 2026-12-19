@@ -54,7 +54,10 @@ async function check(browser, mobile) {
     if (!mobile) {
         await page.keyboard.press('Tab');
         const el = page.locator('[data-entry="m440-L4"] .cat-icons .cat-symbol').first();
+        // 聚焦触发的滚动会关闭浮窗。待浏览器派发完滚动事件再模拟按键。
+        await el.scrollIntoViewIfNeeded();
         await el.focus();
+        await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
         await page.keyboard.press('Enter');
         await tip.waitFor({state:'visible'});
         await page.keyboard.press('Escape');
@@ -76,6 +79,26 @@ async function check(browser, mobile) {
     await test('.cat-icons [aria-label="掷2颗伤害骰"]', /掷2颗无属性伤害骰/);
     await query('a538-2');
     await test('.cat-icons [aria-label="范围内友方"]', /使用者自身不受/);
+    await page.goto(new URL('pokedex.html', url).href);
+    assert.equal(await page.locator('article').count(), 4);
+    await test('#d134-1 [aria-label="最初的伙伴"]', /推荐新玩家/);
+    assert.equal(await page.locator('.cat-profile > img').count(), 4);
+    await page.fill('#search', 'Bulbasaur');
+    assert.equal(await page.locator('article:visible').count(), 1);
+    await page.click('#d134-1 [data-ref=a558-6]');
+    assert.match(await page.innerText('aside'), /额外增加2颗骰子/);
+    await page.click('aside button');
+    await page.click('#d134-1 [data-ref=d134-3]');
+    assert.equal(await page.locator('article:visible').count(), 4);
+    await page.click('#d134-3 summary');
+    assert.equal(await page.locator('#d134-3 tbody tr').count(), 24);
+    await page.click('#d134-3 [data-ref=m472-R3]');
+    assert.match(await page.innerText('aside'), /非幽灵使用者/);
+    await test('aside [aria-label="力量↑1"]', /力量和物防/);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.fill('#search', '厚脂肪');
+    assert.equal(await page.locator('aside').count(), 0);
+    assert.equal(await page.locator('article:visible').count(), 1);
     await page.goto(new URL('abilities.html',url).href);
     assert.equal(await page.locator('article').count(), 7);
     assert.equal(await page.locator('.cat-star').count(), 1);

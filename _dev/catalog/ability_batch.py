@@ -2,7 +2,7 @@
 import argparse
 import csv
 
-from build import ability_preview
+from build import sample_preview
 from catalog import Catalog, FIELDS, HERE, READY, read_csv, require, required
 
 DRAFTS = HERE.parent / 'tmp' / 'translation' / 'abilities'
@@ -67,7 +67,7 @@ def main():
         else:
             draft = check(db, rows, folder / 'abilities.csv')
             path = folder / 'preview.html'
-            ability_preview(db, draft, path, '特性译稿校对')
+            sample_preview(db, draft, path, '特性译稿校对')
             print('结构检查通过。请对照原书复核内容。')
             print(path)
     except (ValueError, OSError, csv.Error) as exc:

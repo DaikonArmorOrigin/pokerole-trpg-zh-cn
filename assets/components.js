@@ -470,20 +470,24 @@ window.Book.components = (function () {
         });
     }
 
-    /* 「开团速查台」整页包成一块块面板。
-       只在 H1 是「开团速查台」的页面上生效，别的章节不受影响。
-       每个 H2 连同它后面的内容包成一张 .gm-panel，再塞进 .gm-screen 网格。 */
-    function wrapPanels() {
+    /* 三个工具共用插画页头。仅开团速查台按 H2 把内容分成两栏。 */
+    function wrapPanels(path) {
         var root = $('.markdown-section');
         if (!root) return;
+        var h1 = root.querySelector(':scope > h1');
+        var tools = root.querySelector(':scope > .gm-tools, :scope > .tool-links');
+        if (h1 && tools) {
+            var banner = document.createElement('div');
+            banner.className = 'gm-banner';
+            if (tools.classList.contains('tool-links')) banner.classList.add('tool-banner', 'tool-' + path);
+            tools.classList.add('gm-tools');
+            h1.before(banner);
+            banner.append(h1, tools);
+        }
 
-        var h1 = root.querySelector('h1');
-        if (!h1 || h1.textContent.indexOf('开团速查台') === -1) return;
-        if (root.querySelector('.gm-screen')) return;   // 已经包过就别再包一层
-
+        if (path !== 'gm-screen' || root.querySelector('.gm-screen')) return;
         var heads = $$('h2', root);
         if (!heads.length) return;
-
         var screen = document.createElement('div');
         screen.className = 'gm-screen';
         heads[0].parentNode.insertBefore(screen, heads[0]);
@@ -502,7 +506,24 @@ window.Book.components = (function () {
 
             var panel = document.createElement('section');
             panel.className = 'gm-panel';
+            panel.dataset.topic = h.id;
             nodes.forEach(function (n) { panel.appendChild(n); });
+            // 把出处放在标题旁边，避免章名混进右侧目录和收藏标题。
+            var ref = panel.querySelector('.gm-ref');
+            if (ref) {
+                var heading = document.createElement('div');
+                heading.className = 'gm-heading';
+                if (ref.parentElement.tagName === 'P') ref.parentElement.remove();
+                ref.setAttribute('aria-label', '在《' + ref.textContent + '》中查看' + h.textContent + '的规则');
+                heading.append(h, ref);
+                panel.prepend(heading);
+            }
+            $$('table', panel).forEach(function (table) {
+                var scroll = document.createElement('div');
+                scroll.className = 'gm-table';
+                table.before(scroll);
+                scroll.appendChild(table);
+            });
             screen.appendChild(panel);
         });
     }
