@@ -1,0 +1,38 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D420-3,d406-1,麻花犬,11,Psychic Fang,Psychic Fangs,Psychic,Advanced,m516-L2,精神之牙,按新版修正英文拼写，保留关联与等级
+D422-3,d408-1,炭小侍,6,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D422-4,d408-2,红莲铠骑,6,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D423-1,d408-3,苍炎刃鬼,6,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D423-2,d408-4,光蚪仔,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D423-3,d409-1,电肚蛙,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D425-4,d411-2,原野水母,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D426-1,d411-3,陆地水母,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D426-2,d411-4,毛崖蟹,1,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版修正英文拼写，保留关联与等级
+D427-2,d412-3,虫滚泥,5,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D429-1,d414-2,海地鼠,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D429-2,d414-3,三海地鼠,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D431-2,d416-3,拖拖蚓,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D432-3,d417-3,墓扬犬,10,Will-o-Wisp,Will-O-Wisp,Fire,Advanced,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D435-2,d420-1,土龙节节（三节形态）,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D435-3,d420-2,仆刀将军,21,Kotow Claw,Kowtow Cleave,Dark,Expert,m445-R4,仆刀,按新版修正英文拼写，保留关联与等级
+D436-3,d421-2,振翼发,5,Mean Look,Mean Look,Normal,Rookie,m495-R4,黑色目光,正文按 Misdreavus 改为梦妖，第 5 格黑色目光恢复一般属性
+D436-3,d421-2,振翼发,19,Moon Blast,Moonblast,Fairy,Expert,m457-R4,月亮之力,按新版修正英文拼写，保留关联与等级
+D436-4,d421-3,爬地翅,10,Will-o-Wisp,Will-O-Wisp,Fire,Advanced,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D437-3,d422-2,铁包袱,7,Freeze Dry,Freeze-Dry,Ice,Standard,m484-R3,冷冻干燥,按新版修正英文拼写，保留关联与等级
+D437-4,d422-3,铁臂膀,21,Giga Drain,Giga Impact,Normal,Ace,m493-L2,终极冲击,第 21 格改为终极冲击，删除旧属性覆盖
+D438-4,d423-3,凉脊龙,16,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,按新版修正英文拼写，保留关联与等级
+D439-1,d423-4,冻脊龙,18,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,按新版修正英文拼写，保留关联与等级
+D439-2,d424-1,戟脊龙,19,Glaive Rush},Glaive Rush,Dragon,Expert,m450-R1,巨剑突击,按新版修正英文拼写，保留关联与等级
+D441-1,d425-3,古鼎鹿,23,Taunt,Punishment,Dark,Ace,m446-R4,惩罚,第 9 格保留挑衅，第 23 格改为惩罚
+D441-2,d425-4,古玉鱼,6,Will-o-Wisp,Will-O-Wisp,Fire,Ace,m468-R4,磷火,按新版修正英文拼写，保留关联与等级
+D443-1,d427-3,裹蜜虫,20,Giga Drain,Dragon Cheer,Dragon,Expert,m449-L2,龙声鼓舞,改为二阶，仍用蜜汁苹果进化。第 20 格新增龙声鼓舞，原终极吸取移至第 23 格
+D443-1,d427-3,裹蜜虫,23,,Giga Drain,Grass,Ace,m476-R2,终极吸取,改为二阶，仍用蜜汁苹果进化。第 20 格新增龙声鼓舞，原终极吸取移至第 23 格
+D444-1,d428-3,愿增猿,13,Mud Slap,Mud-Slap,Ground,Ace,m482-R3,掷泥,按新版修正英文拼写，保留关联与等级
+D444-2,d428-4,吉雉鸡,22,Gunk shot,Gunk Shot,Poison,Ace,m507-R5,垃圾射击,按新版修正英文拼写，保留关联与等级
+D444-3,d429-1,厄诡椪（碧草面具）,2,Leech seed,Leech Seed,Grass,Ace,m478-L2,寄生种子,按新版修正英文拼写，保留关联与等级
+D444-4,d429-2,厄诡椪（火灶面具）,2,Leech seed,Leech Seed,Grass,Ace,m478-L2,寄生种子,按新版修正英文拼写，保留关联与等级
+D445-1,d429-3,厄诡椪（水井面具）,2,Leech seed,Leech Seed,Grass,Ace,m478-L2,寄生种子,按新版修正英文拼写，保留关联与等级
+D445-2,d429-4,厄诡椪（础石面具）,2,Leech seed,Leech Seed,Grass,Ace,m478-L2,寄生种子,按新版修正英文拼写，保留关联与等级
+D446-2,d430-4,猛雷鼓,20,Thunder,Thunderclap,Electric,Expert,m454-R5,迅雷,缩略图误印 #1022，按标题 #1021 关联，第 20 格换为迅雷
+D446-3,d431-1,铁磐岩,23,Swords Dance,Rest,Psychic,Ace,m515-L2,睡觉,第 17 格保留剑舞，第 23 格改为超能力属性睡觉
+D446-4,d431-2,铁头壳,2,Metal Calw,Metal Claw,Steel,Starter,m522-L4,金属爪,按新版修正英文拼写，保留关联与等级

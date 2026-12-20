@@ -1,0 +1,32 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D359-3,d346-4,基格尔德（１０％形态）,1,Thousand Arrows,Thousand Arrows,Ground,Advanced,m483-R4,千箭齐发,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,2,Thousand Waves,Thousand Waves,Ground,Advanced,m483-R5,千波激荡,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,3,Core Enforcer,Core Enforcer,Dragon,Advanced,m448-R4,核心惩罚者,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,4,Glare,Glare,Normal,Advanced,m493-L3,大蛇瞪眼,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,5,Bind,Bind,Normal,Advanced,m488-L4,绑紧,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,6,Bulldoze,Bulldoze,Ground,Advanced,m481-R1,重踏,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,7,Dragon Breath,Dragon Breath,Dragon,Advanced,m449-L1,龙息,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,8,Bite,Bite,Dark,Advanced,m443-R4,咬住,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,9,Haze,Haze,Ice,Advanced,m485-L5,黑雾,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,10,Dig,Dig,Ground,Advanced,m481-R2,挖洞,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,11,Safeguard,Safeguard,Normal,Advanced,m499-R5,神秘守护,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,12,Crunch,Crunch,Dark,Advanced,m444-L3,咬碎,学习等级从大师级降至资深级，招式不变
+D359-3,d346-4,基格尔德（１０％形态）,13,Dragon Pulse,Dragon Pulse,Dragon,Advanced,m449-R3,龙之波动,学习等级从大师级降至资深级，招式不变
+D361-1,d348-1,解放胡帕,25,,Hyperspace Fury,Dark,Master,m445-R1,异次元猛攻,末行左栏新增异次元猛攻，保留前 24 位
+D364-4,d351-4,猫鼬少,8,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D365-1,d352-1,猫鼬探长,8,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D365-2,d352-2,强颚鸡母虫,1,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D365-2,d352-2,强颚鸡母虫,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D365-3,d352-3,虫电宝,1,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D365-3,d352-3,虫电宝,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D365-4,d352-4,锹农炮虫,1,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D365-4,d352-4,锹农炮虫,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D370-2,d357-1,泥驴仔,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D370-3,d357-2,重泥挽马,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D372-2,d359-1,夜盗火蜥,20,Will-o-Wisp,Will-O-Wisp,Fire,Ace,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D374-2,d361-1,智挥猩,15,Psych Up,Ally Switch,Psychic,Expert,m510-L4,交换场地,保留第 14 位自我暗示，仅第 15 位改为交换场地，学习等级不变
+D376-4,d363-2,小陨星,9,Self-Destruct,Self Destruct,Normal,Advanced,m500-L5,玉石俱碎,按新版更新英文拼写，招式引用和等级不变
+D377-1,d363-3,小陨星（核心）,9,Self-Destruct,Self Destruct,Normal,Advanced,m500-L5,玉石俱碎,按新版更新英文拼写，招式引用和等级不变
+D379-4,d366-1,杖尾鳞甲龙,14,Protect,Poison Jab,Poison,Advanced,m508-R1,毒击,第 4 位保留守住，仅第 14 位改为毒击。交稿误记为精英级，两版黄黑球均为资深级，学习等级不变
+D385-4,d371-4,四颚针龙,9,Fell Stinger,Fell Stinger,Poison,Ace,m440-R2,致命针刺,新版紫色底与 Poison 一致，按图鉴局部覆盖，招式章与其余 19 格均为虫
+D386-2,d372-2,砰头小丑,11,Will-o-Wisp,Will-O-Wisp,Fire,Ace,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变

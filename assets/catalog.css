@@ -502,7 +502,7 @@ body[data-chapter="09"] main { overflow-x: clip; }
     background: white; padding: .5rem; box-sizing: border-box; border-radius: .6rem;
 }
 .markdown-section .dex-regions a { padding: .32em .58em; }
-.dex-panel .mq-fields { grid-template-columns: 2.4fr repeat(3, 1fr); }
+.dex-panel .mq-fields { grid-template-columns: 2.4fr repeat(4, 1fr); }
 .dex-panel .dex-more { grid-template-columns: 1.4fr 1.65fr 1fr 1.05fr; align-items: end; }
 .dex-panel .dex-initial {
     display: flex; align-items: center; gap: .4rem; min-height: 2.55rem; cursor: pointer;
@@ -555,7 +555,7 @@ body[data-chapter="09"] main { overflow-x: clip; }
 }
 @container (max-width: 30rem) {
     .dex-lookup .move-filter [role="group"] { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .3rem; }
-    .dex-lookup .mq-fields:not(.dex-more) { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .dex-lookup .mq-fields:not(.dex-more) { grid-template-columns: repeat(2,minmax(0,1fr)); }
     .dex-lookup .mq-fields:not(.dex-more) label:first-child, .wild-generator .mq-fields label:first-child { grid-column: 1/-1; }
     .dex-panel .mq-fields select { padding-inline: .2rem; font-size: .86rem; }
     .wild-generator .mq-fields { grid-template-columns: 1.4fr 1.45fr .8fr; gap: .35rem; }

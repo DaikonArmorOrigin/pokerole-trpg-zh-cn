@@ -8,7 +8,7 @@ import tempfile
 import json
 import os
 import re
-from catalog import BADGES, LABEL_BADGES, Catalog, OUT, HERE, ROOT, READY, CHAPTERS, STATS, RANKS, CATEGORIES, parts
+from catalog import BADGES, LABEL_BADGES, Catalog, OUT, HERE, ROOT, READY, CHAPTERS, STATS, RANKS, LEGENDS, CATEGORIES, parts
 
 
 def text(value):
@@ -143,9 +143,11 @@ def move_query(row):
 
 
 def dex_region(db, row):
-    # 原书五个跨区页共用页眉，目录从新地区的第一张卡开始。
+    # 页眉按原印入库。敲音猴之后两页仍带 Alola，目录按实际物种归入伽勒尔。
+    if row['page'] in ('388', '389'):
+        return db.regions['Galar']
     regions = row['region_en'].split(' & ')
-    first_new = {'184': 3, '212': 3, '348': 3, '373': 2, '400': 3}
+    first_new = {'218': 4, '259': 4, '292': 2, '361': 3, '387': 3, '412': 3}
     region = regions[-1] if int(row['slot']) >= first_new.get(row['page'], 1) else regions[0]
     return db.regions[region]
 
@@ -226,12 +228,18 @@ def card(db, r, preview=False, cells=None):
         stats = ''.join(stat(label, r[k]) for k, label in STATS.items())
         body = f'<div class="cat-stats">{stats}</div>'
         initial = symbol('dex-initial', '最初的伙伴', '推荐新玩家选择的初始宝可梦。') if r['initial'] == '1' else ''
+        legend = r['legend_rank']
+        if legend:
+            badge = symbol('spirit-rank-' + LEGENDS[legend], legend, '传说等级，详见第十二章。', legend)
+            header += f'<span data-legend="{legend}">{badge}</span>'
+        elif r['special_icon']:
+            header += tooltip('问号图标', '原书印有问号，未注明传说等级。', '？')
         body += '<div class="cat-profile">'
         if r['image']:
             body += f'<img src="assets/img/{r["image"]}.webp" loading="lazy" alt="{text(r["name_zh"])}">'
         body += fields(('分类', value('classification') + initial),
                        ('身高／体重', value('height') + ' · ' + value('weight')),
-                       ('特性', refs('ability_ids')), ('进化阶段', value('stage')),
+                       ('特性', refs('ability_ids') or '原书未注明'), ('进化阶段', value('stage')),
                        ('进化速度' if r['evolution_time'] in ('快速', '中速', '慢速') else '进化条件',
                         text(r['evolution_time'])), ('进化链', refs('evolution_ids'))) + '</div>'
         body += paragraph('description')
@@ -264,14 +272,13 @@ def card(db, r, preview=False, cells=None):
                 tip = {'Physical': '以物防抵抗，造成无属性伤害。',
                        'Special': '以特防抵抗，造成无属性伤害。',
                        'Support': '不直接造成伤害，具体效果见战技说明。'}[c]
-            elif key == 'm510-R5':
-                tip = '原书将食梦列为变化招式，但印有特殊图标和伤害池。请参阅卡片说明。'
             return symbol(stem, name, tip, CATEGORIES[c])
         category = ' / '.join(category_icon(c) for c in r['category'].split('/'))
         header = f'{type_tag(r["group_en"])} {category} <b>威力 {value("power")}</b>'
         if not preview:
             header += f' <span lang="en">{text(r["title_en"])}</span>'
-        body = fields(('命中', value('accuracy')), ('伤害池', value('damage')),
+        roll_label = '行动掷骰' if r['group_en'] == 'Typeless' else '命中'
+        body = fields((roll_label, value('accuracy')), ('伤害池', value('damage')),
                       ('目标', value('target')), ('附加效果', value('effect')))
         foot = paragraph('description')
     elif key.startswith('a'):
@@ -368,12 +375,9 @@ def render(db, folder):
     samples = {'bug': [], 'typeless': []}
     groups = ability_groups(db)
     for chapter, (first, last, pdf) in CHAPTERS.items():
-        if chapter == '08-pokedex' and not (ROOT / pdf).is_file():
-            local = Path('_reference/版本核对/output/pdf/旧版/08b-pokedex-134-432.pdf')
-            if (ROOT / local).is_file():
-                pdf = local.as_posix()
         snippets = []
         cells = {}
+        seen_regions = set()
         region = None
         for key, r in sorted(db.cards.items(), key=lambda pair: (pair[1]['page'], pair[1]['slot'])):
             page = int(r['page'])
@@ -389,13 +393,16 @@ def render(db, folder):
                         snippets.append(f'## {letter}\n\n<nav class="ability-names" aria-label="{letter} 组特性">{links}</nav>\n')
                 if key.startswith('d') and region != dex_region(db, r):
                     region = dex_region(db, r)
-                    snippets.append(f'## {region}图鉴\n')
+                    # 北上乡之后回到帕底亚，保留首段的目录锚点。
+                    suffix = '（续）' if region in seen_regions else ''
+                    snippets.append(f'## {region}图鉴{suffix}\n')
+                    seen_regions.add(region)
                 content = card(db, r, cells=cells)
                 heading = '##' if r.get('kind') in ('type', 'maneuvers', 'closing') or key in ('s529-R1', 's531-R2') else '###'
                 name = card_title(r)
                 snippets.append(f'{heading} {name}\n\n{content}\n')
                 group = r.get('group_en')
-                if group in ('Bug', 'Typeless') or (key.startswith('s') and 529 <= page <= 532):
+                if group in ('Bug', 'Typeless') or (key.startswith('s') and 545 <= page <= 548):
                     sample = samples['bug' if group == 'Bug' else 'typeless']
                     sample.append(f'<article id="{key}"><h2>{text(r["name_zh"])} '
                                   f'<small lang="en">{text(r["title_en"])}</small></h2>{content}</article>')
@@ -409,9 +416,12 @@ def render(db, folder):
                           (c['move_id'] and c['type_override'] and c['type_override'] != db.cards[c['move_id']]['group_en'])]
                 if issues:
                     note = ' · '.join(filter(None, [note, '招式表例外 ' + '、'.join(issues)]))
+            source, start = pdf, first
+            if chapter == '09-moves' and page >= 544:
+                source, start = '_reference/版本核对/output/pdf/新版/09c-tables-544-548.pdf', 544
             index.append(dict(id=key, title=r['title_en'], zh=r['name_zh'], hint=info,
                               status=r['status'], note=note, page=page, group=group,
-                              pdf=f'{pdf}#page={page-first+1}', html=card(db, r, preview=True)))
+                              pdf=f'{source}#page={page-start+1}', html=card(db, r, preview=True)))
         if cells:
             templates = ''.join(f'<span>{cell}</span>' for cell in cells)
             snippets.append(f'<div hidden><template id="dex-cells">{templates}</template></div>\n')
@@ -420,11 +430,11 @@ def render(db, folder):
     payload = json.dumps(index, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
     (folder / 'index.html').write_text(source.replace('/*ENTRIES*/', payload), encoding='utf8')
     sample_html = (HERE / 'sample.html').read_text('utf8')
-    sample_preview(db, [r for r in db.tables['pokedex'] if r['page'] == '134'],
+    sample_preview(db, [r for r in db.tables['pokedex'] if r['page'] == '138'],
                    folder / 'pokedex.html', '图鉴翻译样板', base='../../../')
-    sample_preview(db, [r for r in db.tables['abilities'] if r['page'] == '536'],
+    sample_preview(db, [r for r in db.tables['abilities'] if r['page'] == '552'],
                     folder / 'abilities.html', '特性翻译样板', base='../../../')
-    for slug, title, pages in [('bug', '虫属性招式', '440–443'), ('typeless', '无属性战技与招式补充规则', '528–532')]:
+    for slug, title, pages in [('bug', '虫属性招式', '456–459'), ('typeless', '无属性战技与招式补充规则', '544–548')]:
         html = sample_html.replace('<!--TITLE-->', title).replace('<!--PAGES-->', pages)
         html = html.replace('<!--CARDS-->', '\n'.join(samples[slug]))
         (folder / (slug + '.html')).write_text(html, encoding='utf8')
@@ -454,16 +464,16 @@ def sync_pokedex(db, folder, target):
     cards = db.tables['pokedex']
     if len({r['name_zh'] for r in cards}) != len(cards) or not all(r['image'] for r in cards):
         raise ValueError('请检查重复的图鉴名称或缺失的插图')
-    if len(db.tables['learnset']) != 25344:
+    if len(db.tables['learnset']) != 26419:
         raise ValueError('图鉴招式池不完整')
     regions = dict.fromkeys(dex_region(db, r) for r in cards)
     links = ''.join(f'<a href="#/08-pokedex?id={name}图鉴">{name}</a>' for name in regions)
     menu = (f'<nav class="move-links dex-regions" aria-label="按地区跳转">{links}</nav>\n\n'
             '<form class="dex-lookup dex-panel" aria-label="图鉴查询器" autocomplete="off"></form>\n\n'
-            '进化链中的间隔点也可连接不同分支或形态。招式等级标为「—」时，原书未印等级球。')
+            '<a href="#/12-spirit?id=传说等级">传说等级</a>与建议等级分别列出。进化链中的间隔点也可连接不同分支或形态。招式等级标为「—」时，原书未印等级球。')
     menu += ('\n\n## 野生宝可梦产生器\n\n'
              '<form class="wild-generator dex-panel" aria-label="野生宝可梦产生器" autocomplete="off"></form>')
-    sync_chapter(db, folder, target, '08-pokedex', 1195, '图鉴查询', menu)
+    sync_chapter(db, folder, target, '08-pokedex', 1240, '图鉴查询', menu)
 
 
 def sync_moves(db, folder, target):
@@ -489,7 +499,7 @@ def sync_abilities(db, folder, target):
                     for letter in ability_groups(db))
     menu = ('按英文名首字母跳转，或用站内搜索查找中英文特性名。\n\n'
             f'<nav class="move-links ability-letters" aria-label="特性首字母">{links}</nav>')
-    sync_chapter(db, folder, target, '10-abilities', 306, '特性列表', menu)
+    sync_chapter(db, folder, target, '10-abilities', 314, '特性列表', menu)
 
 
 def main():

@@ -1,0 +1,50 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D248-1,d241-4,超级诅咒娃娃,5,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新招式拼写，保留原关联
+D248-2,d242-1,夜巡灵,8,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新招式拼写，保留原关联
+D248-3,d242-2,彷徨夜灵,10,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新招式拼写，保留原关联
+D249-1,d242-4,风铃铃,13,Double Edge,Double-Edge,Normal,Advanced,m490-R5,舍身冲撞,按新版更新招式拼写，保留原关联
+D250-4,d244-1,冰鬼护,10,Freeze Dry,Freeze-Dry,Ice,Advanced,m484-R3,冷冻干燥,按新版更新招式拼写，保留原关联
+D251-1,d244-2,超级冰鬼护,10,Freeze Dry,Freeze-Dry,Ice,Advanced,m484-R3,冷冻干燥,按新版更新招式拼写，保留原关联
+D254-2,d247-3,铁哑铃,2,Heabutt,Headbutt,Normal,Rookie,m493-R4,头锤,按新版更新招式拼写，保留原关联
+D254-3,d247-4,金属怪,19,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,按新版更新招式拼写，保留原关联
+D254-4,d248-1,巨金怪,22,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,按新版更新招式拼写，保留原关联
+D255-1,d248-2,超级巨金怪,22,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,按新版更新招式拼写，保留原关联
+D255-2,d248-3,雷吉洛克,17,Rock Smash,Rock Smash,Fight,Ace,m462-R2,碎岩,碎岩改为格斗属性，移除旧属性覆盖
+D256-1,d249-2,拉帝亚斯,6,Charm,Telekinesis,Psychic,Ace,m515-R4,意念移物,右列第3行新增意念移物，原撒娇移至第8位
+D256-1,d249-2,拉帝亚斯,7,Stored Power,Store Power,Psychic,Ace,m515-R1,辅助力量,新版漏印 d，仍为辅助力量，改为超能力属性
+D256-1,d249-2,拉帝亚斯,8,Refresh,Charm,Fairy,Ace,m456-L3,撒娇,右列原第6位的撒娇移至第8位，等级不变
+D256-1,d249-2,拉帝亚斯,10,Dragon Breath,Refresh,Normal,Ace,m499-L1,焕然一新,右列原第8位的焕然一新移至第10位，等级不变
+D256-1,d249-2,拉帝亚斯,11,Mist Ball,Mist Ball,Psychic,Ace,m514-L2,薄雾球,薄雾球改为超能力属性，移除旧属性覆盖
+D256-1,d249-2,拉帝亚斯,12,Psycho Shift,Dragon Breath,Dragon,Ace,m449-L1,龙息,右列原第10位的龙息移至第12位，等级不变
+D256-1,d249-2,拉帝亚斯,14,Reflect Type,Psycho Shift,Psychic,Ace,m516-R2,精神转移,右列原第12位的精神转移移至第14位，等级不变
+D256-1,d249-2,拉帝亚斯,16,Guard Split,Reflect Type,Normal,Ace,m498-R5,镜面属性,右列原第14位的镜面属性移至第16位，等级不变
+D256-1,d249-2,拉帝亚斯,18,Dragon Pulse,Guard Split,Psychic,Ace,m511-R4,防守平分,右列原第16位的防守平分移至第18位，等级不变
+D256-1,d249-2,拉帝亚斯,20,Camouflage,Dragon Pulse,Dragon,Ace,m449-R3,龙之波动,右列原第18位的龙之波动移至第20位，等级不变
+D256-1,d249-2,拉帝亚斯,22,,Camouflage,Normal,Ace,m488-R4,保护色,右列原第20位的保护色移至第22位，等级不变
+D256-2,d249-3,超级拉帝亚斯,6,Charm,Telekinesis,Psychic,Master,m515-R4,意念移物,右列第3行新增意念移物，原撒娇移至第8位
+D256-2,d249-3,超级拉帝亚斯,7,Stored Power,Store Power,Psychic,Master,m515-R1,辅助力量,新版漏印 d，仍为辅助力量，改为超能力属性
+D256-2,d249-3,超级拉帝亚斯,8,Refresh,Charm,Fairy,Master,m456-L3,撒娇,右列原第6位的撒娇移至第8位，等级不变
+D256-2,d249-3,超级拉帝亚斯,10,Dragon Breath,Refresh,Normal,Master,m499-L1,焕然一新,右列原第8位的焕然一新移至第10位，等级不变
+D256-2,d249-3,超级拉帝亚斯,11,Mist Ball,Mist Ball,Psychic,Master,m514-L2,薄雾球,薄雾球改为超能力属性，移除旧属性覆盖
+D256-2,d249-3,超级拉帝亚斯,12,Psycho Shift,Dragon Breath,Dragon,Master,m449-L1,龙息,右列原第10位的龙息移至第12位，等级不变
+D256-2,d249-3,超级拉帝亚斯,14,Reflect Type,Psycho Shift,Psychic,Master,m516-R2,精神转移,右列原第12位的精神转移移至第14位，等级不变
+D256-2,d249-3,超级拉帝亚斯,16,Guard Split,Reflect Type,Normal,Master,m498-R5,镜面属性,右列原第14位的镜面属性移至第16位，等级不变
+D256-2,d249-3,超级拉帝亚斯,18,Dragon Pulse,Guard Split,Psychic,Master,m511-R4,防守平分,右列原第16位的防守平分移至第18位，等级不变
+D256-2,d249-3,超级拉帝亚斯,20,Camouflage,Dragon Pulse,Dragon,Master,m449-R3,龙之波动,右列原第18位的龙之波动移至第20位，等级不变
+D256-2,d249-3,超级拉帝亚斯,22,,Camouflage,Normal,Master,m488-R4,保护色,右列原第20位的保护色移至第22位，等级不变
+D256-3,d249-4,拉帝欧斯,7,Stored Power,Stored Power,Psychic,Ace,m515-R1,辅助力量,辅助力量改为超能力属性，移除旧属性覆盖
+D256-3,d249-4,拉帝欧斯,16,Power Split,Power Split,Psychic,Ace,m514-L5,力量平分,力量平分改为超能力属性，移除旧属性覆盖
+D256-4,d250-1,超级拉帝欧斯,7,Stored Power,Stored Power,Psychic,Master,m515-R1,辅助力量,辅助力量改为超能力属性，移除旧属性覆盖
+D256-4,d250-1,超级拉帝欧斯,16,Power Split,Power Split,Psychic,Master,m514-L5,力量平分,力量平分改为超能力属性，移除旧属性覆盖
+D257-1,d250-2,盖欧卡,11,Double Edge,Double-Edge,Normal,Master,m490-R5,舍身冲撞,按新版更新招式拼写，保留原关联
+D257-1,d250-2,盖欧卡,21,Blizzard,Thunder,Electric,Master,m454-L3,打雷,暴风雪换为打雷，第16位仍为暴风雪
+D257-2,d250-3,原始盖欧卡,11,Double Edge,Double-Edge,Normal,Champion,m490-R5,舍身冲撞,按新版更新招式拼写，保留原关联
+D257-2,d250-3,原始盖欧卡,21,Blizzard,Thunder,Electric,Champion,m454-L3,打雷,暴风雪换为打雷，第16位仍为暴风雪
+D257-3,d250-4,固拉多,20,Rock Smash,Rock Smash,Fight,Master,m462-R2,碎岩,碎岩改为格斗属性，移除旧属性覆盖
+D257-3,d250-4,固拉多,25,Rock Climb,Rock Climb,Normal,Master,m499-R3,攀岩,攀岩改为一般属性，移除旧属性覆盖
+D257-4,d251-1,原始固拉多,20,Rock Smash,Rock Smash,Fight,Champion,m462-R2,碎岩,碎岩改为格斗属性，移除旧属性覆盖
+D257-4,d251-1,原始固拉多,25,Rock Climb,Rock Climb,Normal,Champion,m499-R3,攀岩,攀岩改为一般属性，移除旧属性覆盖
+D260-2,d253-3,土台龟,23,Heavy Slam,Frenzy Plant,Grass,Ace,m476-R1,疯狂植物,由第25位调到第23位，恢复草属性
+D260-2,d253-3,土台龟,25,Frenzy Plant,Heavy Slam,Steel,Ace,m521-R1,重磅冲撞,由第23位调到第25位，恢复钢属性
+D263-1,d256-1,大牙狸,20,Mud Slap,Mud-Slap,Ground,Ace,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D263-3,d256-3,圆法师,8,Mud Slap,Mud-Slap,Ground,Advanced,m482-R3,掷泥,按新版更新招式拼写，保留原关联

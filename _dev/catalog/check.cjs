@@ -48,7 +48,10 @@ async function check(browser, mobile) {
     await page.locator('.type-tooltip.visible').waitFor({state:'hidden'});
     await page.locator('summary').first().click();
     await test('td .cat-symbol', /入门级/);
-    await query('440');
+    await query('d657-45');
+    assert.equal(await page.locator('[data-entry="d657-45"]').count(), 1);
+    assert.match(decodeURI(await page.locator('article a').first().getAttribute('href')), /新版\/08b-pokedex-138-447.pdf#page=297$/);
+    await query('456');
     await test('[data-entry="m440-L3"] .cat-band .cat-symbol', /物理招式/);
     await test('[data-entry="m440-L3"] [aria-label="远程招式"]', /远程招式/);
     if (!mobile) {
@@ -64,6 +67,13 @@ async function check(browser, mobile) {
         await tip.waitFor({state:'hidden'});
     }
     await page.click('#theme');
+    await query('m508-L1');
+    await test('.cat-icons [aria-label="剧毒5"]', /掷5枚概率骰.*剧毒/);
+    assert.match(await page.locator('#list .meta a').first().getAttribute('href'), /09b-moves-456-543.pdf#page=69$/);
+    await query('m529-L1');
+    assert.match(await page.innerText('#list'), /行动掷骰/);
+    assert.match(await page.locator('#list .meta a').first().getAttribute('href'), /09c-tables-544-548.pdf#page=2$/);
+    await test('.cat-icons [aria-label="反应↑1"]', /命中掷骰或伤害掷骰/);
     await query('a536-4');
     await test('.cat-band .cat-symbol', /专属特性/);
     await test('.cat-icons [aria-label="下雨"]', /天气仍会持续/);
@@ -74,7 +84,13 @@ async function check(browser, mobile) {
     await query('m464-R5');
     await test('.cat-icons [aria-label="灼伤2级，3枚概率骰"]', /掷3枚概率骰/);
     await query('a564-5');
-    await test('.cat-icons [aria-label="伤害骰+1"]', /额外增加1颗骰子/);
+    await test('.cat-icons [aria-label="伤害骰+2"]', /额外增加2颗骰子/);
+    await query('a657-7');
+    assert.match(await page.innerText('#list'), /特级.+Premium Grade/);
+    assert.match(await page.locator('#list .meta a').first().getAttribute('href'), /10b-abilities-552-596.pdf#page=27$/);
+    await test('.cat-icons [aria-label="特攻↑2"]', /特攻永久提高2点/);
+    await query('a551-6');
+    await test('.cat-icons [aria-label="意志+1"]', /意志值永久提高1点/);
     await query('a552-3');
     await test('.cat-icons [aria-label="掷2颗伤害骰"]', /掷2颗无属性伤害骰/);
     await query('a538-2');

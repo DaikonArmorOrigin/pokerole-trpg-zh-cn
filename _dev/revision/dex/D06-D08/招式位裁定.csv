@@ -1,0 +1,37 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D189-1,d183-3,超梦,21,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D189-2,d183-4,超级超梦Ｙ,21,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D189-3,d184-1,超级超梦Ｘ,21,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D192-1,d186-2,小锯鳄,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,更新原书拼写
+D192-2,d186-3,蓝鳄,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,更新原书拼写
+D192-3,d186-4,大力鳄,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,更新原书拼写
+D194-3,d188-3,圆丝蛛,20,Electro Web,Electroweb,Electric,Ace,m452-R4,电网,更新原书拼写
+D198-3,d192-3,美丽花,2,Growth,Growth,Normal,Starter,m493-L5,生长,生长补入门级球标
+D199-2,d193-2,树才怪,21,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D205-1,d199-1,土龙弟弟,4,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,更新原书拼写
+D205-2,d199-2,天蝎,7,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,更新原书拼写
+D205-3,d199-3,大钢蛇,27,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D205-4,d199-4,超级大钢蛇,27,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D206-3,d200-3,千针鱼,17,Accupressure,Acupressure,Normal,Advanced,m487-L5,点穴,更新原书拼写
+D206-3,d200-3,千针鱼,24,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D206-4,d200-4,千针鱼（洗翠的样子）,17,Accupressure,Acupressure,Normal,Advanced,m487-L5,点穴,更新原书拼写
+D206-4,d200-4,千针鱼（洗翠的样子）,22,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D207-1,d201-1,巨钳螳螂,12,Double Team,Baton Pass,Normal,Advanced,m487-R5,接棒,由影子分身改为接棒，第8位不变
+D207-2,d201-2,超级巨钳螳螂,12,Double Team,Baton Pass,Normal,Advanced,m487-R5,接棒,由影子分身改为接棒，第8位不变
+D208-3,d202-3,狃拉（洗翠的样子）,3,Taunt,Taunt,Dark,Starter,m447-R2,挑衅,挑衅由新手级改为入门级
+D208-3,d202-3,狃拉（洗翠的样子）,5,Rock Smash,Rock Smash,Fight,Rookie,m462-R2,碎岩,碎岩由正式级改为新手级
+D209-3,d203-3,熔岩蜗牛,20,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,更新原书拼写
+D209-4,d203-4,小山猪,5,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,更新原书拼写
+D209-4,d203-4,小山猪,16,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,更新原书拼写
+D210-1,d204-1,长毛猪,5,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,更新原书拼写
+D210-1,d204-1,长毛猪,18,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,更新原书拼写
+D211-2,d205-2,信使鸟,7,Freeze Dry,Freeze-Dry,Ice,Standard,m484-R3,冷冻干燥,更新原书拼写
+D211-3,d205-3,巨翅飞鱼,16,Air Slah,Air Slash,Flying,Expert,m469-R2,空气之刃,更新原书拼写
+D216-3,d210-2,炎帝,11,Extrasensory,Extraensory,Psychic,Ace,m511-L4,神通力,新版误拼，保留神通力关联
+D216-3,d210-2,炎帝,16,Substitute,Rock Smash,Fight,Ace,m462-R2,碎岩,与第18位对调，现为碎岩
+D216-3,d210-2,炎帝,17,Will-o-Wisp,Will-O-Wisp,Fire,Ace,m468-R4,磷火,更新原书拼写
+D216-3,d210-2,炎帝,18,Rock Smash,Substitute,Normal,Ace,m502-R5,替身,与第16位对调，现为替身
+D216-4,d210-3,水君,11,Extrasensory,Extraensory,Psychic,Ace,m511-L4,神通力,新版误拼，保留神通力关联
+D216-4,d210-3,水君,14,Blizzard,Blizard,Ice,Ace,m484-R1,暴风雪,新版误拼，保留暴风雪关联
+D216-4,d210-3,水君,16,Substitute,Ominous Wind,Ghost,Ace,m473-R3,奇异之风,与第18位对调，现为奇异之风
+D216-4,d210-3,水君,18,Ominous Wind,Substitute,Normal,Ace,m502-R5,替身,与第16位对调，现为替身

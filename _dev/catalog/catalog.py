@@ -13,7 +13,7 @@ BASE = 'id page slot title_en '
 FIELDS = {
     'pokedex': BASE + 'species_id form_id region_en type1 type2 base_hp rank ability_en ability_ids '
                'status name_zh classification height weight strength dexterity vitality special insight '
-               'stage evolution_time evolution_ids description image note initial',
+               'stage evolution_time evolution_ids description image note initial legend_rank special_icon',
     'moves': BASE + 'official_id group_en category power status name_zh accuracy damage target effect description icons note',
     'abilities': BASE + 'official_id banner status name_zh description effect icons summary note',
     'sections': BASE + 'kind group_en move_ids columns row_count status name_zh body strong weak immune '
@@ -27,10 +27,13 @@ RANKS = dict(zip('Starter Rookie Standard Advanced Expert Ace Master Champion'.s
 STATS = dict(strength='力量', dexterity='敏捷', vitality='耐力', special='特攻', insight='洞察')
 CATEGORIES = dict(Physical='物理', Special='特殊', Support='变化')
 CHAPTERS = {
-    '08-pokedex': (134, 432, '3.0图鉴（134-432）.pdf'),
-    '09-moves': (440, 532, '3.0招式列表与杂项（440-532）.pdf'),
-    '10-abilities': (536, 579, '3.0特性列表（536-579）.pdf'),
+    '08-pokedex': (138, 447, '_reference/版本核对/output/pdf/新版/08b-pokedex-138-447.pdf'),
+    '09-moves': (456, 548, '_reference/版本核对/output/pdf/新版/09b-moves-456-543.pdf'),
+    '10-abilities': (552, 596, '_reference/版本核对/output/pdf/新版/10b-abilities-552-596.pdf'),
 }
+LEGENDS = {'英雄级': 'hero', '守护者级': 'guardian', '半神级': 'demigod', '神明级': 'god',
+           '初生级': 'firstborn', '原初存在': 'original'}
+BLANK_DEX_ABILITIES = {'d657-36': '10526', 'd657-41': '10544'}
 READY = '已校对'
 DEX_REQUIRED = 'name_zh species_id classification height weight ability_ids stage evolution_ids description initial ' + ' '.join(STATS)
 
@@ -80,7 +83,7 @@ LABEL_BADGES = {'变更属性', '追加属性', '变更特性', '特性无效', 
                 '效果绝佳', '高威力', '持有物', '免疫替换', '满血', '不扣命中', '必定要害'}
 BADGE_PATTERN = re.compile(
     r'(?:自身|己方|敌方)?(?:力量|敏捷|耐力|特攻|洞察|物防|特防|能力)[↑↓][1-9]\d?'
-    r'|(?:命中|反应)[↑↓][1-9]\d?|反应[↑↓]×'
+    r'|(?:命中|反应)[↑↓][1-9]\d?|反应[↑↓]×|意志\+1'
     r'|(?:混乱|中毒|畏缩|麻痹|着迷|睡眠|冰冻|剧毒|灼伤)(?:[1-9]\d?|✓|×)'
     r'|灼伤[123]级(?:[1-9]|✓|×)|(?:异常|治愈|禁用)(?:✓|×)|异常3|威力0|减伤[1-3]|随机↑1|意志↓[3½]'
     r'|掷伤害骰[1-9]|伤害(?:0|X|\+[12])|要害(?:×|\+1)|禁用3'
@@ -142,7 +145,21 @@ class Catalog:
             for row in self.tables[table]:
                 key = row['id']
                 required(row, 'id page slot title_en status')
-                require(key == f"{prefix}{row['page']}-{row['slot']}", key, '编号与页码或卡位不符')
+                require(key not in self.cards, key, '编号重复')
+                # 657 页版重新排版，原 ID 继续供图鉴和书签引用。
+                if table == 'pokedex':
+                    require(key.startswith('d'), key, '图鉴编号无效')
+                elif table == 'abilities':
+                    require(key.startswith('a'), key, '特性编号无效')
+                elif table == 'moves':
+                    require(key.startswith('m'), key, '招式编号无效')
+                elif table == 'sections' and key != 's579-5':
+                    require(key == f"s{int(row['page']) - 16}-{row['slot']}", key, '招式小节位置错误')
+                elif key == 's579-5':
+                    require(table == 'sections' and (row['page'], row['slot']) == ('596', '6')
+                            and row['kind'] == 'closing', key, '特性结语位置错误')
+                else:
+                    require(key == f"{prefix}{row['page']}-{row['slot']}", key, '编号与页码或卡位不符')
                 pos = (int(row['page']), row['slot'])
                 require(pos not in slots, key, '卡位重复')
                 slots.add(pos)
@@ -204,9 +221,23 @@ class Catalog:
             require(stem in self.icons, key, f'{stem} 缺少图标说明')
 
     def check_layout(self):
-        # 开篇通常占上下两个招式卡位。第 468、480、506 页各留一处空白。
+        # 旧卡号保持不变。新版属性导言和空格整体后移 16 页，部分招式另有重排。
         expected = {f'd{p}-{i}' for p in range(134, 433) for i in range(1, 3 if p == 432 else 5)}
+        old_dex = sorted(expected)
+        new_dex = [f'd657-{i}' for i in range(1, 47)]
+        expected.update(new_dex)
+        dex = self.tables['pokedex']
+        positions = [(str(p), str(i)) for p in range(138, 448) for i in range(1, 5)]
+        require([(r['page'], r['slot']) for r in dex] == positions, 'pokedex', '新版图鉴卡位不完整或顺序错误')
+        require([r['id'] for r in dex if r['id'].startswith('d657-')] == new_dex,
+                'pokedex', '新增图鉴卡号顺序错误')
+        require([r['id'] for r in dex if not r['id'].startswith('d657-')] == old_dex,
+                'pokedex', '原图鉴卡号顺序错误')
         expected.update(f'a{p}-{i}' for p in range(536, 580) for i in range(1, 5 if p == 579 else 8))
+        expected.update(f'a657-{i}' for i in range(1, 9))
+        positions = [(str(p), str(i)) for p in range(552, 597) for i in range(1, 6 if p == 596 else 8)]
+        require([(r['page'], r['slot']) for r in self.tables['abilities']] == positions,
+                'abilities', '新版特性卡位不完整或顺序错误')
         moves = {f'm{p}-{c}{i}' for p in range(440, 529) for c in 'LR' for i in range(1, 6)}
         moves.update(f'm529-L{i}' for i in range(1, 5))
         moves.difference_update({'m468-R5', 'm480-R5', 'm506-L5'})
@@ -222,7 +253,10 @@ class Catalog:
                 expected.add(key)
         require(len(groups) == 19 and set(groups) == {*self.types, 'Typeless'}, 'sections', '属性导言不完整')
         expected.update(moves)
-        expected.update('s432-3 s529-L5 s529-R1 s529-R2 s530-L1 s530-L3 s530-L4 s530-R3 '
+        positions = sorted((str(int(k[1:4]) + 16), k[5:]) for k in moves)
+        require([(r['page'], r['slot']) for r in self.tables['moves']] == positions,
+                'moves', '新版招式卡位不完整或顺序错误')
+        expected.update('s529-L5 s529-R1 s529-R2 s530-L1 s530-L3 s530-L4 s530-R3 '
                         's531-L1 s531-L3 s531-R2 s532-L1 s532-L4 s532-R1 s532-R3 s579-5'.split())
         diff = expected.symmetric_difference(self.cards)
         require(not diff, '3.0', f'缺失或多出的原书卡位 {sorted(diff)[:10]}')
@@ -265,7 +299,15 @@ class Catalog:
                     m = re.fullmatch(r'(\d+)/(\d+)', r[k])
                     require(m and int(m[1]) <= int(m[2]), key, f'{k} 应为初值/上限')
             if ready:
-                required(r, DEX_REQUIRED)
+                require(not r['legend_rank'] or r['legend_rank'] in LEGENDS, key, '传说等级无效')
+                require(r['special_icon'] == ('问号图标' if key == 'd251-3' else '') and
+                        not (r['special_icon'] and r['legend_rank']), key, '特殊图标有误')
+                if key in BLANK_DEX_ABILITIES:
+                    require(r['form_id'] == BLANK_DEX_ABILITIES[key] and not r['ability_ids'] and
+                            not r['ability_en'], key, '该形态原书特性栏留白')
+                    required(r, DEX_REQUIRED.replace('ability_ids ', ''))
+                else:
+                    required(r, DEX_REQUIRED)
                 require(self.children[key], key, '尚未填写招式表')
         elif key.startswith('m'):
             required(r, 'category power')

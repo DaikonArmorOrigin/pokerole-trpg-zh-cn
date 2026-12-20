@@ -57,7 +57,7 @@ window.Book.wild = (() => {
         while (choices.length && moves.length < 洞察 + 3) {
             moves.push(choices.splice(Math.floor(Math.random() * choices.length), 1)[0]);
         }
-        return { id: card.id, rank, defense, nature: pick(natures), ability: pick(card.abilities).name,
+        return { id: card.id, rank, defense, nature: pick(natures), ability: pick(card.abilities)?.name || '原书未注明',
             combat, base, traits, trained, moves, unspent, firstRank, capture: capture[rank] };
     }
     // 只保留本次阅读的遭遇数据，切到招式或特性再返回时不重新掷骰。
@@ -148,11 +148,11 @@ window.Book.wild = (() => {
         const pool = [...new Map(eligible.map(m => [m.name, m])).values()];
         function updateChoices() {
             const ability = $('.wild-ability', item);
-            ability.replaceChildren($('b', ability), ' ', reference(card.abilities.find(a => a.name === mon.ability)));
+            ability.replaceChildren($('b', ability), ' ', reference(card.abilities.find(a => a.name === mon.ability) || {name: mon.ability}));
             const moves = $('.wild-moves', item);
             moves.replaceChildren($('b', moves));
             edit.replaceChildren();
-            choice('特性', card.abilities, mon.ability, name => mon.ability = name);
+            if (card.abilities.length) choice('特性', card.abilities, mon.ability, name => mon.ability = name);
             mon.moves.forEach((name, i) => {
                 const move = pool.find(m => m.name === name);
                 const entry = document.createElement('span');

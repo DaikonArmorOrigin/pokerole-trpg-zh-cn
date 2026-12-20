@@ -23,9 +23,9 @@ window.Book.initMoveQuery = function (root, rebuild) {
             <label>招式名称<input type="search" name="keyword" placeholder="中文名或英文名"></label>
             <label>类别<select name="category"><option value="">不限</option><option value="Physical">物理</option><option value="Special">特殊</option><option value="Support">变化</option></select></label>
             <label>威力<select name="power"><option value="">不限</option></select></label>
-            <div>命中判定<div class="mq-roll">
-                <select name="stat" aria-label="命中判定的能力"><option value="">任意能力</option></select> +
-                <select name="skill" aria-label="命中判定的技能"><option value="">任意技能</option></select>
+            <div>命中或行动掷骰<div class="mq-roll">
+                <select name="stat" aria-label="命中或行动掷骰的能力"><option value="">任意能力</option></select> +
+                <select name="skill" aria-label="命中或行动掷骰的技能"><option value="">任意技能</option></select>
             </div></div>
         </div>
         <div class="mq-targets"></div>

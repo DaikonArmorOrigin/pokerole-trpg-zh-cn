@@ -1,0 +1,105 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D298-1,d289-3,冷水猴,5,Water Gun,Water Gun,Agua,Standard,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-1,d289-3,冷水猴,7,Water Sport,Water Sport,Agua,Standard,m527-R3,玩水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-1,d289-3,冷水猴,9,Scald,Scald,Agua,Standard,m526-L5,热水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-1,d289-3,冷水猴,13,Water Pledge,Water Pledge,Agua,Advanced,m527-L5,水之誓约,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-1,d289-3,冷水猴,17,Brine,Brine,Agua,Expert,m524-L5,盐水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-1,d289-3,冷水猴,19,Aqua Tail,Aqua Tail,Agua,Ace,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,5,Water Gun,Water Gun,Agua,Standard,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,7,Water Sport,Water Sport,Agua,Standard,m527-R3,玩水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,11,Scald,Scald,Agua,Advanced,m526-L5,热水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,15,Water Pledge,Water Pledge,Agua,Advanced,m527-L5,水之誓约,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,19,Brine,Brine,Agua,Expert,m524-L5,盐水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,20,Aqua Ring,Aqua Ring,Agua,Expert,m524-L1,水流环,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D298-2,d289-4,冷水猿,21,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D300-2,d291-4,石丸子,6,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D300-3,d292-1,地幔岩,6,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D300-4,d292-2,庞岩怪,6,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D301-3,d293-1,螺钉地鼠,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D301-3,d293-1,螺钉地鼠,8,Sandstorm,Sandstorm,Ground,Standard,m519-L4,沙暴,图鉴由 Rock 改印 Ground，仅本卡覆盖为地面，沙暴招式卡仍为岩石
+D301-4,d293-2,龙头地鼠,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D301-4,d293-2,龙头地鼠,8,Sandstorm,Sandstorm,Ground,Standard,m519-L4,沙暴,图鉴由 Rock 改印 Ground，仅本卡覆盖为地面，沙暴招式卡仍为岩石
+D302-2,d293-3,差不多娃娃,8,Life Dew,Life Dew,Agua,Standard,m525-R3,生命水滴,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D302-3,d293-4,超级差不多娃娃,8,Life Dew,Life Dew,Agua,Standard,m525-R3,生命水滴,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,5,Bubble,Bubble,Agua,Rookie,m524-R1,泡沫,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,8,Bubble Beam,Bubble Beam,Agua,Standard,m524-R2,泡沫光线,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,11,Aqua Ring,Aqua Ring,Agua,Advanced,m524-L1,水流环,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,13,Muddy Water,Muddy Water,Agua,Advanced,m525-R5,浊流,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,14,Rain Dance,Rain Dance,Agua,Advanced,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-3,d294-4,圆蝌蚪,15,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,5,Bubble,Bubble,Agua,Standard,m524-R1,泡沫,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,8,Bubble Beam,Bubble Beam,Agua,Standard,m524-R2,泡沫光线,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,11,Aqua Ring,Aqua Ring,Agua,Advanced,m524-L1,水流环,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,13,Muddy Water,Muddy Water,Agua,Expert,m525-R5,浊流,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,14,Rain Dance,Rain Dance,Agua,Expert,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D303-4,d295-1,蓝蟾蜍,15,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,5,Bubble,Bubble,Agua,Standard,m524-R1,泡沫,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,10,Bubble Beam,Bubble Beam,Agua,Advanced,m524-R2,泡沫光线,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,15,Aqua Ring,Aqua Ring,Agua,Expert,m524-L1,水流环,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,17,Muddy Water,Muddy Water,Agua,Expert,m525-R5,浊流,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,18,Rain Dance,Rain Dance,Agua,Expert,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,20,Scald,Scald,Agua,Expert,m526-L5,热水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D304-1,d295-2,蟾蜍王,21,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D306-1,d297-2,蜈蚣王,24,Aqua Tail,Aqua Tail,Agua,Ace,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D307-4,d298-4,野蛮鲈鱼,1,Water Gun,Water Gun,Agua,Starter,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D307-4,d298-4,野蛮鲈鱼,6,Aqua Jet,Aqua Jet,Agua,Standard,m523-R5,水流喷射,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D307-4,d298-4,野蛮鲈鱼,9,Soak,Soak,Agua,Standard,m526-R2,浸水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D307-4,d298-4,野蛮鲈鱼,13,Aqua Tail,Aqua Tail,Agua,Advanced,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D307-4,d298-4,野蛮鲈鱼,20,Wave Crash,Wave Crash,Agua,Ace,m528-L1,波动冲,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,1,Water Gun,Water Gun,Agua,Starter,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,6,Aqua Jet,Aqua Jet,Agua,Standard,m523-R5,水流喷射,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,9,Soak,Soak,Agua,Standard,m526-R2,浸水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,13,Dive,Dive,Agua,Advanced,m525-L1,潜水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,16,Wave Crash,Wave Crash,Agua,Expert,m528-L1,波动冲,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-1,d299-1,野蛮鲈鱼（白条纹的样子）,20,Flip Turn,Flip Turn,Agua,Ace,m525-L3,快速折返,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-2,d299-2,黑眼鳄,10,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D308-2,d299-2,黑眼鳄,22,Aqua Tail,Aqua Tail,Agua,Ace,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D308-3,d299-3,混混鳄,10,Mud Slap,Mud-Slap,Ground,Advanced,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D308-4,d299-4,流氓鳄,10,Mud Slap,Mud-Slap,Ground,Advanced,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D309-2,d300-2,火红不倒翁（伽勒尔的样子）,20,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D309-4,d300-4,达摩狒狒（达摩模式）,16,Thash,Thrash,Normal,Advanced,m504-R4,大闹一番,按新版更新英文拼写，招式引用和等级不变
+D310-1,d301-1,达摩狒狒（伽勒尔的样子）,22,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D310-2,d301-2,达摩狒狒（伽勒尔的样子／达摩模式）,22,Freeze Dry,Freeze-Dry,Ice,Ace,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D310-3,d301-3,沙铃仙人掌,21,Rain Dance,Rain Dance,Agua,Ace,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D310-4,d301-4,石居蟹,3,Withdraw,Withdraw,Agua,Rookie,m528-L3,缩入壳中,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D311-1,d302-1,岩殿居蟹,3,Withdraw,Withdraw,Agua,Rookie,m528-L3,缩入壳中,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D312-2,d303-1,哭哭面具,6,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D312-4,d303-3,迭失棺,6,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D313-1,d303-4,原盖海龟,1,Water Gun,Water Gun,Agua,Starter,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,2,Withdraw,Withdraw,Agua,Starter,m528-L3,缩入壳中,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,5,Aqua Jet,Aqua Jet,Agua,Standard,m523-R5,水流喷射,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,11,Brine,Brine,Agua,Advanced,m524-L5,盐水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,16,Aqua Tail,Aqua Tail,Agua,Advanced,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,17,Rain Dance,Rain Dance,Agua,Advanced,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,18,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-1,d303-4,原盖海龟,22,Whirlpool,Whirlpool,Agua,Ace,m528-L2,潮旋,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,1,Water Gun,Water Gun,Agua,Starter,m527-L4,水枪,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,2,Withdraw,Withdraw,Agua,Starter,m528-L3,缩入壳中,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,5,Aqua Jet,Aqua Jet,Agua,Standard,m523-R5,水流喷射,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,11,Brine,Brine,Agua,Advanced,m524-L5,盐水,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,16,Aqua Tail,Aqua Tail,Agua,Expert,m524-L3,水流尾,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,17,Rain Dance,Rain Dance,Agua,Expert,m526-L3,求雨,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,18,Hydro Pump,Hydro Pump,Agua,Expert,m525-L5,水炮,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-2,d304-1,肋骨海龟,19,Liquidation,Liquidation,Agua,Expert,m525-R4,水流裂破,原印 Agua，蓝底与招式卡均为水属性，保留 Water，不设覆盖
+D313-4,d304-3,始祖大鸟,20,Double Wingbeat,Dual Wingbeat,Flying,Expert,m470-R1,双翼,按新版更新英文拼写，招式引用和等级不变
+D314-4,d305-3,索罗亚（洗翠的样子）,19,Will-o-Wisp,Will-O-Wisp,Fire,Ace,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D318-3,d309-2,双倍多多冰,7,Freeze Dry,Freeze-Dry,Ice,Standard,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D321-4,d312-3,种子铁球,9,Self-Destruct,Self Destruct,Normal,Standard,m500-L5,玉石俱碎,按新版更新英文拼写，招式引用和等级不变
+D322-1,d312-4,坚果哑铃,11,Self-Destruct,Self Destruct,Normal,Advanced,m500-L5,玉石俱碎,按新版更新英文拼写，招式引用和等级不变
+D322-2,d313-1,齿轮儿,2,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D322-3,d313-2,齿轮组,2,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D322-4,d313-3,齿轮怪,2,Vice Grip,Vise Grip,Normal,Starter,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D324-3,d315-1,烛光灵,8,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D324-4,d315-2,灯火幽灵,8,Will-o-Wisp,Will-O-Wisp,Fire,Standard,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D325-1,d315-3,水晶灯火灵,10,Will-o-Wisp,Will-O-Wisp,Fire,Advanced,m468-R4,磷火,按新版更新英文拼写，招式引用和等级不变
+D326-4,d317-1,几何雪花,14,Freeze Dry,Freeze-Dry,Ice,Advanced,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D327-3,d317-4,泥巴鱼,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D327-4,d318-1,泥巴鱼（伽勒尔的样子）,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D328-4,d319-1,泥偶小人,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D329-1,d319-2,泥偶巨人,1,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新英文拼写，招式引用和等级不变
+D330-1,d320-1,爆炸头水牛,17,Mega Horn,Megahorn,Bug,Expert,m441-L4,超级角击,按新版更新英文拼写，招式引用和等级不变
+D331-4,d321-4,铁蚁,3,Vice Grip,Vise Grip,Normal,Rookie,m505-R2,夹住,按新版更新英文拼写，招式引用和等级不变
+D336-1,d326-1,酋雷姆,5,Freeze Dry,Freeze-Dry,Ice,Master,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D336-2,d326-2,暗黑酋雷姆,5,Freeze Dry,Freeze-Dry,Ice,Master,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D336-3,d326-3,焰白酋雷姆,5,Freeze Dry,Freeze-Dry,Ice,Master,m484-R3,冷冻干燥,按新版更新英文拼写，招式引用和等级不变
+D337-4,d327-4,盖诺赛克特,21,Self-Destruct,Self Destruct,Normal,Ace,m500-L5,玉石俱碎,按新版更新英文拼写，招式引用和等级不变

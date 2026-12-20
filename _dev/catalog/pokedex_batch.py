@@ -7,12 +7,12 @@ from build import sample_preview
 from catalog import Catalog, DEX_REQUIRED, FIELDS, HERE, READY, STATS, parts, read_csv, require, required
 
 DRAFTS = HERE.parent / 'tmp' / 'translation' / 'pokedex'
-LOCKED = ('id', 'page', 'slot', 'title_en', 'region_en', 'species_id', 'ability_en')
+LOCKED = ('id', 'page', 'slot', 'title_en', 'region_en', 'species_id', 'ability_en', 'legend_rank', 'special_icon')
 VERIFY = ('type1', 'type2', 'base_hp', 'rank', 'ability_ids', 'height', 'weight', *STATS)
 
 
 def batch(db, first, last):
-    require(134 <= first <= last <= 432, '页码', '范围应在原书 134–432 页内')
+    require(138 <= first <= last <= 447, '页码', '范围应在原书 138–447 页内')
     dex = [r for r in db.tables['pokedex'] if first <= int(r['page']) <= last]
     return {'pokedex': dex, 'learnset': [m for r in dex for m in db.children[r['id']]]}
 

@@ -17,6 +17,7 @@
             const [number, region] = $('.cat-band strong', el).textContent.split(' ');
             const scores = $$('.cat-stats b', el).map(b => b.textContent.split('/').map(Number));
             const rank = wild.ranks.indexOf($('.cat-band .cat-symbol', el).textContent);
+            const legend = $('[data-legend]', el)?.dataset.legend || '';
             const abilities = $$('.cat-profile a[href*="10-abilities"]', el).map(link);
             const ids = $('[data-learnset]', el).dataset.learnset.split(' ');
             const learnset = [];
@@ -28,14 +29,14 @@
             const abilityNames = abilities.map(a => a.name).join(' ');
             const moveNames = $('details span[hidden]', el).textContent;
             return {
-                id: heading.id, label: number + ' ' + title, number, region, rank, scores, abilities, learnset,
+                id: heading.id, label: number + ' ' + title, number, region, rank, legend, scores, abilities, learnset,
                 image: $('.cat-profile img', el).getAttribute('src'),
                 hp: Number($('.cat-band b', el).textContent.match(/\d+/)[0]),
                 types: $$('.cat-band .zh', el).map(t => t.textContent),
                 initial: !!$('[aria-label="最初的伙伴"]', el),
                 stage: $$('.cat-profile dt', el).find(dt => dt.textContent === '进化阶段').nextElementSibling.textContent,
                 rarity: wild.rarity(scores, rank),
-                keywords: normalize([title, $('[lang=en]', el).textContent, abilityNames, moveNames].join(' ')),
+                keywords: normalize([title, $('[lang=en]', el).textContent, abilityNames, moveNames, legend].join(' ')),
                 abilityNames: abilities.map(a => normalize(a.name)), moveNames: learnset.map(m => normalize(m.name))
             };
         });
@@ -52,6 +53,7 @@
                 <label>查找宝可梦<input name="keyword" aria-label="查找宝可梦" type="search" placeholder="编号、中英文名、特性或招式"></label>
                 <label>图鉴地区<select name="region"><option value="">不限</option></select></label>
                 <label>建议等级<select name="rank"><option value="">不限</option></select></label>
+                <label>传说等级<select name="legend"><option value="">不限</option></select></label>
                 <label>进化阶段<select name="stage"><option value="">不限</option></select></label>
             </div>
             <div class="move-filter">
@@ -75,6 +77,7 @@
         }
         options(fields.region, cards.map(c => c.region));
         options(fields.rank, wild.ranks);
+        options(fields.legend, ['英雄级', '守护者级', '半神级', '神明级', '初生级', '原初存在']);
         options(fields.stage, cards.map(c => c.stage));
         function suggestions(list, names) {
             options(list, names);
@@ -107,15 +110,15 @@
         function apply() {
             state.filters = Object.fromEntries(new FormData(form));
             state.initial = fields.initial.checked;
-            const {keyword, region, stage, rank, ability, move, count, mode} = state.filters;
+            const {keyword, region, stage, rank, legend, ability, move, count, mode} = state.filters;
             const words = terms(keyword), abilities = terms(ability), moves = terms(move);
             const types = state.types = [...selected];
             for (const button of group.children) button.setAttribute('aria-pressed', selected.has(button.value));
-            const active = !!(words.length || region || stage || rank || abilities.length || moves.length ||
+            const active = !!(words.length || region || stage || rank || legend || abilities.length || moves.length ||
                 count || types.length || state.initial);
             const matches = cards.filter(c =>
                 (!region || region === c.region) && (!stage || stage === c.stage) &&
-                (!rank || rank === wild.ranks[c.rank]) && (!state.initial || c.initial) &&
+                (!legend || legend === c.legend) && (!rank || rank === wild.ranks[c.rank]) && (!state.initial || c.initial) &&
                 (!count || c.types.length === Number(count)) &&
                 (!types.length || (mode === 'all' ? types.every(t => c.types.includes(t)) : types.some(t => c.types.includes(t)))) &&
                 words.every(t => /^#?\d+$/.test(t) ? c.number === '#' + t.replace('#', '').padStart(3, '0') : c.keywords.includes(t)) &&

@@ -45,7 +45,7 @@
 | <poke-icon class="mv bite"></poke-icon> | 啃咬类招式 | 受强壮之颚加成 |
 | <poke-icon class="mv cutter"></poke-icon> | 切斩类招式 | 受锋锐加成 |
 | <poke-icon class="mv fist"></poke-icon> | 拳击类招式 | 受铁拳加成 |
-| <poke-icon class="mv projectile"></poke-icon> | 球弹类招式 | 会被防弹挡下 |
+| <poke-icon class="mv projectile"></poke-icon> | 球弹类招式 | 「防弹」使所受伤害减少1点 |
 | <poke-icon class="mv wind"></poke-icon> | 风类招式 | 强化风力发电特性的持有者 |
 | <poke-icon class="mv sound"></poke-icon> | 声音类招式 | 绕过替身、力场护盾与掩护 |
 | <poke-icon class="mv shield"></poke-icon> | 保护类招式 | 把伤害降到零；连续用会叠「降低2命中」 |
@@ -56,7 +56,7 @@
 | <poke-icon class="mv out-of-range"></poke-icon> | 超出攻击范围 | 离开主战场，多数招式够不到 |
 | <poke-icon class="mv crit"></poke-icon> | 容易击中要害的招式 | 比要求多2个成功就击中要害（普通要3个） |
 | <poke-icon class="mv lethal"></poke-icon> | 致命伤害 | 只有开可选规则、且下了「无慈悲」指令才生效 |
-| <poke-icon class="mv powder"></poke-icon> | 粉末类招式 | 草属性与防尘特性免疫 |
+| <poke-icon class="mv powder"></poke-icon> | 粉末类招式 | 草属性免疫招式，「防尘」免疫追加效果 |
 | <poke-icon class="mv rampage"></poke-icon> | 暴走状态 | 每轮最多连续使用3次，结束后陷入混乱 |
 | <poke-icon class="mv ranged"></poke-icon> | 远程招式 | 不产生物理接触，不触发接触类特性 |
 | <poke-icon class="mv recoil"></poke-icon> | 反作用力 | 使用者按成功数再吃一次无视防御的伤害 |

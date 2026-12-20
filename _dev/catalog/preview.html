@@ -86,7 +86,7 @@ function show() {
     const rows = entries.filter(r => r.id.startsWith($('kind').value) &&
         (!status || (status === '有备注' ? r.note : r.status === status)) &&
         terms.every(t => /^\d{3}$/.test(t) ? r.page === +t :
-            /^[dmas]\d{3}-[lr]?\d$/.test(t) ? r.id.toLowerCase() === t : r.search.includes(t)));
+            /^[dmas]\d{3}-[lr]?\d+$/.test(t) ? r.id.toLowerCase() === t : r.search.includes(t)));
     const last = Math.min(offset + perPage, rows.length);
     $('previous').disabled = $('bottomPrevious').disabled = !offset;
     $('next').disabled = $('bottomNext').disabled = last >= rows.length;

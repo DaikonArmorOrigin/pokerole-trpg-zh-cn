@@ -10,7 +10,7 @@ LOCKED = ('id', 'page', 'slot', 'title_en', 'official_id', 'banner')
 
 
 def batch(db, first, last):
-    require(536 <= first <= last <= 579, '页码', '范围应在原书 536–579 页内')
+    require(552 <= first <= last <= 596, '页码', '范围应在原书 552–596 页内')
     return [r for r in db.tables['abilities'] if first <= int(r['page']) <= last]
 
 
@@ -60,7 +60,7 @@ def main():
     try:
         db = Catalog()
         rows = batch(db, args.first, args.last)
-        folder = DRAFTS / f'{args.first}-{args.last}'
+        folder = DRAFTS / '657' / f'{args.first}-{args.last}'
         print(f'{len(rows)} 张卡，{rows[0]["id"]} 至 {rows[-1]["id"]}')
         if args.command == 'export':
             print(export(rows, folder))

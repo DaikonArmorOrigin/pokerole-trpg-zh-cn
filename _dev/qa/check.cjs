@@ -104,10 +104,24 @@ async function checkDexQuery(page) {
     await query.locator('[name=keyword]').fill('基格尔德 10%');
     await wild.locator('[name=level]').selectOption('');
     await generate.click();
-    assert.match(await first.innerText(), /最早可在大师级习得/);
+    assert.match(await first.innerText(), /精英级/);
+    assert(await first.locator('.wild-moves a').count());
     await wild.locator('[name=level]').selectOption('random');
     await generate.click();
     assert(await first.locator('.wild-moves a').count());
+    await query.locator('.mq-reset').click();
+    await query.locator('[name=legend]').selectOption('英雄级');
+    assert.equal(await results.count(), 45);
+    await query.locator('[name=keyword]').fill('基格尔德');
+    assert.equal(await results.count(), 1);
+    await query.locator('.mq-reset').click();
+    await wild.locator('[name=scope]').selectOption('all');
+    for (const name of ['超级基格尔德', '超级捷拉奥拉']) {
+        await query.locator('[name=keyword]').fill(name);
+        assert.equal(await results.count(), 1);
+        await generate.click();
+        assert.match(await first.locator('.wild-ability').innerText(), /原书未注明/);
+    }
     await wild.locator('.wild-clear').click();
     await wild.locator('[name=scope]').selectOption('normal');
     await wild.locator('[name=level]').selectOption('');
@@ -157,6 +171,19 @@ async function checkMoveQuery(page) {
     await page.waitForFunction(() => Math.abs(document.getElementById('祈愿').getBoundingClientRect().top - 84) < 3);
     await form.locator('.mq-reset').click();
     assert.equal((await results()).length, 853);
+    await form.locator('.mq-effects summary').click();
+    await toggle('反应↑');
+    await toggle('反应↓');
+    assert.deepEqual(await results(), ['突袭','迅雷','佯攻']);
+    await form.locator('.mq-reset').click();
+    await field('keyword').fill('刷刷茶炮');
+    await toggle('tgt-foe-all');
+    assert.deepEqual(await results(), ['刷刷茶炮']);
+    await form.locator('.mq-reset').click();
+    await field('keyword').fill('食梦');
+    await field('category').selectOption('Special');
+    assert.deepEqual(await results(), ['食梦']);
+    await form.locator('.mq-reset').click();
     assert.equal(await field('targetMode').inputValue(), 'any');
     assert.equal(await field('effectMode').inputValue(), 'all');
 }
@@ -410,7 +437,7 @@ async function checkReader(page, base) {
             assert.equal(await page.getAttribute('#navPrev', 'title'), '旅途必备物品');
             assert.equal(await page.getAttribute('#navNext', 'title'), '宝可梦招式');
             assert.equal(await page.locator('.intro-fields dt').count(), 12);
-            assert.equal(await page.locator('h3 + .cat-d').count(), 1194);
+            assert.equal(await page.locator('h3 + .cat-d').count(), 1240);
             assert.equal(await page.locator('.dex-regions a').count(), 11);
             assert.equal(await page.locator('.cat-d table').count(), 0);
             await checkDexQuery(page);
@@ -423,7 +450,7 @@ async function checkReader(page, base) {
             assert.match(await page.innerText('.dex-results'), /#151 梦幻/);
             await query.fill('');
             await page.check('.dex-lookup input[type=checkbox]');
-            assert.equal(await page.locator('.dex-results a').count(), 316);
+            assert.equal(await page.locator('.dex-results a').count(), 315);
             await query.fill('妙蛙种子');
             await page.locator('.dex-results a').click();
             const dex = page.locator('[data-entry="d134-1"]');
@@ -439,7 +466,7 @@ async function checkReader(page, base) {
                 return {count: ids.length / 3, valid: ids.every(i => !!cells[i]),
                     refs: [...document.querySelector('#dex-cells').content.querySelectorAll('a')].map(a => decodeURIComponent(a.hash.slice(2)))};
             });
-            assert.equal(moves.count, 25344);
+            assert.equal(moves.count, 26419);
             assert(moves.valid);
             for (const ref of moves.refs) assert(index.some(i => i.path + '?id=' + i.id === ref), ref);
             assert(refs.includes('10-abilities'));
@@ -477,6 +504,7 @@ async function checkReader(page, base) {
             assert(!await page.locator('#大晴天').isVisible());
             await page.locator('.move-filter .type-typeless').press('Enter');
             assert.equal(await page.locator('.cat-m:visible').count(), 9);
+            assert.equal(await page.locator('.cat-m:visible dt').filter({hasText:'行动掷骰'}).count(), 9);
             assert(await page.locator('#冲抵').isVisible());
             await page.locator('.move-filter button[value=""]').tap();
             assert.equal(await page.locator('.cat-m:not([hidden])').count(), 853);
@@ -498,14 +526,21 @@ async function checkReader(page, base) {
             assert.equal(await page.locator('.intro-fields dt').count(), 5);
             assert.equal(await page.locator('.intro-example .intro-icon').count(), 3);
             assert.match(await page.innerText('.intro-example'), /掷3颗概率骰/);
-            assert.match(await page.innerText('.markdown-section'), /657页版第550页/);
-            assert.equal(await page.locator('.cat-a').count(), 305);
-            assert.equal(await page.locator('.cat-a.cat-star').count(), 49);
+            assert.match(await page.innerText('.markdown-section'), /进化后的宝可梦仍可使用进化前的特性/);
+            assert.equal(await page.locator('.cat-a').count(), 313);
+            assert.equal(await page.locator('.cat-a.cat-star').count(), 51);
+            for (const key of ['a545-6', 'a548-6']) {
+                assert.equal(await page.locator(`.cat-star[data-entry="${key}"]`).count(), 1);
+            }
+            for (const [i, name] of ['波导防护','龙皮肤','鳗鳗高升','火焰鬃毛','超级日光','贯穿钻','特级','辣椒喷发'].entries()) {
+                assert.equal(await page.locator(`.ability-names a[href="#/10-abilities?id=${name}"]`).count(), 1);
+                assert.equal(await page.locator(`[data-entry="a657-${i+1}"]`).evaluate(c => c.previousElementSibling.id), name);
+            }
             assert.equal(await page.locator('.ability-letters a').count(), 24);
-            assert.equal(await page.locator('.ability-names a').count(), 305);
+            assert.equal(await page.locator('.ability-names a').count(), 313);
             assert.equal(await page.locator('.toc-list [data-target="气闸"]').count(), 0);
             assert.equal(await page.locator('.cat-a').evaluateAll(cards =>
-                new Set(cards.map(c => c.previousElementSibling.id)).size), 305);
+                new Set(cards.map(c => c.previousElementSibling.id)).size), 313);
             assert.equal(await page.locator('[data-entry="a565-7"] tbody tr').count(), 5);
             await page.locator('[data-entry="a548-4"] [aria-label="掷2颗伤害骰"]').tap();
             await page.waitForSelector('#catalog-icon-tip:not([hidden])');
@@ -516,7 +551,7 @@ async function checkReader(page, base) {
             const art = page.locator('.markdown-section img.book-art');
             // 特性简介只有静电示例卡和行内图标，没有独立大图。
             if (route !== '10-abilities') assert(await art.count() > 0, route + ' 正文缺图');
-            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '08-pokedex': 1197, '09-moves': 2, '11-game-master': 32};
+            const counts = {'05-catching': 12, '06-training': 19, '07-items': 9, '08-pokedex': 1243, '09-moves': 2, '11-game-master': 32};
             if (counts[route]) assert.equal(await art.count(), counts[route], route + ' 正文插图数量有误');
             const loaded = await art.evaluateAll(images => Promise.all(images.map(async img => {
                 const lazy = img.loading === 'lazy';
@@ -873,7 +908,7 @@ async function checkOffline(page, base) {
                 const y = card?.getBoundingClientRect().top;
                 return y > 60 && y < 220;
             });
-            assert.match(await page.innerText('[data-entry="m508-L1"]'), /掷5枚概率骰/);
+            assert.match(await page.innerText('[data-entry="m508-L1"]'), /掷5枚概率骰.*剧毒/);
             assert.equal(await page.getAttribute('.move-filter .type-poison', 'aria-pressed'), 'true');
             assert.equal(await page.inputValue('.move-query [name=keyword]'), '');
         }
@@ -885,7 +920,7 @@ async function checkOffline(page, base) {
                 const y = document.querySelector('[data-entry="a564-5"]')?.getBoundingClientRect().top;
                 return y > 60 && y < 220;
             });
-            assert.match(await page.innerText('[data-entry="a564-5"]'), /额外增加1颗骰子/);
+            assert.match(await page.innerText('[data-entry="a564-5"]'), /额外增加2颗骰子/);
         }
         await page.evaluate(() => Promise.all(Array.from(document.images, img => {
             img.loading = 'eager';

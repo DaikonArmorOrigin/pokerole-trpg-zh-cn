@@ -1,0 +1,21 @@
+﻿核查键,卡号,中文名,位置,旧印,新印,属性,等级,关联,译名,裁定
+D269-2,d262-2,无壳海兔,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D269-3,d262-3,海兔兽,3,Mud Slap,Mud-Slap,Ground,Rookie,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D270-1,d263-1,飘飘球,14,Self-Destruct,Self Destruct,Normal,Standard,m500-L5,玉石俱碎,按新版更新招式拼写，保留原关联
+D270-2,d263-2,随风球,14,Self-Destruct,Self Destruct,Normal,Advanced,m500-L5,玉石俱碎,按新版更新招式拼写，保留原关联
+D278-2,d270-4,不良蛙,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D278-3,d271-1,毒骷蛙,2,Mud Slap,Mud-Slap,Ground,Starter,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D282-1,d274-3,鸭嘴炎兽,15,Lave Plume,Lava Plume,Fire,Expert,m467-L4,喷烟,按新版更新招式拼写，保留原关联
+D283-1,d275-3,冰伊布,13,Freeze Dry,Freeze-Dry,Ice,Advanced,m484-R3,冷冻干燥,按新版更新招式拼写，保留原关联
+D283-2,d275-4,天蝎王,7,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D283-3,d276-1,象牙猪,5,Mud Slap,Mud-Slap,Ground,Standard,m482-R3,掷泥,按新版更新招式拼写，保留原关联
+D284-4,d277-2,黑夜魔灵,10,Will-o-Wisp,Will-O-Wisp,Fire,Advanced,m468-R4,磷火,按新版更新招式拼写，保留原关联
+D285-1,d277-3,雪妖女,12,Will-o-Wisp,Will-O-Wisp,Fire,Advanced,m468-R4,磷火,按新版更新招式拼写，保留原关联
+D292-1,d283-4,阿尔宙斯,14,Judgement,Judgment,Normal,Champion,m495-L1,制裁光砾,按新版更新招式拼写，保留原关联
+D292-4,d284-3,青藤蛇,7,Leech Seed,Leech Seed,Grass,Standard,m478-L2,寄生种子,寄生种子由资深级改为正式级
+D292-4,d284-3,青藤蛇,8,Mega Drain,Mega Drain,Grass,Standard,m478-L5,超级吸取,超级吸取由资深级改为正式级
+D293-1,d284-4,君主蛇,7,Leech Seed,Leech Seed,Grass,Standard,m478-L2,寄生种子,寄生种子由资深级改为正式级
+D293-1,d284-4,君主蛇,8,Mega Drain,Mega Drain,Grass,Standard,m478-L5,超级吸取,超级吸取由资深级改为正式级
+D293-1,d284-4,君主蛇,13,Coil,Coil,Poison,Advanced,m507-L5,盘蜷,盘蜷由专家级改为资深级
+D293-1,d284-4,君主蛇,14,Iron Tail,Iron Tail,Steel,Advanced,m521-R4,铁尾,铁尾由专家级改为资深级
+D295-1,d286-3,大剑鬼（洗翠的样子）,7,Dire Claw,Fury Cutter,Bug,Standard,m440-R4,连斩,毒属性克命爪改为虫属性连斩，保留正式级
