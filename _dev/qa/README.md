@@ -10,7 +10,7 @@ python _dev/cache_manifest.py
 
 离线测试会故意中断一张插图的响应正文，核对三次尝试失败后其余缓存是否保留，以及重新打开时是否只补下该图。
 
-需要 Node.js、Python 和本机 Chrome。按需安装测试依赖，网站运行与发布均不依赖 Node.js。
+需要 Node.js、Python 和本机 Chrome。网站运行不依赖 Node.js。一键发布在需要重建 [PDF](../pdf/README.md) 时复用浏览器测试依赖。首页下载测试会核对文件名、大小和内容摘要，并检查 PDF 未进入离线清单。
 
 ```sh
 npm --prefix _dev/qa install --no-package-lock

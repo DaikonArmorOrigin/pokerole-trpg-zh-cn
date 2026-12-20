@@ -8,10 +8,12 @@ const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file));
+const bookPDF = 'output/pdf/pokerole-zh.pdf';
 const files = new Set(Array.from(read('sw.js').toString().matchAll(/^    \['([\w./-]+)', '[0-9a-f]+'\],$/gm), m => m[1]));
 const mime = {
     '.md': 'text/markdown', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
-    '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json'
+    '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json',
+    '.pdf': 'application/pdf'
 };
 
 // 只提供实际站点资源。/offline/ 用同一套文件模拟非本地注册分支。
@@ -24,7 +26,11 @@ let resumedDownloads = [];
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const file = url.pathname.replace(/^\/(read|offline)\//, '') || 'index.html';
-    if ((file !== 'sw.js' && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
+    if ((file !== 'sw.js' && file !== bookPDF && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
+    if (file === bookPDF) {
+        res.writeHead(200, {'Content-Type': mime['.pdf']});
+        return fs.createReadStream(path.join(root, file)).pipe(res);
+    }
     let body = read(file);
     if (url.pathname.startsWith('/offline/')) {
         // 故意在响应头已送达后断流，验证重试覆盖正文传输，失败后可继续安装。
@@ -227,6 +233,17 @@ async function checkDesktopToc(page, base) {
 async function checkReader(page, base) {
     await page.goto(base);
     await page.waitForSelector('.cover');
+    assert(!files.has(bookPDF), 'PDF 应仅按需下载');
+    const pdfLink = page.locator('.cover a.pdf-download');
+    const edition = await page.evaluate(() => window.bookEdition);
+    assert.equal(await pdfLink.getAttribute('href'), bookPDF + '?v=' + edition.sha256.slice(0, 16));
+    const [book] = await Promise.all([page.waitForEvent('download'), pdfLink.click()]);
+    assert.match(book.suggestedFilename(), /规则书.*\.pdf$/);
+    const data = fs.readFileSync(await book.path());
+    assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+    assert.equal(data.length, edition.bytes);
+    assert.equal(require('node:crypto').createHash('sha256').update(data).digest('hex'), edition.sha256);
+    console.log('通过首页 PDF 下载检查', edition.pages, '页');
     assert.equal(await page.locator('.chapter-track a').count(), await page.locator('.sidebar-nav a:has(.side-icon)').count());
     assert.equal(await page.locator('.chapter-track > span').count(), await page.locator('.pending-chapters span').count());
     // 模拟在发布前访问过站点、仍有一小时有效期的旧搜索索引。
@@ -456,7 +473,7 @@ async function checkReader(page, base) {
             assert.equal(await page.getAttribute('#navNext', 'title'), '游戏主持人');
             assert.equal(await page.locator('.intro-fields dt').count(), 5);
             assert.equal(await page.locator('.intro-example .intro-icon').count(), 3);
-            assert.match(await page.innerText('.intro-example'), /掷3枚概率骰/);
+            assert.match(await page.innerText('.intro-example'), /掷3[颗枚]概率骰/);
             assert.equal(await page.locator('.cat-a').count(), 305);
             assert.equal(await page.locator('.cat-a.cat-star').count(), 49);
             assert.equal(await page.locator('.ability-letters a').count(), 24);

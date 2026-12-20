@@ -31,6 +31,7 @@ _dev/tmp/
 # 源书扫描件与译文工作稿：不进仓库（版权 + 体积，15 个 PDF 共 58MB）
 # 需要时把具体文件 -f 加进来，别整目录放开。
 *.pdf
+!/output/pdf/pokerole-zh.pdf
 4.宝可梦对战.docx
 /3.0*简介（*）_校对润色版.docx
 

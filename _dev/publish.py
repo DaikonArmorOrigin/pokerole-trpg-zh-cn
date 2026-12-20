@@ -8,7 +8,7 @@ publish.py —— 一键发布（提交 + 推送到 GitHub）
   不用记 git 命令。
 
 【它做什么】
-  1. 校验站点资源并更新离线清单，再列出工作区改动供确认
+  1. 校验站点资源，更新读者版 PDF 和离线清单，再列出工作区改动供确认
   2. 问你一句「这次改了什么」，回车就用默认的「更新内容 日期 时间」
   3. git add -A → git commit → git push
   4. 推送成功后，GitHub Pages 大约 30 秒自动更新
@@ -95,11 +95,16 @@ def main():
     print('')
 
     # 在列出变更前更新清单，让发布者也能看到 sw.js 的改动。
-    from cache_manifest import sync_cache
+    from cache_manifest import sync_art_sizes, sync_cache
+    from build_pdf import sync_pdf
     try:
+        from pathlib import Path
+        sync_art_sizes(Path(ROOT), write=True)
+        sync_pdf()
         sync_cache(write=True)
-    except (OSError, ValueError, KeyError) as exc:
-        print('  [X] 离线资源检查失败，未提交或推送。', exc)
+    except (OSError, ValueError, KeyError, ImportError, RuntimeError, subprocess.CalledProcessError) as exc:
+        print('  [X] PDF 构建或离线资源检查失败，未提交或推送。', exc)
+        print('      PDF 构建环境和重试方法见 _dev/pdf/README.md')
         return 1
 
     # core.quotepath=false：让中文文件名原样显示，而不是 \344\270\255 这种转义

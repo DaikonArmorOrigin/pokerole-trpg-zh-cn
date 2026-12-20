@@ -16,6 +16,7 @@ window.bookReader = (function () {
     const icon = k => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ({
         find:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
         go:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
+        download:'<path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/>',
         arr:'<path d="m9 6 6 6-6 6"/>',
         dice:'<rect x="3" y="3" width="18" height="18" rx="4"/><path stroke-width="3" d="M8 8h.01M16 8h.01M8 16h.01M16 16h.01M12 12h.01"/>',
         book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
@@ -67,6 +68,17 @@ window.bookReader = (function () {
                 '<a href="' + (path === 'sheets.html' ? path : '#/' + path) + '"><i>' + icon(glyph) + '</i><span>' + title + '<small>' + sub + '</small></span></a>').join('')}</div>
             <div class="label">第一次跑团<span>阅读顺序</span></div>
             <div class="new"></div>`;
+        const edition = window.bookEdition;
+        if (edition) {
+            const link = document.createElement('a');
+            link.className = 'pdf-download';
+            link.href = 'output/pdf/pokerole-zh.pdf?v=' + edition.sha256.slice(0, 16);
+            link.download = '宝可梦TRPG规则书-3.0-简体中文.pdf';
+            link.title = '下载已上线的正文章节，含图鉴、招式与特性';
+            link.innerHTML = icon('download') + '下载 PDF <small>' +
+                (edition.bytes / 1048576).toFixed(1) + ' MB</small>';
+            q('.start-links', intro).append(link);
+        }
         chapters.forEach((chapter, i) => {
             const link = chapter.cloneNode(true);
             link.className = '';

@@ -1,0 +1,1 @@
+window.bookEdition = {"source": "2a0cefe80ec391bb36e4fbee273e521355f4f61f578f499582c98a869b567b04", "sha256": "608a5b18d64b6eddd448c2afb9b01b8bfef2a50e7f00209bf2486bc1fe03aee8", "bytes": 55469953, "pages": 907};

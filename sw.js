@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = '4f94813ec0528ab3';
+const RELEASE = '26147a6f935e51a4';
 const FILES = [
     ['assets/app.js', '6498b1e03d50e8f2'],
     ['assets/art-sizes.js', '3bb31cb4b4d769f4'],
@@ -12,6 +12,7 @@ const FILES = [
     ['assets/core.js', '7779d22443c431aa'],
     ['assets/dex-query.js', '3aa89225224cdc45'],
     ['assets/dice.js', '52b9331291ac5b76'],
+    ['assets/edition.js', 'cacc1f703719a883'],
     ['assets/favicon.svg', '961f92a908615f99'],
     ['assets/icons.css', 'e0b6721bb81954a8'],
     ['assets/icons/icon-180.png', 'a398c91323800f1b'],
@@ -25,8 +26,8 @@ const FILES = [
     ['assets/paper.css', 'c61e3e61d7be86e7'],
     ['assets/paper.js', '8d675c18bcad7132'],
     ['assets/print.css', '2b83b2cec3f43592'],
-    ['assets/reader.css', '71b77e3858adad9c'],
-    ['assets/reader.js', 'df1101385b3255f3'],
+    ['assets/reader.css', '63473fa509c41ce0'],
+    ['assets/reader.js', '6e9b0b6eca0671c7'],
     ['assets/search.js', '6b011e757e89709b'],
     ['assets/sheets.css', 'de4a80fd35ab290e'],
     ['assets/sheets.js', 'cd3d6d87e4c60be9'],
@@ -35,7 +36,7 @@ const FILES = [
     ['assets/type-data.js', '77ec2f684c53a45a'],
     ['assets/types.js', '99935bdecfe70340'],
     ['assets/wild.js', '50a4c1f586e021a5'],
-    ['index.html', '92616b8b1ae5dd44'],
+    ['index.html', '70acd10e0f8eb56e'],
     ['manifest.webmanifest', '0c46001d99bf7846'],
     ['sheets.html', '8d08e1b79e06fe93'],
     ['vendor/docsify.min.js', '9123f808d3f6ad73'],

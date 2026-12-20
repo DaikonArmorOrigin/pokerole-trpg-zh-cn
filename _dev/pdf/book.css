@@ -1,0 +1,54 @@
+@page { size: A4; margin: 14mm 14mm 17mm; }
+html, body { height: auto !important; overflow: visible !important; font-size: 14px !important; }
+* { print-color-adjust: exact; box-shadow: none !important; text-shadow: none !important; }
+body > .markdown-section {
+    margin: 0 !important; padding: 0 !important; width: 100% !important;
+    font: 10.5pt/1.72 "Microsoft YaHei", sans-serif !important;
+}
+.markdown-section :is(h1,h2,h3,h4) { break-after: avoid; line-height: 1.4; }
+.markdown-section h2 { font-size: 16pt; margin: 1.15em 0 .6em; }
+.markdown-section h3 { font-size: 13pt; margin: .95em 0 .5em; }
+.markdown-section :is(p,ul,ol) { margin-block: .65em; orphans: 2; widows: 2; }
+.markdown-section :is(figure, tr, .rule-art, .dice-showcase) { break-inside: avoid; }
+.markdown-section .rule-art img { max-height: 175mm; object-fit: contain; }
+.markdown-section a, .markdown-section .book-term { font: inherit; text-decoration: none; border: none; }
+.markdown-section .book-catalog { margin: 0 0 3mm; font-size: 9.5pt; line-height: 1.48; }
+.markdown-section .book-catalog:not(.cat-type) .cat-band {
+    background: var(--band); color: var(--band-ink,white); padding: .4rem .8rem;
+    min-height: 0; font-size: 9pt;
+}
+.markdown-section .cat-band h3, .markdown-section .cat-band h3 * {
+    color: inherit !important; padding: 0 !important; margin: 0 !important; border: 0 !important;
+    font: bold 12pt/1.4 "Microsoft YaHei", sans-serif !important; background: none !important;
+}
+.markdown-section .cat-band h3::before { display: none; }
+.markdown-section .book-catalog dl { margin: .52rem .8rem; gap: .18rem .5rem; }
+.markdown-section .book-catalog p { font-size: inherit; line-height: inherit; margin: .42rem .8rem; }
+.markdown-section .book-catalog .cat-stats div { padding: .35em 0; }
+.markdown-section .cat-profile > img { max-width: 34mm; max-height: 33mm; object-fit: contain; margin: .5rem .7rem; }
+.markdown-section .cat-d { container-type: normal; }
+.learnset { border-top: 1px solid #d7e1db; padding: .4rem .8rem; font-size: 8.5pt; line-height: 1.65; }
+.learnset b, .learnset span { display: inline-block; margin-right: .75em; }
+.learnset b { color: #235a45; }
+body > :not(.markdown-section) { display: none !important; }
+body > .markdown-section {
+    --pad-x: 0px;
+    --paper: white;
+    --surface: white;
+    --paper-tint: #eef3ef;
+    --paper-line: #cbd8d1;
+    background: white;
+}
+.markdown-section > h1 { margin-bottom: 1rem; border-color: var(--ch); }
+.markdown-section > h2 { color: #234c42 !important; }
+.markdown-section > h3::before { background: var(--ch); }
+.markdown-section .cat-d { margin-bottom: 2.4mm; line-height: 1.38; }
+.markdown-section .cat-d .cat-stats b { display: inline; margin-left: .5em; }
+.markdown-section .cat-d .cat-dots { display: none; }
+.markdown-section .cat-d .cat-profile dl { margin: .36rem .8rem; gap: .09rem .5rem; }
+.markdown-section .cat-d .cat-profile + p { margin-top: .12rem; }
+.markdown-section .cat-d .learnset { padding: .26rem .8rem; line-height: 1.55; }
+.markdown-section .cat-d .learnset b { white-space: nowrap; }
+.markdown-section .book-catalog[hidden] { display: block !important; }
+.markdown-section .collapsible-insert .insert-body { overflow: visible !important; }
+.markdown-section p:has(+ .art-finale), .markdown-section p:has(+ p + .art-finale) { break-after: avoid; }

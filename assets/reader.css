@@ -296,6 +296,32 @@ body:has(#bookDialog[open]) { overflow: hidden; }
 .cover .desc{font-size:15px;color:var(--ink-soft)}
 .cover .go{background:#265841;color:white;padding:10px 19px;border-radius:8px;display:flex;align-items:center;gap:18px;font-weight:bold}
 .cover .go svg{width:17px;height:17px}
+.book-home .cover .pdf-download {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 12px;
+    min-height: 42px;
+    box-sizing: border-box;
+    color: var(--ink-title);
+    background: var(--surface);
+    border: 1px solid var(--paper-line);
+    border-radius: 9px;
+    white-space: nowrap;
+    font-size: 14px;
+}
+.cover .pdf-download svg { width: 17px; height: 17px; }
+.cover .pdf-download small { font-size: 12px; color: var(--ink-soft); font-weight: 400; }
+.book-home .cover .pdf-download:hover { border-color: currentColor; }
+.cover .start-links .resume { flex-basis: 100%; }
+@media (max-width: 420px) {
+    .book-home .cover .pdf-download { padding: 8px; gap: 4px; }
+    :root[data-skin] .book-home .cover .start-links .go { padding: 9px 12px; gap: 7px; font-size: 14px; }
+    :root[data-skin] .book-home .cover .start-links { gap: 12px 9px; }
+}
+@media (max-width: 360px) {
+    .book-home .cover .start-links > :is(.go, .pdf-download) { width: 100%; justify-content: center; }
+}
 .cover .label{display:flex;align-items:center;gap:10px;color:var(--ink-title);font-size:21px;line-height:1.4;font-weight:bold;margin:30px 0 17px}
 .cover .label:before{content:"";width:10px;height:10px;border-radius:3px;background:#36775a}
 .cover .label :is(span,a){margin-left:auto;font-size:13px;letter-spacing:0;color:var(--ink-soft);font-weight:400}
