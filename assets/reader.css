@@ -443,12 +443,54 @@ body:has(#bookDialog[open]) { overflow: hidden; }
     .custom-nav button { gap: 6px; font-size: 13px; }
 }
 @media (max-width: 365px) {
-    .book-actions > button, #paperToggle { min-width: 34px; width: 34px; padding-inline: 4px; }
+    .custom-header .brand-game { display: none; }
+    .book-actions > button, #paperToggle, #skinToggle { min-width: 34px; width: 34px; padding-inline: 4px; }
     .custom-header .title-group h1 { font-size: 12px; }
     .custom-header .menu-btn { padding-inline: 4px; }
 }
 
 .sidebar .sidebar-nav li.active a { color: var(--ch-text); }
+/* 烹饪页的表格在窄屏按行阅读，表头保留给读屏软件。 */
+@media screen and (max-width: 760px) {
+    .markdown-section table.cooking-table {
+        display: block;
+        width: 100%;
+        white-space: normal;
+    }
+    .cooking-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        clip-path: inset(50%);
+        overflow: hidden;
+    }
+    .cooking-table tbody, .cooking-table tbody tr { display: block; }
+    .markdown-section .cooking-table tbody tr { border: 1px solid var(--paper-line); }
+    .markdown-section .cooking-table tbody tr + tr { border-top: 0; }
+    html .markdown-section > table.cooking-table tbody td {
+        display: block;
+        text-align: left;
+        padding: .35em .85em;
+        line-height: 1.6;
+        border: 0;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+    .cooking-table:not(.paired-flavors) td:first-child {
+        font-weight: bold;
+        background: var(--paper-tint);
+        color: var(--ink-title);
+    }
+    .cooking-table:not(.paired-flavors) td + td::before {
+        display: block;
+        content: attr(data-label);
+        font-size: .85em;
+        color: var(--ink-soft);
+        font-weight: 600;
+    }
+    .cooking-table.paired-flavors tbody tr { display: grid; grid-template-columns: 58% 42%; }
+    .cooking-table.paired-flavors td:nth-child(odd) { font-weight: 600; }
+}
 .book-actions #tocButton { white-space: nowrap; justify-content: center; }
 @media (max-width: 480px) {
     .book-actions #tocButton { padding-inline: 4px; width: 40px; }

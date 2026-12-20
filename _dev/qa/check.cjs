@@ -233,6 +233,14 @@ async function checkDesktopToc(page, base) {
 async function checkReader(page, base) {
     await page.goto(base);
     await page.waitForSelector('.cover');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'atlas');
+    await page.click('#skinToggle');
+    await page.reload();
+    await page.waitForSelector('.cover');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'classic');
+    assert.equal(await page.getAttribute('#skinToggle', 'aria-pressed'), 'false');
+    await page.click('#skinToggle');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'atlas');
     assert(!files.has(bookPDF), 'PDF 应仅按需下载');
     const pdfLink = page.locator('.cover a.pdf-download');
     const edition = await page.evaluate(() => window.bookEdition);
@@ -273,6 +281,7 @@ async function checkReader(page, base) {
     const chapters = await page.locator('.sidebar-nav a[href^="#/"]').evaluateAll(links => links.map(a => a.hash.slice(2)));
     assert.deepEqual(routes, new Set(chapters));
     assert(routes.has('07-items'));
+    assert(routes.has('cooking'));
     for (const chapter of ['08-pokedex','09-moves','10-abilities']) {
         assert(routes.has(chapter));
         assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'), null);
@@ -295,6 +304,21 @@ async function checkReader(page, base) {
             const [path, id] = ref.split('?id=');
             if (!path && !id) continue; // 首页
             assert(index.some(i => i.path === path && (!id || i.id === id)), route + ' 无效引用 ' + ref);
+        }
+        if (route === 'cooking') {
+            const counts = await page.locator('.cooking-table').evaluateAll(tables =>
+                Object.fromEntries(tables.map(t => [t.tHead.rows[0].cells[0].textContent, t.tBodies[0].rows.length])));
+            assert.equal(counts['菜名'], 10);
+            assert.equal(counts['食力'], 7);
+            assert.equal(counts['目标属性'], 18);
+            assert.equal(counts['秘传调味料'], 5);
+            assert.equal(counts['食材'], 10);
+            assert.equal(counts['调味料'], 9);
+            assert.equal(await page.locator('.markdown-section .item-icon').count(), 52);
+            assert.equal(await page.locator('.markdown-section p img[alt="长棍面包"]').count(), 1);
+            assert.match(await page.innerText('.markdown-section'), /次日黎明失效/);
+            assert.equal(await page.locator('.markdown-section .dice-pool[data-n="7"]').count(), 1);
+            assert.equal(await page.locator('.markdown-section a[href="#/itemprice"]').count(), 1);
         }
         if (route === 'appendix-glossary') {
             assert.match(await page.innerText('.markdown-section'), /吃剩的东西\s+Leftovers/);
@@ -473,7 +497,8 @@ async function checkReader(page, base) {
             assert.equal(await page.getAttribute('#navNext', 'title'), '游戏主持人');
             assert.equal(await page.locator('.intro-fields dt').count(), 5);
             assert.equal(await page.locator('.intro-example .intro-icon').count(), 3);
-            assert.match(await page.innerText('.intro-example'), /掷3[颗枚]概率骰/);
+            assert.match(await page.innerText('.intro-example'), /掷3颗概率骰/);
+            assert.match(await page.innerText('.markdown-section'), /657页版第550页/);
             assert.equal(await page.locator('.cat-a').count(), 305);
             assert.equal(await page.locator('.cat-a.cat-star').count(), 49);
             assert.equal(await page.locator('.ability-letters a').count(), 24);
@@ -512,6 +537,10 @@ async function checkReader(page, base) {
                     box('.book-brand h1').right <= box('.book-actions').left;
             });
             assert(fits, route + ' 布局溢出 ' + width);
+            if (route === 'cooking' && width <= 760) {
+                assert(await page.locator('.cooking-table').evaluateAll(nodes =>
+                    nodes.length === 13 && nodes.every(t => t.scrollWidth <= t.clientWidth + 1)));
+            }
         }
         await page.click('#paperToggle');
     }
@@ -611,6 +640,9 @@ async function checkReader(page, base) {
     assert.equal(await page.locator('.markdown-section img:not([loading=lazy])').count(), 0);
     const priceRows = page.locator('.item-table tbody tr');
     const shown = page.locator('.item-table tbody tr:visible');
+    await page.fill('.item-filter input', '珍稀热锅主材');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /800/);
     await page.fill('.item-filter input', '卡娜莉 1300');
     assert.equal(await shown.count(), 1);
     assert.match(await shown.innerText(), /1,300/);
@@ -691,6 +723,11 @@ async function checkReader(page, base) {
     if (await page.getAttribute('html','data-paper') !== 'night') await page.click('#paperToggle');
     await page.goto(base + 'sheets.html');
     assert.equal(await page.getAttribute('html', 'data-paper'), 'night');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'atlas');
+    await page.click('#skinToggle');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'classic');
+    assert.equal(await page.getAttribute('html', 'data-paper'), 'night');
+    await page.click('#skinToggle');
     assert(!await page.isVisible('#slotBar'));
     await page.click('#editForm');
     await page.locator('#cardFields input').first().fill('测试员');
@@ -785,6 +822,18 @@ async function checkOffline(page, base) {
     assert.equal(count, files.size);
     await page.context().setOffline(true);
     await page.reload();
+    await page.waitForSelector('.cover');
+    await page.goto(base + '#/cooking');
+    await page.waitForSelector('.cooking-table');
+    await page.click('#skinToggle');
+    assert.equal(await page.getAttribute('html', 'data-skin'), 'classic');
+    await page.evaluate(() => Promise.all(Array.from(document.querySelectorAll('.markdown-section img'), img => {
+        img.loading = 'eager';
+        return img.decode();
+    })));
+    await page.click('#skinToggle');
+    await page.goto(base + '#/');
+    console.log('通过离线烹饪表格、配图与皮肤切换检查');
     // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
     await page.waitForSelector('.cover');
     const chapters = await page.locator('.sidebar-nav a:has(.side-icon)').evaluateAll(links => links.map(a => a.hash.slice(2)));

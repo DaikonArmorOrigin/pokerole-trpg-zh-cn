@@ -1894,6 +1894,8 @@ body.cs-page { margin: 0; font-family: system-ui, "Microsoft YaHei", sans-serif;
 @media (max-width: 365px) {
     .cs-bar { padding-inline: 6px; gap: 4px; }
     .cs-bar #btnExport { padding-inline: 7px; }
+    .cs-bar h1 { position: absolute; clip-path: inset(50%); }
+    .cs-bar a, .cs-bar #btnExport { white-space: nowrap; }
 }
 
 @media (max-width: 480px) {

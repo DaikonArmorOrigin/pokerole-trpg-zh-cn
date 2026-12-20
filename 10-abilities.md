@@ -2,11 +2,11 @@
 
 <p class="intro-range">原书第534–579页　·　<a href="#/10-abilities?id=特性列表">查找全部 305 项特性</a></p>
 
-除了惊人的力量，宝可梦天生还拥有体现其种族特点的「特性」。
+除了惊人的力量，宝可梦还天生具有体现其种族特点的「特性」。
 
 这些特性可能会影响它们的性格和专长，也能让它们在战斗内外占据优势。
 
-无论遇到什么情况，都别忘了想一想，宝可梦的特性能帮上什么忙？
+无论遇到什么情况，都别忘了想想伙伴的特性能帮上什么忙。
 
 有些宝可梦有不止一种特性可供选择。在战斗之外，它们可以随意选用这些特性。
 
@@ -20,6 +20,10 @@
 - 每只宝可梦在一场战斗中只能使用一种特性。战斗开始时，记得告诉叙事者你选了哪一种。
 - 宝可梦进化后，特性可能会随之改变。除非叙事者允许，否则不能再使用进化前的特性。
 - 特性在叙事中具体如何发挥作用，由叙事者裁定。
+
+> [!tip] 进化前的特性
+>
+> 上述规则沿用原书641页版第534页。若采用657页版第550页的规则，进化后的宝可梦仍可使用进化前的特性，进化前的宝可梦则不能提前使用进化后的特性。
 
 ## 战斗中的特性规则
 
@@ -45,8 +49,8 @@
 <div class="intro-example">
 <div class="intro-label">① <span class="intro-dot"></span> ② 静电 <small lang="en">Static</small></div>
 <p>③ 这只宝可梦身上蓄满了静电，哪怕只是轻轻一碰，它也会放电。</p>
-<p>④ 这只宝可梦被非远程物理招式命中时，掷3枚概率骰。只要有一枚掷出6，对手就会陷入麻痹状态。</p>
-<div class="intro-symbols">⑤ <span class="intro-icon" role="button" tabindex="0" aria-label="单一目标" data-icon-tip="只针对一个角色，通常是敌人"><img src="assets/img/tgt-foe.webp" data-no-zoom alt=""></span><span class="intro-icon" role="button" tabindex="0" aria-label="麻痹3" data-icon-tip="这只宝可梦被非远程物理招式命中时，掷3枚概率骰。只要有一枚掷出6，对手就会陷入麻痹状态。"><icon-frame class="paralysis"><b>麻痹</b><span>3</span></icon-frame></span><span class="intro-icon" role="button" tabindex="0" aria-label="物理招式" data-icon-tip="以「物防」抵抗，通常是近身攻击"><img src="assets/img/cat-physical.webp" data-no-zoom alt=""></span> 被非远程物理招式命中时触发。</div>
+<p>④ 这只宝可梦被非远程物理招式命中时，掷3颗概率骰。只要有一颗掷出6，对手就会陷入麻痹状态。</p>
+<div class="intro-symbols">⑤ <span class="intro-icon" role="button" tabindex="0" aria-label="单一目标" data-icon-tip="只针对一个角色，通常是敌人"><img src="assets/img/tgt-foe.webp" data-no-zoom alt=""></span><span class="intro-icon" role="button" tabindex="0" aria-label="麻痹3" data-icon-tip="这只宝可梦被非远程物理招式命中时，掷3颗概率骰。只要有一颗掷出6，对手就会陷入麻痹状态。"><icon-frame class="paralysis"><b>麻痹</b><span>3</span></icon-frame></span><span class="intro-icon" role="button" tabindex="0" aria-label="物理招式" data-icon-tip="以「物防」抵抗，通常是近身攻击"><img src="assets/img/cat-physical.webp" data-no-zoom alt=""></span> 被非远程物理招式命中时触发。</div>
 </div>
 
 <dl class="intro-fields">
@@ -73,7 +77,7 @@
 
 特性让某种效果「无效化」时，原本能产生该效果的宝可梦受到外力阻碍，无法动用相应的力量，效果本身也就不再生效。
 
-> [!gm] 叙事者提示
+> [!gm] 🎭 叙事者笔记
 >
 > 记住玩家的宝可梦各有哪些特性，试着据此为玩家设计独特的挑战。
 

@@ -289,7 +289,10 @@ def card(db, r, preview=False, cells=None):
             body += fields(('效果绝佳', types_in('strong')), ('效果不好', types_in('weak')), ('没有效果', types_in('immune')))
         if r['move_ids']:
             body += fields(('相关招式', refs('move_ids')))
-        body += ''.join(f'<p>{p}</p>' for p in value('body').split('<br><br>'))
+        for p in value('body').split('<br><br>'):
+            if r['kind'] == 'examples' and p in ('海上的落脚点', '潜入巨型机器人'):
+                p = f'<strong>{p}</strong>'
+            body += f'<p>{p}</p>'
         if children:
             cols = range(1, int(r['columns']) + 1)
             headers = [value(f'header{i}') for i in cols]

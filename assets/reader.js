@@ -12,7 +12,7 @@ window.bookReader = (function () {
         ['sheets.html', 'card', '角色卡', '填写与导出']
     ];
     const icons = Object.fromEntries(tools.map(([path, name]) => [path, name]));
-    Object.assign(icons, { itemprice: 'bag', icons: 'find', 'appendix-glossary': 'book' });
+    Object.assign(icons, { itemprice: 'bag', cooking: 'cook', icons: 'find', 'appendix-glossary': 'book' });
     const icon = k => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ({
         find:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
         go:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
@@ -23,6 +23,7 @@ window.bookReader = (function () {
         type:'<circle cx="12" cy="12" r="9"/><path d="m14 6-7 7h5l-2 5 7-7h-5z"/>',
         card:'<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-7h5m-5 5h3"/>',
         bag:'<path d="M5 20H3V10a9 9 0 0 1 18 0v10H5zm2 0v-8h10v8M9 7h6"/>',
+        cook:'<path d="M4 11h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2zm-2 0h20M9 7V5m3 2V4m3 3V5"/>',
         menu:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>'
     })[k]+'</svg>';
 
@@ -352,6 +353,16 @@ window.bookReader = (function () {
         document.body.classList.toggle('book-items', path === 'itemprice');
         decorateNav();
         if (home && !q('.cover', root)) cover(root);
+        if (path === 'cooking') {
+            for (const table of all('table', root)) {
+                const labels = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
+                table.classList.add('cooking-table');
+                table.classList.toggle('paired-flavors', labels[0] === labels[2]);
+                for (const row of table.tBodies[0].rows) {
+                    for (const cell of row.cells) cell.dataset.label = labels[cell.cellIndex];
+                }
+            }
+        }
         if (path === 'itemprice' && !q('.item-filter', root)) filterItems(root, rebuild);
         if (path === '08-pokedex') window.Book.initDex(root);
         if (path === '09-moves') window.Book.initMoveQuery(root, () => { rebuild(); progress(); });

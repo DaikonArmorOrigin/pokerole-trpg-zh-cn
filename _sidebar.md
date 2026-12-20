@@ -52,6 +52,7 @@
 - <a href="sheets.html">角色卡</a>
 - [属性相克表](typechart.md)
 - [道具与精灵球价格](itemprice.md)
+- [露营烹饪系统（DIY）](cooking.md)
 - [图标速查](icons.md)
 - [术语表](appendix-glossary.md)
 

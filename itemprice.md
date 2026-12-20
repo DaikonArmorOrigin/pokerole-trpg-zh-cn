@@ -413,6 +413,20 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 >
 > 每包食物够一只宝可梦吃一整天，也可以拿来当诱饵引野生宝可梦。
 
+### 露营烹饪物资（汉化组 DIY）
+
+*在野外生火煮咖喱、铺开野餐垫做三明治时，可以用到以下物资。完整的烹饪流程、树果入锅效果、18属性代表食材与秘传调味料，请见<a href="#/cooking">露营烹饪系统</a>。*
+
+| 道具 | 价格 | 效果 |
+|------|--------:|------|
+| <img class="item-icon" width="18" height="18" src="assets/img/item-picnic-set.webp" alt="野餐组合">野餐组合 | 500 | 在能收纳大量物品的野餐篮中，塞满了各种用来和宝可梦野餐的道具。常规野餐与烹饪无惩罚。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-baguette.webp" alt="长棍面包">长棍面包 | 100 | 以切开的棒状面包制成。带有小麦的香味与朴素的咸味，无论与什么食材都很搭配。每队用1份，作为三明治的基底。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-packaged-curry.webp" alt="简易热锅主材">简易热锅主材 | 100 | 即食咖喱、袋装蔬菜等基础锅底（每队1份），烹饪成功基础恢复2点HP。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-sausages.webp" alt="丰盛热锅主材">丰盛热锅主材 | 300 | 粗绞肉香肠、哞哞乳酪、特选苹果、粗枝大葱等精选主材（每队1份），烹饪成功基础恢复4点HP。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-smoke-poke-tail.webp" alt="珍稀热锅主材">珍稀热锅主材 | 800 | 烟熏尾巴、香料组合、超极粉等上等主材（每队1份，也可野外采集），烹饪成功基础恢复6点HP并恢复1点致命伤害。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-salt.webp" alt="常规调味料">常规调味料（盐／胡椒等） | 90–450 | 盐、胡椒、番茄酱、蛋黄酱、莓果酱、黄油、橄榄油、辣酱、咖喱粉等，用于赋予Lv.1–Lv.2食力。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-sweet-herba-mystica.webp" alt="秘传调味料">秘传调味料（5种） | —— | 甜／咸／酸／苦／辣五种幻之调味料，商店无售，仅作冒险稀缺战利品；可解锁Lv.3顶级食力与奇遇力。 |
+
 ### 美容
 
 | 道具 | 价格 | 说明 |

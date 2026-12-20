@@ -48,7 +48,8 @@
         --ch-wash: color-mix(in srgb, var(--ch) 20%, var(--paper));
     }
 }
-#paperToggle {
+#paperToggle,
+#skinToggle {
     display: inline-grid;
     place-items: center;
     width: 40px;
@@ -59,10 +60,15 @@
     color: #f4edda;
     background: transparent;
     cursor: pointer;
+    flex-shrink: 0;
 }
-#paperToggle:hover { background: #ffffff21; }
-#paperToggle svg { width: 21px; height: 21px; }
+#paperToggle:hover,
+#skinToggle:hover { background: #ffffff21; }
+#paperToggle svg,
+#skinToggle svg { width: 21px; height: 21px; }
 #paperToggle .sun, [data-paper="night"] #paperToggle .moon { display: none; }
 [data-paper="night"] #paperToggle .sun { display: block; color: #ffda92; }
+#skinToggle .spark-fill { opacity: 0; transition: opacity .2s ease; }
+[data-skin="atlas"] #skinToggle .spark-fill { opacity: 1; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 header :focus-visible { outline-color: #ffd590; }
