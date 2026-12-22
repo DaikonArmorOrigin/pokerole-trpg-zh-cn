@@ -7,7 +7,7 @@ import subprocess
 import tempfile
 from urllib.parse import unquote
 
-from cache_manifest import ROOT, book_files
+from cache_manifest import ROOT, book_files, edition_hash
 
 TOOLS = ROOT / '_dev/pdf'
 OUTPUT = ROOT / 'output/pdf/pokerole-zh.pdf'
@@ -17,16 +17,8 @@ PREFIX = 'window.bookEdition = '
 
 
 def source_hash(files, chapters):
-    inputs = [f for f in files if f.startswith(('assets/', 'vendor/')) and f != 'assets/edition.js']
-    inputs += ['index.html', *chapters, '_dev/build_pdf.py', '_dev/pdf/book.css',
-               '_dev/pdf/render.cjs', '_dev/pdf/cover.html']
-    digest = hashlib.sha256()
-    for name in inputs:
-        data = (ROOT / name).read_bytes()
-        if not name.endswith(('.png', '.webp')):
-            data = data.replace(b'\r\n', b'\n')
-        digest.update(name.encode() + b'\0' + hashlib.sha256(data).digest())
-    return digest.hexdigest()
+    return edition_hash(files, chapters, ['_dev/build_pdf.py', '_dev/pdf/book.css',
+                                          '_dev/pdf/render.cjs', '_dev/pdf/cover.html'])
 
 
 def compress_art(doc, pdf):

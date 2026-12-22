@@ -8,12 +8,12 @@ const { chromium } = require('playwright-core');
 
 const root = path.resolve(__dirname, '../..');
 const read = file => fs.readFileSync(path.join(root, file));
-const bookPDF = 'output/pdf/pokerole-zh.pdf';
+const editions = {pdf:'output/pdf/pokerole-zh.pdf', epub:'output/epub/pokerole-zh.epub'};
 const files = new Set(Array.from(read('sw.js').toString().matchAll(/^    \['([\w./-]+)', '[0-9a-f]+'\],$/gm), m => m[1]));
 const mime = {
     '.md': 'text/markdown', '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css',
     '.webp': 'image/webp', '.svg': 'image/svg+xml', '.png': 'image/png', '.webmanifest': 'application/manifest+json',
-    '.pdf': 'application/pdf'
+    '.pdf': 'application/pdf', '.epub':'application/epub+zip'
 };
 
 // 只提供实际站点资源。/offline/ 用同一套文件模拟非本地注册分支。
@@ -22,15 +22,16 @@ let updatePhase = 0;
 let updateDownloads = 0;
 const interrupted = 'assets/img/wx-wind.webp';
 let interruptions = 0;
+let interruptLast;
 let resumedDownloads = [];
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, 'http://localhost');
     const file = url.pathname.replace(/^\/(read|offline)\//, '') || 'index.html';
-    if ((file !== 'sw.js' && file !== bookPDF && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
-    if (file === bookPDF) {
-        res.writeHead(200, {'Content-Type': mime['.pdf']});
+    if (Object.values(editions).includes(file)) {
+        res.writeHead(200, {'Content-Type': mime[path.extname(file)]});
         return fs.createReadStream(path.join(root, file)).pipe(res);
     }
+    if ((file !== 'sw.js' && !files.has(file)) || file.includes('..')) return res.writeHead(404).end();
     let body = read(file);
     if (url.pathname.startsWith('/offline/')) {
         // 故意在响应头已送达后断流，验证重试覆盖正文传输，失败后可继续安装。
@@ -38,7 +39,9 @@ const server = http.createServer((req, res) => {
             interruptions++;
             res.writeHead(200, {'Content-Type': mime['.webp'], 'Content-Length': body.length, 'Cache-Control': 'no-store'});
             res.write(body.subarray(0, 32));
-            setTimeout(() => res.destroy(), 100);
+            // 首次停在最后一个文件，检查新标签页、章节切换及手动关闭提示。
+            if (interruptions === 1) interruptLast = () => res.destroy();
+            else setTimeout(() => res.destroy(), 100);
             return;
         }
         if (updatePhase === 1 && url.searchParams.has('v')) resumedDownloads.push(file);
@@ -260,6 +263,7 @@ async function checkDesktopToc(page, base) {
 async function checkReader(page, base) {
     await page.goto(base);
     await page.waitForSelector('.cover');
+    assert.match(await page.innerText('#offlineStatus'), /本地预览未启用/);
     assert.equal(await page.getAttribute('html', 'data-skin'), 'atlas');
     await page.click('#skinToggle');
     await page.reload();
@@ -268,23 +272,27 @@ async function checkReader(page, base) {
     assert.equal(await page.getAttribute('#skinToggle', 'aria-pressed'), 'false');
     await page.click('#skinToggle');
     assert.equal(await page.getAttribute('html', 'data-skin'), 'atlas');
-    assert(!files.has(bookPDF), 'PDF 应仅按需下载');
-    const pdfLink = page.locator('.cover a.pdf-download');
-    const edition = await page.evaluate(() => window.bookEdition);
-    assert.equal(await pdfLink.getAttribute('href'), bookPDF + '?v=' + edition.sha256.slice(0, 16));
-    const [book] = await Promise.all([page.waitForEvent('download'), pdfLink.click()]);
-    assert.match(book.suggestedFilename(), /规则书.*\.pdf$/);
-    const data = fs.readFileSync(await book.path());
-    assert.equal(data.subarray(0, 5).toString(), '%PDF-');
-    assert.equal(data.length, edition.bytes);
-    assert.equal(require('node:crypto').createHash('sha256').update(data).digest('hex'), edition.sha256);
-    console.log('通过首页 PDF 下载检查', edition.pages, '页');
+    const info = await page.evaluate(() => ({pdf:window.bookEdition, epub:window.bookEpub}));
+    for (const [format, file] of Object.entries(editions)) {
+        assert(!files.has(file), format + ' 应仅按需下载');
+        const download = page.locator('.cover a.' + format + '-download');
+        const edition = info[format];
+        assert.equal(await download.getAttribute('href'), file + '?v=' + edition.sha256.slice(0, 16));
+        const [book] = await Promise.all([page.waitForEvent('download'), download.click()]);
+        assert.equal(book.suggestedFilename(), '宝可梦TRPG规则书-3.0-简体中文.' + format);
+        const data = fs.readFileSync(await book.path());
+        if (format === 'pdf') assert.equal(data.subarray(0, 5).toString(), '%PDF-');
+        else assert.equal(data.subarray(38, 58).toString(), 'application/epub+zip');
+        assert.equal(data.length, edition.bytes);
+        assert.equal(require('node:crypto').createHash('sha256').update(data).digest('hex'), edition.sha256);
+        console.log('通过首页下载检查', format);
+    }
     assert.equal(await page.locator('.chapter-track a').count(), await page.locator('.sidebar-nav a:has(.side-icon)').count());
     assert.equal(await page.locator('.chapter-track > span').count(), await page.locator('.pending-chapters span').count());
     // 模拟在发布前访问过站点、仍有一小时有效期的旧搜索索引。
     await page.evaluate(() => {
         localStorage.setItem('poke-trpg-search-v6:' + location.pathname, JSON.stringify({
-            t: Date.now(), items: [{path:'06-training', heading:'训练宝可梦', id:'训练宝可梦', text:''}]
+            version: 29, t: Date.now(), items: [{path:'06-training', heading:'训练宝可梦', id:'训练宝可梦', text:''}]
         }));
     });
     await page.keyboard.press('Control+k');
@@ -309,6 +317,18 @@ async function checkReader(page, base) {
     assert.deepEqual(routes, new Set(chapters));
     assert(routes.has('07-items'));
     assert(routes.has('cooking'));
+    assert(routes.has('garden'));
+    assert(routes.has('balls'));
+    assert(routes.has('fishing'));
+    assert(routes.has('mine'));
+    assert(routes.has('research'));
+    assert(routes.has('workshop'));
+    assert(routes.has('egg'));
+    assert(routes.has('camp'));
+    assert(routes.has('jobs'));
+    assert(routes.has('careers'));
+    let parts;
+    let campModules;
     for (const chapter of ['08-pokedex','09-moves','10-abilities']) {
         assert(routes.has(chapter));
         assert.equal(await page.locator('.sidebar-nav a[href="#/' + chapter + '"]').getAttribute('data-status'), null);
@@ -346,6 +366,174 @@ async function checkReader(page, base) {
             assert.match(await page.innerText('.markdown-section'), /次日黎明失效/);
             assert.equal(await page.locator('.markdown-section .dice-pool[data-n="7"]').count(), 1);
             assert.equal(await page.locator('.markdown-section a[href="#/itemprice"]').count(), 1);
+        }
+        if (route === 'garden') {
+            const tables = page.locator('.markdown-section table');
+            const parents = await tables.filter({hasText:'亲本组合'}).locator('tbody tr').evaluateAll(rows =>
+                Object.fromEntries(rows.map(row => [row.cells[0].textContent.trim(), row.cells[1].textContent.trim()])));
+            assert.equal(Object.keys(parents).length, 13);
+            assert.equal(parents['哈密果'], '柿仔果 ＋ 樱子果');
+            assert.equal(parents['茄番果'], '零余果 ＋ 莓莓果');
+            assert.equal(await tables.filter({hasText:'可解除'}).locator('tbody tr').count(), 5);
+            assert.equal(await tables.filter({hasText:'本批效果'}).locator('tbody tr').count(), 7);
+            const garden = await page.innerText('.markdown-section');
+            assert.match(garden, /下种当天不能涂满最后一圈/);
+            assert.match(garden, /两种做法的医术检定均为难度 2/);
+            assert.doesNotMatch(garden, /\[!|\*\*|\{\{/);
+            assert(refs.includes('cooking?id=_18属性代表食材'));
+            assert(refs.includes('itemprice?id=园艺与营地药箱物资（汉化组-diy）'));
+        }
+        if (route === 'garden' || route === 'itemprice') {
+            const rows = page.locator('.markdown-section tbody tr');
+            for (const [name, rule] of [['湿湿肥', /仍须在球外照料并有光照/], ['超效肥', /断水时不能靠伙伴护持/]]) {
+                const row = rows.filter({has: page.locator('td:first-child', {hasText:name})});
+                assert.match(await row.textContent(), rule);
+            }
+        }
+        if (route === 'balls') {
+            assert(refs.includes('careers?id=从碎球里取回零件'));
+            const tables = page.locator('.markdown-section table');
+            const recipes = tables.filter({hasText:'封印强度与适用时机'});
+            assert.deepEqual(await recipes.evaluateAll(nodes => nodes.map(t => t.tBodies[0].rows.length)), [15, 2, 6]);
+            assert.equal(await recipes.locator('img.ball-icon').count(), 23);
+            assert.equal(await tables.filter({hasText:'图案系别'}).locator('tbody tr').count(), 5);
+            const workshop = await page.innerText('.markdown-section');
+            assert.match(workshop, /同一场景最多开工 3 次/);
+            assert.match(workshop, /第 2 次移除 1 个成功，第 3 次移除 2 个成功/);
+            assert.match(workshop, /洗翠巨重球和飞梭球不(?:提供|接受)常规代工/);
+            assert(refs.includes('mine?id=星陨水晶窟'));
+            const kit = tables.locator('tbody tr').filter({hasText:'便携精密工坊箱'});
+            assert.equal(await kit.locator('td').nth(1).innerText(), '2,500');
+            assert.equal(await kit.locator('td').last().innerText(), '核心◆');
+            assert.doesNotMatch(await page.innerText('.markdown-section'), /\[!|\*\*|\{\{/);
+        }
+        if (route === 'fishing') {
+            const tables = page.locator('.markdown-section table');
+            const waters = tables.filter({hasText:'特别访客与条件'});
+            assert.deepEqual(await waters.evaluateAll(nodes => nodes.map(t => t.tBodies[0].rows.length)), [3, 3, 2, 2]);
+            assert.equal(await tables.filter({hasText:'1D6'}).locator('tbody tr').count(), 12);
+            assert.equal(await tables.locator('img.ball-icon').count(), 5);
+            assert(refs.includes('itemprice?id=垂钓装备（汉化组-diy）'));
+            assert.doesNotMatch(await page.innerText('.markdown-section'), /\[!|\*\*|\{\{/);
+        }
+        if (route === 'mine') {
+            const tables = page.locator('.markdown-section table');
+            const walls = tables.filter({hasText:'正面征兆'});
+            assert.deepEqual(await walls.evaluateAll(nodes => nodes.map(t => t.tBodies[0].rows.length)), [4,4,4,4,4,4]);
+            const plates = await walls.evaluateAll(nodes => nodes.map(t =>
+                Array.from(t.tBodies[0].rows).filter(row => row.cells[2].textContent.includes('铁板'))
+                    .map(row => row.cells[1].textContent.trim())));
+            assert(plates.every(wall => wall.length === 1));
+            assert.deepEqual(new Set(plates.flat()), new Set(['○','○○','○○○']));
+            const methods = tables.filter({hasText:'漂亮一镐的额外选择'});
+            assert.deepEqual(await methods.locator('tbody td:first-child').allInnerTexts(), ['镐子（加 1 骰）','锤子（不加骰）']);
+            const drill = tables.locator('tbody tr').filter({has:page.locator('td:first-child', {hasText:'挖洞钻'})});
+            assert.equal(await drill.locator('td').nth(1).innerText(), '500₽');
+            const collapse = tables.filter({hasText:'裂纹和检定结果'});
+            assert.equal(await collapse.locator('tbody td').first().innerText(), '超过 6 格，或正好 6 格且失败');
+            assert.equal(await tables.filter({hasText:'1D6'}).locator('tbody tr').count(), 4);
+            assert(refs.includes('itemprice?id=露营与随身装备'));
+            assert.doesNotMatch(await page.innerText('.markdown-section'), /\[!|\*\*|\{\{/);
+        }
+        if (route === '03-character-creation') assert(refs.includes('careers?id=十种职业'));
+        if (route === '06-training') assert(refs.includes('egg'));
+        if (route === 'cooking') assert(refs.includes('egg?id=野餐与蛋'));
+        if (route === '07-items') {
+            assert(refs.includes('camp'));
+            assert(refs.includes('jobs?id=冷泉镇委托板'));
+            assert(refs.includes('careers?id=装备改装'));
+        }
+        if (route === 'cooking') {
+            assert(refs.includes('camp?id=今晚谁守第一班'));
+            assert(refs.includes('camp?id=八套营地模块'));
+            assert(refs.includes('careers?id=营地与烹饪'));
+            assert(refs.includes('careers?id=十种职业'));
+            const packing = await page.locator('.markdown-section li').filter({hasText:'保鲜与跨夜'}).innerText();
+            assert.match(packing, /冰盒.*一份.*当天.*备餐柜.*两份.*次日中午不降阶/);
+        }
+        if (route === 'itemprice') {
+            assert(refs.includes('camp?id=营地规格'));
+            assert(refs.includes('camp?id=家的感觉'));
+        }
+        if (['research', 'workshop', 'egg', 'camp', 'jobs', 'careers'].includes(route)) {
+            const tables = page.locator('.markdown-section .cooking-table');
+            const counts = await tables.evaluateAll(nodes => nodes.map(t => t.tBodies[0].rows.length));
+            assert.doesNotMatch(await page.innerText('.markdown-section'), /\[!|\*\*|\{\{|\.md\)/);
+            if (route === 'careers') {
+                assert.deepEqual(counts, [3,10,3,9,6,5,4]);
+                const rules = await page.innerText('.markdown-section');
+                assert.doesNotMatch(rules, /打八折|最多省 100₽/);
+                assert.match(rules, /下次扎营休整或找到工作台才能再试/);
+                assert.match(rules, /夜光表盘[\s\S]*辨向.*1 骰减值.*强磁源/);
+                const careers = await tables.nth(1).evaluate(table => Object.fromEntries(
+                    Array.from(table.tBodies[0].rows, row => [row.cells[0].textContent.trim(),
+                        [row.cells[2].textContent, row.cells[3].textContent]])));
+                assert.match(careers['机械师'][1], /专业工作台.*载具.*归还/);
+                assert.match(careers['模特'][1], /后台.*演出服.*归还/);
+                assert.match(careers['医护员'][0], /整次中药.*一瓶能量饮料.*15 分钟/);
+                assert.match(careers['露营厨师'][0], /占一个.*瓦斯弹级.*一份.*秘传调味料/);
+                assert.match(careers['精灵球工匠'][0], /本会损失.*免掷一次残壳拆件/);
+                for (const ref of ['jobs?id=完工与交接', 'balls?id=制球配方', 'garden?id=分包与浓煎',
+                    'workshop?id=机巧合成机', 'itemprice?id=装备改装配件（汉化组-diy）']) assert(refs.includes(ref));
+                parts = await tables.filter({hasText:'适用装备'}).locator('tbody tr').evaluateAll(rows =>
+                    rows.map(row => Array.from(row.cells).slice(0,3).map(cell => cell.textContent.trim())));
+                assert.equal(new Set(parts.map(row => row[0])).size, 20);
+            } else if (route === 'jobs') {
+                assert(refs.includes('careers?id=本行零工'));
+                assert.deepEqual(counts, [7,5,6,5,4,4,6]);
+                assert(refs.includes('research?id=谁把渡船搬走了'));
+                assert(refs.includes('06-training?id=训练课程'));
+                assert(refs.includes('06-training?id=招式传授者'));
+                assert(refs.includes('cooking?id=精选普通调味料'));
+                assert.match(await tables.first().innerText(), /胡椒、番茄酱、蛋黄酱/);
+                assert.match(await tables.nth(3).innerText(), /75₽ 的口粮付 67₽，两份合购付 135₽/);
+                assert.equal(await page.locator('.markdown-section .dice-pool[data-n="7"]').count(), 1);
+                assert.match(await tables.first().innerText(), /900₽，或一袋星星沙子/);
+            } else if (route === 'camp') {
+                assert(refs.includes('careers?id=随队护理'));
+                assert.deepEqual(counts, [5,5,6,7,5,8,6]);
+                assert(refs.includes('itemprice?id=营地模块（汉化组-diy）'));
+                campModules = await tables.filter({hasText:'折叠靶架'}).locator('tbody tr').evaluateAll(rows =>
+                    rows.map(row => [row.cells[0].textContent.trim(), row.cells[1].textContent.trim()]));
+                assert.equal(campModules.length, 8);
+                const camp = await page.innerText('.markdown-section');
+                assert.match(camp, /无人守夜时.*响铃示警.*不再加骰/);
+                assert.match(camp, /(?:无|没有)帐篷或其他遮蔽.*护理隔间或遮光育苗棚/);
+                assert.match(camp, /至多存放?两份.*次日中午而?不降阶/);
+            } else if (route === 'egg') {
+                assert.deepEqual(counts, [4,3,4,6,6,4,3]);
+                assert(refs.includes('itemprice?id=孵蛋与培育物资（汉化组-diy）'));
+                assert(refs.includes('08-pokedex?id=蚊香蝌蚪'));
+                assert.equal(await page.locator('.markdown-section .dice-pool[data-n="6"]').count(), 1);
+                const egg = await page.innerText('.markdown-section');
+                assert.match(egg, /帮手、装备和食力合计最多加 3 骰/);
+                assert.match(egg, /后代的非战斗技能检定加 1 骰.*每只后代每场景限一次/);
+                assert.match(egg, /每颗蛋限一次，换箱或改装不重置/);
+                assert.match(egg, /当天休息时额外恢复 1 点意志值/);
+                assert.match(egg, /奇遇力 Lv\.2.*酌情决定/);
+                assert.match(egg, /奇遇力 Lv\.3.*直接商定.*用掉这次奇遇/);
+                assert.match(egg, /幼体首次失败可以再试一次/);
+                assert.match(egg, /把任务难度作为额外成功数/);
+                assert(refs.includes('06-training?id=训练课程'));
+                assert(refs.includes('camp?id=到点才恢复'));
+            } else if (route === 'research') {
+                assert.deepEqual(counts, [4,4,3,4,5,4,8,6]);
+                assert(refs.includes('10-abilities?id=储水'));
+                assert(refs.includes('workshop?id=研究所终端'));
+                assert(refs.includes('cooking?id=投其所好：口味偏好'));
+                assert(refs.includes('jobs?id=冷泉镇委托板'));
+                const research = await page.innerText('.markdown-section');
+                assert.match(research, /借用机只收录本地区的?资料，(?:不能|无法)安装图鉴升级/);
+                assert.match(research, /刚建档就能接下?一次入门委托/);
+                assert.match(research, /0 个成功[，,]?也只差 2 个，属于普通失败/);
+                assert.match(research, /600₽ × 1.5 ＝ 900₽ 抵用额/);
+                assert.doesNotMatch(research, /封印骰/);
+            } else {
+                assert.deepEqual(counts, [3,3,3,4,3,5,6]);
+                assert.match(await page.innerText('.markdown-section'), /半费扣 750₽，还剩 150₽ 抵用额/);
+                assert(refs.includes('balls?id=制球配方'));
+                assert(refs.includes('06-training?id=招式学习器与招式记录'));
+            }
         }
         if (route === 'appendix-glossary') {
             assert.match(await page.innerText('.markdown-section'), /吃剩的东西\s+Leftovers/);
@@ -572,9 +760,10 @@ async function checkReader(page, base) {
                     box('.book-brand h1').right <= box('.book-actions').left;
             });
             assert(fits, route + ' 布局溢出 ' + width);
-            if (route === 'cooking' && width <= 760) {
-                assert(await page.locator('.cooking-table').evaluateAll(nodes =>
-                    nodes.length === 13 && nodes.every(t => t.scrollWidth <= t.clientWidth + 1)));
+            if (['balls', 'garden', 'fishing', 'mine', 'research', 'workshop', 'egg', 'camp', 'jobs', 'careers'].includes(route) || (route === 'cooking' && width <= 760)) {
+                assert(await page.locator('.cooking-table').evaluateAll((nodes, expected) =>
+                    nodes.length === expected && nodes.every(t => t.scrollWidth <= t.clientWidth + 1),
+                    {cooking:13, garden:8, balls:8, fishing:13, mine:14, research:8, workshop:7, egg:7, camp:7, jobs:7, careers:7}[route]));
             }
         }
         await page.click('#paperToggle');
@@ -678,6 +867,62 @@ async function checkReader(page, base) {
     await page.fill('.item-filter input', '珍稀热锅主材');
     assert.equal(await shown.count(), 1);
     assert.match(await shown.innerText(), /800/);
+    await page.fill('.item-filter input', '球果工坊');
+    assert.equal(await shown.count(), 8);
+    await page.fill('.item-filter input', '田野调查装备');
+    assert.deepEqual(await shown.locator('td:nth-child(2)').allInnerTexts(), ['150','400','800','100']);
+    assert.equal(await shown.locator('a[href^="#/research"]').count(), 4);
+    await page.fill('.item-filter input', '装备改装配件');
+    assert.match(await shown.filter({hasText:'夜光表盘'}).innerText(), /1 骰生存减值.*强磁/);
+    assert.deepEqual(await shown.evaluateAll(rows => rows.map(row => [
+        row.cells[0].textContent.trim(), row.cells[1].textContent.trim(),
+        row.cells[2].querySelector('a[href^="#/careers?id="]').textContent.trim()
+    ])), parts);
+    await page.fill('.item-filter input', '营地模块');
+    assert.deepEqual(await shown.evaluateAll(rows =>
+        rows.map(row => [row.cells[0].textContent.trim(), row.cells[1].textContent.trim()])), campModules);
+    assert.equal(await shown.locator('a[href="#/camp?id=八套营地模块"]').count(), 8);
+    await page.fill('.item-filter input', '保鲜备餐柜 800');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /两份.*次日中午不降阶/);
+    await page.fill('.item-filter input', '护理隔间 1500');
+    assert.equal(await shown.count(), 1);
+    await page.fill('.item-filter input', '孵蛋与培育物资');
+    assert.deepEqual(await shown.locator('td:nth-child(2)').allInnerTexts(), ['800','3,500','3,500','非卖品','非卖品']);
+    assert.equal(await shown.locator('a[href^="#/egg"]').count(), 5);
+    assert.equal(await shown.locator('td.item-description').count(), 5);
+    for (const [query, target] of [['红线 亲子配合','亲代的纪念物'], ['治愈球 意志值','第一颗精灵球'], ['便携孵蛋箱 每颗蛋','护蛋装备']]) {
+        await page.fill('.item-filter input', query);
+        assert.equal(await shown.count(), 1, query);
+        assert.equal(await shown.locator('a[href="#/egg?id=' + target + '"]').count(), 1, query);
+    }
+    await page.fill('.item-filter input', '生态孵蛋器 3500');
+    assert.equal(await shown.count(), 1);
+    await page.fill('.item-filter input', '垂钓装备');
+    assert.equal(await shown.count(), 5);
+    for (const [tool, price] of [['探险工具组','300'], ['挖洞钻','500'], ['专业采矿套件','1,500'], ['探宝器','3,000']]) {
+        await page.fill('.item-filter input', tool);
+        assert.equal(await shown.count(), 1);
+        assert.equal(await shown.locator('td').nth(1).innerText(), price);
+        assert.equal(await shown.locator('a[href^="#/mine"]').count(), 1);
+    }
+    await page.fill('.item-filter input', '厉害钓竿 3500');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /3,500/);
+    await page.fill('.item-filter input', '园艺与营地药箱');
+    assert.equal(await shown.count(), 11);
+    await page.fill('.item-filter input', '豪华温室培养箱 3500');
+    assert.equal(await shown.count(), 1);
+    assert.match(await shown.innerText(), /3,500/);
+    await page.fill('.item-filter input', '便携精密工坊箱 2500');
+    assert.equal(await shown.count(), 1);
+    assert.equal(await shown.locator('td').nth(1).innerText(), '2,500');
+    assert.match(await shown.innerText(), /保住核心/);
+    for (const query of ['南国贝壳 回线芯', '海边的玻璃 水密壳', '月之石 月石碎晶']) {
+        await page.fill('.item-filter input', query);
+        assert.equal(await shown.count(), 1, query);
+        assert.equal(await shown.locator('a[href^="#/balls"]').count(), 1);
+    }
     await page.fill('.item-filter input', '卡娜莉 1300');
     assert.equal(await shown.count(), 1);
     assert.match(await shown.innerText(), /1,300/);
@@ -838,6 +1083,28 @@ async function checkDice(page, base) {
 
 async function checkOffline(page, base) {
     await page.goto(base);
+    const status = page.locator('#offlineStatus');
+    const progress = (files.size - 1) + '/' + files.size;
+    await status.filter({hasText:progress}).waitFor({timeout:60000});
+    assert.match(await status.innerText(), /正在下载离线规则书/);
+    const other = await page.context().newPage();
+    await other.setViewportSize({width:320, height:740});
+    await other.goto(base);
+    await other.locator('#offlineStatus').filter({hasText:progress}).waitFor({timeout:10000});
+    // 只推进第二个页面的时钟，下载本身仍在真实的 Service Worker 里进行。
+    await other.evaluate(() => {
+        const now = Date.now;
+        Date.now = () => now() + 25000;
+    });
+    await other.locator('#offlineStatus').filter({hasText:'暂时没有新进度'}).waitFor({timeout:5000});
+    assert(await other.locator('#offlineStatus').evaluate(el => el.scrollWidth <= el.clientWidth));
+    await other.close();
+    await page.goto(base + '#/00-introduction');
+    await page.locator('#bookNotice button').filter({hasText:'关闭'}).click();
+    await page.goto(base + '#/');
+    await status.filter({hasText:progress}).waitFor();
+    assert(await page.locator('#bookNotice').isHidden());
+    interruptLast();
     await page.waitForFunction(() => document.querySelector('#bookNotice')?.textContent.includes('离线更新未完成'), null, {timeout:60000});
     assert.equal(interruptions, 3, '正文中断时应尝试三次');
     const remaining = await page.evaluate(async () => {
@@ -846,8 +1113,9 @@ async function checkOffline(page, base) {
     });
     assert.equal(remaining, files.size - 1);
     updatePhase = 1;
-    await page.reload();
+    await Promise.all([page.waitForEvent('load'), status.getByRole('button', {name:'刷新重试'}).click()]);
     await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated', null, {timeout:60000});
+    await status.filter({hasText:'离线准备完成'}).waitFor();
     assert.deepEqual(resumedDownloads, [interrupted], '再次安装仅应补齐中断文件');
     console.log('通过正文断流重试与续传检查');
     const count = await page.evaluate(async () => {
@@ -858,17 +1126,36 @@ async function checkOffline(page, base) {
     await page.context().setOffline(true);
     await page.reload();
     await page.waitForSelector('.cover');
-    await page.goto(base + '#/cooking');
-    await page.waitForSelector('.cooking-table');
-    await page.click('#skinToggle');
-    assert.equal(await page.getAttribute('html', 'data-skin'), 'classic');
-    await page.evaluate(() => Promise.all(Array.from(document.querySelectorAll('.markdown-section img'), img => {
-        img.loading = 'eager';
-        return img.decode();
-    })));
+    await status.filter({hasText:'离线准备完成'}).waitFor();
+    assert(await page.locator('#bookNotice').isHidden());
+    console.log('通过下载进度、跨标签页、关闭提示与离线重开检查');
+    for (const [route, selector] of [
+        ['careers', '.cooking-table img[alt="山地自行车"]'],
+        ['jobs', '.cooking-table img[alt="星星沙子"]'],
+        ['camp', '.cooking-table img[alt="小号露营帐篷"]'],
+        ['egg', '.cooking-table img[alt="红线"]'],
+        ['research', '.cooking-table img[alt="宝可梦图鉴"]'],
+        ['workshop', '.cooking-table img[alt="招式记录·变化"]'],
+        ['mine', '.cooking-table img[alt="水之石"]'],
+        ['fishing', '.cooking-table img[alt="诱饵球"]'],
+        ['balls', '.markdown-section .ball-icon'],
+        ['garden', '.cooking-table img[alt="比巴果"]'],
+        ['cooking', '.cooking-table.paired-flavors']
+    ]) {
+        await page.goto(base + '#/' + route);
+        await page.waitForSelector(selector);
+        if (route === 'cooking') {
+            await page.click('#skinToggle');
+            assert.equal(await page.getAttribute('html', 'data-skin'), 'classic');
+        }
+        await page.evaluate(() => Promise.all(Array.from(document.querySelectorAll('.markdown-section img'), img => {
+            img.loading = 'eager';
+            return img.decode();
+        })));
+    }
     await page.click('#skinToggle');
     await page.goto(base + '#/');
-    console.log('通过离线烹饪表格、配图与皮肤切换检查');
+    console.log('通过离线 DIY 表格、配图与皮肤切换检查');
     // 逐章离线首次打开，验证懒加载插图也能从完整离线包解码。
     await page.waitForSelector('.cover');
     const chapters = await page.locator('.sidebar-nav a:has(.side-icon)').evaluateAll(links => links.map(a => a.hash.slice(2)));
@@ -969,7 +1256,8 @@ async function main() {
     try {
         const errors = [];
         for (const [fn, prefix] of [[checkReader,'read/'], [checkOffline,'offline/']]) {
-            const page = await browser.newPage({hasTouch:true});
+            const context = await browser.newContext({hasTouch:true});
+            const page = await context.newPage();
             page.setDefaultTimeout(10000);
             // 首次载入与整页刷新可能超过 10 秒，普通交互仍限 10 秒。
             page.setDefaultNavigationTimeout(35000);

@@ -38,6 +38,19 @@ def book_files(root):
     return paths
 
 
+def edition_hash(files, chapters, tools):
+    """两个下载版本共用站点输入，排除各自生成的下载信息以免循环重建。"""
+    inputs = [f for f in files if f.startswith(('assets/', 'vendor/')) and f not in ('assets/edition.js', 'assets/epub.js')]
+    inputs += ['index.html', *chapters, '_dev/cache_manifest.py', '_dev/render_book.cjs', *tools]
+    digest = hashlib.sha256()
+    for name in inputs:
+        data = (ROOT / name).read_bytes()
+        if not name.endswith(('.png', '.webp')):
+            data = data.replace(b'\r\n', b'\n')
+        digest.update(name.encode() + b'\0' + hashlib.sha256(data).digest())
+    return digest.hexdigest()
+
+
 def webp_size(path):
     """只读 WebP 文件头。让一键发布保持只依赖标准库。"""
     with path.open('rb') as src:

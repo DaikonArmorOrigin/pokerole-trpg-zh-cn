@@ -33,7 +33,28 @@
 | <img class="item-icon" width="18" height="18" src="assets/img/item-regional-map.webp" alt="地区地图">地区地图 | 150 | 标出所在地区的路线、城镇与宝可梦中心。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-compass.webp" alt="指南针">指南针 | 100 | 能够指向正确的方向。注：请远离磁铁。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-pokedex.webp" alt="宝可梦图鉴">宝可梦图鉴 | 5,000 | 收录本地区宝可梦基础资料的电子百科，可以自己补充研究记录。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-pokedex-upgrade.webp" alt="图鉴升级">图鉴升级 | 2,500 | 把新地区宝可梦的资料加进你的图鉴。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-pokedex-upgrade.webp" alt="图鉴升级">图鉴升级 | 2,500 | 把新地区宝可梦的资料加进你的图鉴。<a href="#/research?id=田野装备">研究所借用机（DIY）</a>须先买断才能升级。 |
+| 探险工具组（DIY） | 300 | 矿镐与岩锤各一把。可在<a href="#/mine?id=镐子与锤子">采矿</a>时切换两种手法。 |
+| 挖洞钻（DIY） | 500 | 一次性消耗品。可向<a href="#/mine?id=玉石与登山男">登山男</a>用2颗小玉石换取。在稳固的洞壁开辟临时秘密基地，供全队扎营和摆放石像。 |
+| 专业采矿套件（DIY） | 1,500 | 含细凿、减震锤、护目镜与采样刷。人类主手采矿加1骰，锤击<a href="#/mine?id=翻牌与铁板">铁板</a>免反震裂纹。 |
+| 探宝器（DIY） | 3,000 | <a href="#/mine?id=采矿装备与探脉">开挖前探脉</a>，掷洞察＋科学，难度2。成功预看1张牌背或探明守洞住客。 |
+
+> [!tip] 营地规格与移动秘密基地（汉化组 DIY）
+>
+> 睡袋和帐篷能照顾几人、挡住哪些访客，见<a href="#/camp?id=营地规格">营地规格</a>。下列八套模块各带专属精灵球，扎营时按全营名额选用。
+
+### 营地模块（汉化组 DIY）
+
+| 道具 | 价格 | 说明 |
+|------|--------:|------|
+| 折叠靶架 | 1,200 | 一只伙伴在<a href="#/camp?id=八套营地模块">定点训练</a>的首次任务掷骰加1骰，每晚一次。 |
+| 护理隔间 | 1,500 | 一张干燥床位。为床上伤员<a href="#/camp?id=八套营地模块">急救或按摩</a>时医术加1骰。 |
+| 图鉴工作桌 | 1,000 | 凭样本和对照记录做一次<a href="#/camp?id=八套营地模块">离场分析</a>，可补机制证据。 |
+| 遮光育苗棚 | 800 | 为一盆树果或一颗蛋<a href="#/camp?id=八套营地模块">挡一次普通风沙或降雪</a>。 |
+| 行军工匠台 | 1,400 | 每晚一次<a href="#/camp?id=八套营地模块">非烹饪工艺</a>加1骰，仍须备齐工具。 |
+| 保鲜备餐柜 | 800 | 当晚新做的<a href="#/camp?id=八套营地模块">三明治便当</a>至多两份，可破例留到次日中午不降阶。 |
+| 警戒光声桩 | 1,200 | <a href="#/camp?id=八套营地模块">有人守夜</a>时发现来客加1骰，无人守夜时改为响铃示警。开启会暴露位置。 |
+| 休闲吊床垫 | 900 | 一人免睡袋腰酸。每晚<a href="#/camp?id=八套营地模块">安抚一只搭档</a>，一次共情或取悦加1骰。 |
 
 ### 交通工具
 
@@ -41,7 +62,7 @@
 |------|--------:|------|
 | <img class="item-icon" width="18" height="18" src="assets/img/item-mountain-bike.webp" alt="山地自行车">山地自行车 | 1,500 | 全地形通吃，赶路速度翻倍。但这个价钱简直离谱。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-inflatable-boat.webp" alt="充气艇">充气艇 | 1,000 | 两人用的小船。可以让宝可梦拖着你走，也可以自己划。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-fishing-rod.webp" alt="钓竿">钓竿 | 300 | 用来钓生活在水下的宝可梦。记得选对饵，不然保证空军。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-fishing-rod.webp" alt="钓竿">钓竿 | 300 | 用来钓生活在水下的宝可梦。在<a href="#/fishing">垂钓扩展（DIY）</a>中算基础钓竿。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-saddle.webp" alt="骑乘鞍">骑乘鞍 | 500 | 绑在体型够大的宝可梦身上的鞍具。骑着宝可梦跑，确实带劲！ |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-sled.webp" alt="雪橇">雪橇 | 400 | 让一只大个子或几只小个子宝可梦拉着你，在雪地、沙地或任何平滑地面上滑行！ |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-hang-glider.webp" alt="滑翔翼">滑翔翼 | 3,000 | 没有飞行宝可梦？没关系。用它滑过天空——只是落地时要多加小心。 |
@@ -49,6 +70,54 @@
 > [!rule] 使用交通工具会缩短赶路时间
 >
 > 相关的技能检定难度，也可以由叙事者酌情下调。
+
+### 垂钓装备（汉化组 DIY）
+
+*<a href="#/fishing">浮标沉下去的时候</a>收录守钓、速钓和水底打捞。上方的钓竿（300₽）就是基础钓竿，水面难度达到3时拉竿少1骰。两种进阶钓竿都免除此惩罚。*
+
+| 道具 | 价格 | 说明 |
+| --- | ---: | --- |
+| **好钓竿** | 1,200 | 拉竿加1骰。 |
+| **厉害钓竿** | 3,500 | 读漂、拉竿各加1骰。拉竿大失败只断线丢饵，保住钓竿。 |
+| **小贩风味饵** | 50 | 单一口味，每份可挂钩或打窝一次。 |
+| **手工拟饵** | 材料约100 | 自制时选1种属性，可反复使用，不能打窝。断线时落水。 |
+| **自制浮标或改装线组** | 材料约50 | <a href="#/fishing?id=钓具与工艺">工艺检定</a>成功，指定水域的下一竿读漂或拉竿加1骰。也可用这份材料修竿。 |
+
+### 田野调查装备（汉化组 DIY）
+
+| 装备 | 价格 | 说明 |
+| --- | ---: | --- |
+| 田野采样与拓印盒 | 150 | 保存样品，采集<a href="#/research?id=四类证据">痕迹</a>时难度降1，最低1。 |
+| 静音观鸟望远镜 | 400 | 远距离观察<a href="#/research?id=四类证据">行为</a>时难度降1，最低1。 |
+| 即时生态相机 | 800 | 附10张相纸。随稿附关键照片，每份付酬专题补贴100₽。<a href="#/research?id=交稿领酬">改存抵用额</a>时补贴也按1.5倍折算。 |
+| 生态相纸（10张） | 100 | <a href="#/research?id=田野装备">田野拍摄</a>每次消耗一张。 |
+
+### 装备改装配件（汉化组 DIY）
+
+以下为配件试价，不含原装备。每件装备同时装一件，拆下可再用。工时与零碎抵扣见<a href="#/careers?id=装备改装">装备改装</a>。
+
+| 配件 | 价格（₽） | 说明 |
+| --- | ---: | --- |
+| 多功能货架 | 300 | <a href="#/careers?id=赶路与水上交通">山地自行车</a>。平路可带蛋箱、小型宝可梦或培养盆。 |
+| 宽胎防滑轮组 | 350 | <a href="#/careers?id=赶路与水上交通">山地自行车</a>。抵消打滑的1骰减值。 |
+| 车轮发电探照灯 | 300 | <a href="#/careers?id=赶路与水上交通">山地自行车</a>。骑行时照明。 |
+| 锚钩与稳流拖绳 | 250 | <a href="#/careers?id=赶路与水上交通">充气艇</a>。抵消颠簸的1骰减值。 |
+| 玻璃底观察窗 | 400 | <a href="#/careers?id=赶路与水上交通">充气艇</a>。观察清水下的动静。 |
+| 侧担架 | 400 | <a href="#/careers?id=赶路与水上交通">骑乘鞍</a>。缓步转运伤员或易碎品。 |
+| 双人副鞍 | 350 | <a href="#/careers?id=赶路与水上交通">骑乘鞍</a>。多带一名乘客。 |
+| 冰爪滑刃 | 250 | <a href="#/careers?id=赶路与水上交通">雪橇</a>。下坡制动。 |
+| 稳定尾翼 | 600 | <a href="#/careers?id=赶路与水上交通">滑翔翼</a>。抵消侧风的1骰减值。 |
+| 小号防风外帐 | 400 | <a href="#/careers?id=营地与烹饪">小号露营帐篷</a>。风雨中加固帐篷。 |
+| 大号防风外帐 | 800 | <a href="#/careers?id=营地与烹饪">大号露营帐篷</a>。风雨中加固帐篷。 |
+| 驱避熏炉 | 350 | <a href="#/careers?id=营地与烹饪">大小号露营帐篷</a>。借烟迹辨别来客方向。 |
+| 充气防潮垫 | 250 | <a href="#/careers?id=营地与烹饪">睡袋</a>。免去连续露宿的腰酸。 |
+| 恒温保鲜冰盒 | 300 | <a href="#/careers?id=营地与烹饪">野餐组合</a>。一份便当当天不降阶。 |
+| 双灶分锅架 | 900 | <a href="#/careers?id=营地与烹饪">露营炉具与炊具</a>。热锅多一个主导口味。 |
+| 响铃轮 | 150 | <a href="#/careers?id=垂钓与养护">钓竿</a>。盲拉免去读漂失手的减值。 |
+| 取样夹 | 200 | <a href="#/careers?id=垂钓与养护">钓竿</a>。松线带回痕迹。 |
+| 声纹与足迹分析插件 | 600 | <a href="#/careers?id=垂钓与养护">宝可梦图鉴</a>。按声音或足迹辨种。 |
+| 夜光表盘 | 150 | <a href="#/careers?id=垂钓与养护">指南针</a>。夜间或雾中辨向抵消视线受阻的1骰生存减值，仍受强磁干扰。 |
+| 香氛护理盒 | 250 | <a href="#/careers?id=垂钓与养护">美容套装</a>。消耗偏好树果，多记一次美容。 |
 
 ### 防护道具
 
@@ -150,7 +219,7 @@
 
 ### 树果
 
-树果按稀有度分三档：**常见 / 少见 / 稀有**。
+树果按稀有度分三档：**常见 / 少见 / 稀有**。启用<a href="#/garden?id=随身果园">随身果园（DIY）</a>时，按此分档查成熟天数和收成。
 
 *你说的对，但是我们的规则书不提供树果的直接售卖，想和原作一样在大超市买树果请叙事者自由心证。*
 
@@ -321,7 +390,7 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-poke.webp" alt="精灵球">精灵球<br><span class="ball-note">用于投向野生宝可梦并将其捕捉的球。它是胶囊样式的。</span> | 4骰 | 200 | —— |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-great.webp" alt="超级球">超级球<br><span class="ball-note">捕捉宝可梦的道具，比精灵球的性能高。</span> | 6骰 | 600 | —— |
 | <img class="ball-icon" width="18" height="18" src="assets/img/ball-ultra.webp" alt="高级球">高级球<br><span class="ball-note">有很高的几率可以捕捉到宝可梦的精灵球。</span> | 8骰 | 1,200 | —— |
-| <img class="ball-icon" width="18" height="18" src="assets/img/ball-heal.webp" alt="治愈球">治愈球<br><span class="ball-note">有点温柔的球。能回复捉到的宝可梦的HP并治愈异常状态。</span> | 4骰 | 300 | 收服后 HP 回满，异常状态一并解除。 |
+| <img class="ball-icon" width="18" height="18" src="assets/img/ball-heal.webp" alt="治愈球">治愈球<br><span class="ball-note">有点温柔的球。能回复捉到的宝可梦的HP并治愈异常状态。</span> | 4骰 | 300 | 收服后 HP 回满，异常状态一并解除。<a href="#/egg?id=第一颗精灵球">安稳破壳的幼体（DIY）</a>当天绑定，首日休息时还可恢复1点意志值，限一次且不超过上限。 |
 
 > [!tip] 怎么用精灵球
 >
@@ -329,7 +398,7 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 
 ### 定制球（非卖品）
 
-定制球不出售，但备齐材料、通过**工艺**检定后可以自己制作，带*的是基础值，具体看说明。
+定制球不出售。想用**工艺**技能制作其中一部分，可查<a href="#/balls?id=制球配方">球果工坊配方（DIY）</a>。带 * 的是基础值，具体看说明。
 
 | 精灵球 | 封印强度 | 效果 |
 |------|:---:|------|
@@ -381,7 +450,7 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 > [!rule] 古代的球整体低一档
 >
 > 以原规则书里那枚**旧式精灵球**3骰，比现代精灵球少1颗，视作古代与现在的技术差距，所以洗翠的精灵球封印强度更弱。<br>
-> 但是我们加入了工艺DIY系统，可以自己搓球了。<br>
+> 想自己搓球？去球果工坊看看<a href="#/balls?id=洗翠古法升级">洗翠两系的升级配方</a>。<br>
 > *唉，回来吧，宝可梦LA，我最骄傲的信仰。*
 
 > [!tip] 这里的「沉重球」不是上面那枚
@@ -426,6 +495,49 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 | <img class="item-icon" width="18" height="18" src="assets/img/item-smoke-poke-tail.webp" alt="珍稀热锅主材">珍稀热锅主材 | 800 | 烟熏尾巴、香料组合、超极粉等上等主材（每队1份，也可野外采集），烹饪成功基础恢复6点HP并恢复1点致命伤害。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-salt.webp" alt="常规调味料">常规调味料（盐／胡椒等） | 90–450 | 盐、胡椒、番茄酱、蛋黄酱、莓果酱、黄油、橄榄油、辣酱、咖喱粉等，用于赋予Lv.1–Lv.2食力。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-sweet-herba-mystica.webp" alt="秘传调味料">秘传调味料（5种） | —— | 甜／咸／酸／苦／辣五种幻之调味料，商店无售，仅作冒险稀缺战利品；可解锁Lv.3顶级食力与奇遇力。 |
+
+### 园艺与营地药箱物资（汉化组 DIY）
+
+*<a href="#/garden">随身果园、营地药箱与荒野工艺</a>为可选扩展。每名照料者限用一套培养器材，每盆每批限用一份肥土。<a href="#/garden?id=肥土与堆肥">堆肥配方</a>和<a href="#/garden?id=营地药箱">配药方法</a>可在营地查用。*
+
+| 道具 | 价格 | 说明 |
+| --- | ---: | --- |
+| 随身培养盆 | 500 | 照料1盆。附专属收纳球，收起时停止生长。 |
+| 豪华温室培养箱 | 3,500 | 照料2盆，可单人杂交。附收纳球，自带补光，抵御常规恶劣天气，箱内收成保鲜5天。仍须补水。 |
+| 速速肥 | 150 | 成熟少1圈，最低2圈。断水时无法用伙伴护持。 |
+| 湿湿肥 | 150 | 自带2次护持，可应对缺水或常规恶劣天气。仍须在球外照料并有光照。 |
+| 硕果肥 | 250 | 常见、少见果多收1颗。 |
+| 吃惊肥 | 250 | 并盆杂交时多掷2枚变异概率骰，同组限一次。 |
+| 超效肥 | 非卖品 | 用亚开果或香罗果1颗加任意树果2颗堆肥。兼具速速肥、硕果肥和吃惊肥的效果，稀有果也多收1颗。断水时不能靠伙伴护持。 |
+| 适生土 | 非卖品 | 在原生地采集或完成园丁委托。对应品种的稀有果可收2颗。 |
+| 场地灵壤 | 非卖品 | 采自秘境。收获时额外结出1颗与土壤对应的场地种子。 |
+| 药包耗材 | 50 | 每份含油纸、洁净瓶、敷布与封口蜡。用于配药、保存树果与营地手作。 |
+| 便携药研与蒸馏壶 | 1,500 | 野外配药加1骰，并免除难度3药方的简陋环境惩罚。 |
+
+### 球果工坊物资（汉化组 DIY）
+
+*制球、拆件和贴纸的用法见<a href="#/balls">球果工坊与出场贴纸</a>。普通料在产地或工坊补货，特殊材料★与稀有核心◆没有常规售价。*
+
+| 道具 | 价格 | 效果 |
+|------|--------:|------|
+| 便携制球工具包 | 500 | 制作难度1–2的球和贴纸，可拆件。 |
+| 便携精密工坊箱 | 2,500 | 可做全部配方、拆件和修复。野外制球大失败时保住核心◆，升级底球仍会损毁。 |
+| 移动精密工作站 | 10,000 | 具备精密箱全部功能，制球+2骰，制球大失败时保住核心与升级底球。 |
+| 空白贴膜 | 30 | 每次制作出场贴纸消耗1张。 |
+| 双槽展示球壳 | 300 | 可同时贴2张，符合伙伴属性或个性时可触发共鸣。 |
+| 球果 | 50 | 制球用的果壳，每份可做1颗。 |
+| 玉石 | 100 | 充当封印用的水晶。普通料不能当作<a href="#/mine?id=玉石与登山男">矿区玉石</a>换货。 |
+| 铁块 | 100 | 用于配重或升级洗翠球。 |
+
+### 孵蛋与培育物资（汉化组 DIY）
+
+| 道具 | 价格 | 说明 |
+| --- | ---: | --- |
+| 便携孵蛋箱 | 800 | 减震恒温，免去简陋包裹的减骰。掷聪明或敏捷＋工艺，难度1，可<a href="#/egg?id=护蛋装备">改装内衬</a>。成功后可免去对应的单一环境检定，极端天气除外。每颗蛋限一次，换箱或改装不重置。 |
+| 生态孵蛋器 | 3,500 | 调温调湿，照料蛋的环境检定加2骰。每颗蛋可直接化解一次<a href="#/egg?id=护蛋装备">极端天气</a>。 |
+| 不变之石 | 3,500 | 携带者可抑制进化。孕育时可保留<a href="#/egg?id=亲代的纪念物">地区形态</a>，并将携带者的性格列为候选。不消耗。 |
+| 模仿香草 | 非卖品 | <a href="#/egg?id=模仿香草">营地传艺</a>时可重复使用。战斗中复制对手一次能力提升，用后消耗。 |
+| 圆形护符 | 非卖品 | 培育屋赠礼。持有者<a href="#/egg?id=照料检定">照料蛋或安抚幼体</a>时加1骰。 |
 
 ### 美容
 
@@ -474,13 +586,15 @@ HP 掉到一半（向下取整）以下时自动吃下，效果持续时间为�
 | <img class="item-icon" width="18" height="18" src="assets/img/item-water-stone.webp" alt="水之石">水之石 | 5,000 | 封着一汪清亮的水。海底和一些湖底能找到。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-leaf-stone.webp" alt="叶之石">叶之石 | 3,500 | 据说嵌在里面的叶子来自生命之树。森林与丛林里比较常见。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-ice-stone.webp" alt="冰之石">冰之石 | 10,000 | 像一块永不融化的冰，摸起来极冷。只在极地附近有。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-moon-stone.webp" alt="月之石">月之石 | 3,500 | 月光照上去才会泛起幽光，平时就是块普通石头。洞窟里很常见。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-moon-stone.webp" alt="月之石">月之石 | 3,500 | 月光照上去才会泛起幽光，平时就是块普通石头。洞窟里很常见。<a href="#/balls?id=找料与备件">制球（DIY）</a>时每块可磨取1份月石碎晶★，仍可用于进化。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-sun-stone.webp" alt="日之石">日之石 | 3,500 | 红色石头，日光照到时会格外明亮。沙漠和平原能找到。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-shiny-stone.webp" alt="光之石">光之石 | 10,000 | 表面抛光得能看见里面的一团光。稀有，被视为幸运符。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-dusk-stone.webp" alt="暗之石">暗之石 | 10,000 | 像一个小黑洞，会把房间里的光和快乐都吸走。极稀有。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-dawn-stone.webp" alt="觉醒之石">觉醒之石 | 10,000 | 日出时分会发出刺眼的光，持续一分钟。极稀有。 |
 
 ## 招式学习器与记录
+
+启用田野调查时，可带记录和样本去<a href="#/workshop?id=招式记录机">研究所制作一次性 TR（DIY）</a>。
 
 TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只能教**一只**。
 
@@ -543,7 +657,7 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 | <img class="item-icon" width="18" height="18" src="assets/img/item-choice-scarf.webp" alt="讲究围巾">讲究围巾 | 先攻+3；选一个招式获即时反应5；其它招式威力-3。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-choice-specs.webp" alt="讲究眼镜">讲究眼镜 | 选一个特殊招式，威力+3；其它招式威力-3。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-clear-amulet.webp" alt="清净坠饰">清净坠饰 | 持有者的能力不会被其它宝可梦降低。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-destiny-knot.webp" alt="红线">红线 | 这只宝可梦陷入着迷时，对方也会同样着迷。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-destiny-knot.webp" alt="红线">红线 | 这只宝可梦陷入着迷时，对方也会同样着迷。孕育时携带，日后与后代<a href="#/egg?id=亲代的纪念物">亲子配合（DIY）</a>时，后代的非战斗技能检定可加1骰，每场景一次。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-eject-button.webp" alt="逃脱按键">逃脱按键 | 受到伤害后，对携带者触发替换效果。每轮至多触发一次。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-eviolite.webp" alt="进化奇石">进化奇石 | 一阶或二阶宝可梦的物防与特防+1。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-expert-belt.webp" alt="达人带">达人带 | 效果绝佳的招式额外造成1点伤害。 |
@@ -653,7 +767,7 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 *我说规则书经济系统只搓了一半有点太拉了，大家该卖金珠了。*
 
 > [!tip] 价格偏高的那几件
-> 这些东西**没有使用效果**，唯一的用途是卖钱。<br>
+> 这些东西通常用来卖钱。启用<a href="#/balls?id=零碎再利用">球果工坊（DIY）</a>时，部分换金道具也能当材料。表中列的是卖价。<br>
 > 叙事者可以拿它们当战利品、任务报酬，或者“勇者们翻箱倒柜的结果”。<br>
 > 也是队伍在两次冒险之间补充资金的主要来源。
 
@@ -675,7 +789,7 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 |------|--------:|------|
 | <img class="item-icon" width="18" height="18" src="assets/img/item-pretty-wing.webp" alt="美丽之羽">美丽之羽 | 100 | 仅仅只是漂亮，没有任何效果，极其普通的羽毛。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-tiny-mushroom.webp" alt="小蘑菇">小蘑菇 | 250 | 一般的蘑菇，可以低价出售。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-tropical-shell.webp" alt="南国贝壳">南国贝壳 | 1,000 | 美丽的白色贝壳。或许是从温暖的海域那里漂流到这里的。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-tropical-shell.webp" alt="南国贝壳">南国贝壳 | 1,000 | 美丽的白色贝壳。或许是从温暖的海域那里漂流到这里的。<a href="#/balls?id=零碎再利用">制作诱饵球（DIY）</a>时可替代回线芯◆。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-big-mushroom.webp" alt="大蘑菇">大蘑菇 | 2,500 | 珍稀的蘑菇，可以高价出售。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-slowpoke-tail.webp" alt="美味尾巴">美味尾巴 | 4,900 | 非常美味，可以高价出售。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-rare-bone.webp" alt="贵重骨头">贵重骨头 | 5,000 | 在宝可梦考古学上非常贵重的骨头。可以在商店高价出售。 |
@@ -695,6 +809,8 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 
 ### 捡来的零碎
 
+把其中3件摆在<a href="#/camp">移动秘密基地</a>，就能给营地起一个风格标签。每场冒险可借摆件和搭档的一段互动，触发一次<a href="#/camp?id=家的感觉">「家的感觉」</a>。
+
 | 道具 | 售价 | 说明 |
 |------|--------:|------|
 | <img class="item-icon" width="18" height="18" src="assets/img/item-odd-keepsake.webp" alt="神秘摆设">神秘摆设 | 5 | 据说是在远离卡洛斯地区的地方，模仿古时候被称为守护神的宝可梦而制作的摆设。 |
@@ -705,7 +821,7 @@ TM（招式学习器）可以教**好几只**宝可梦，TR（招式记录）只
 | <img class="item-icon" width="18" height="18" src="assets/img/item-marble.webp" alt="弹珠">弹珠 | 150 | 非常圆润的玻璃球。能在透明的球体中看见彩色玻璃的花纹。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-single-earring.webp" alt="一边的耳环">一边的耳环 | 300 | 某人遗失的单只耳环。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-bamboo-shoot-s.webp" alt="小竹笋">小竹笋 | 375 | 小小的珍贵竹笋。在部分美食家中拥有很高人气。 |
-| <img class="item-icon" width="18" height="18" src="assets/img/item-sea-glass.webp" alt="海边的玻璃">海边的玻璃 | 400 | 受到波浪的洗刷从而变成圆形的彩色玻璃片。表面摸起来有点粗糙不平。 |
+| <img class="item-icon" width="18" height="18" src="assets/img/item-sea-glass.webp" alt="海边的玻璃">海边的玻璃 | 400 | 受到波浪的洗刷从而变成圆形的彩色玻璃片。表面摸起来有点粗糙不平。<a href="#/balls?id=零碎再利用">制作潜水球（DIY）</a>时可替代水密壳★，也可做折射铭纹贴。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-silver-leaf.webp" alt="银色叶子">银色叶子 | 500 | 神奇的银色叶子。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-polished-mud-ball.webp" alt="光滑泥球">光滑泥球 | 600 | 用泥土制作的丸子。花了大把时间打磨，表面油光水滑。 |
 | <img class="item-icon" width="18" height="18" src="assets/img/item-gold-leaf.webp" alt="金色叶子">金色叶子 | 1,000 | 神奇的金色叶子。 |

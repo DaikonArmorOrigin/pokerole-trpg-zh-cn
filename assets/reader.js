@@ -12,7 +12,7 @@ window.bookReader = (function () {
         ['sheets.html', 'card', '角色卡', '填写与导出']
     ];
     const icons = Object.fromEntries(tools.map(([path, name]) => [path, name]));
-    Object.assign(icons, { itemprice: 'bag', cooking: 'cook', icons: 'find', 'appendix-glossary': 'book' });
+    Object.assign(icons, { itemprice: 'bag', cooking: 'cook', garden: 'sprout', balls: 'ball', fishing: 'fish', mine: 'pickaxe', research: 'camera', workshop: 'flask', egg: 'egg', camp: 'tent', jobs: 'clipboard', careers: 'case', icons: 'find', 'appendix-glossary': 'book' });
     const icon = k => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + ({
         find:'<circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/>',
         go:'<path d="M3 12h17m-7-7 7 7-7 7"/>',
@@ -23,7 +23,17 @@ window.bookReader = (function () {
         type:'<circle cx="12" cy="12" r="9"/><path d="m14 6-7 7h5l-2 5 7-7h-5z"/>',
         card:'<rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="10" r="2"/><path d="M5 16q3-5 6 0m3-7h5m-5 5h3"/>',
         bag:'<path d="M5 20H3V10a9 9 0 0 1 18 0v10H5zm2 0v-8h10v8M9 7h6"/>',
+        sprout:'<path d="M12 21v-7C5 14 3 10 3 6c6 0 9 3 9 8 0-7 3-11 9-11 0 6-3 10-9 10M6 21h12"/>',
         cook:'<path d="M4 11h16v2a6 6 0 0 1-6 6h-4a6 6 0 0 1-6-6v-2zm-2 0h20M9 7V5m3 2V4m3 3V5"/>',
+        fish:'<path d="M6 12C10 4 18 5 22 12c-4 7-12 8-16 0L2 8v8l4-4Z"/><circle cx="17" cy="11" r=".6"/>',
+        camera:'<path d="M2 7h5l2-3h6l2 3h5v13H2Z"/><circle cx="12" cy="13" r="4"/>',
+        case:'<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M8 7V4h8v3M2 12q10 4 20 0M12 13v3"/>',
+        clipboard:'<rect x="8" y="2" width="8" height="5" rx="2"/><path d="M8 4H5a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M8 12h8m-8 5h5"/>',
+        tent:'<path d="m9 3 12 18H3L15 3M8 21l4-7 4 7"/>',
+        egg:'<path d="M20 14a8 8 0 1 1-16 0C4 9 8 2 12 2s8 7 8 12Z"/><path d="m4.5 12 4 2 3.5-4 3.5 4 4-2"/>',
+        flask:'<path d="M8 3h8m-6 0v7L4 20q-.5 1 1 1h14q1.5 0 1-1l-6-10V3M8 14h8"/>',
+        pickaxe:'<path d="M3 4Q16 2 21 20L11 10Z"/><path d="m10 9-8 10 3 3 8-10M13 5l2-2 3 3-2 2"/>',
+        ball:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M3 12h6m6 0h6"/>',
         menu:'<path d="M8 6h13M8 12h13M8 18h13M3 6h.1M3 12h.1M3 18h.1"/>'
     })[k]+'</svg>';
 
@@ -52,6 +62,12 @@ window.bookReader = (function () {
         try { localStorage.setItem(lastKey, JSON.stringify(readingPosition())); } catch {}
     }
 
+    // 首页会随章节切换重建，保留同一份离线状态，避免错过安装事件。
+    const offlineStatus = document.createElement('div');
+    offlineStatus.id = 'offlineStatus';
+    offlineStatus.textContent = location.protocol === 'file:' || !('serviceWorker' in navigator)
+        ? '当前环境无法缓存网页，请用 HTTPS 打开在线版' : '本地预览未启用离线缓存';
+
     function cover(root) {
         const intro = document.createElement('div');
         intro.className = 'cover';
@@ -63,22 +79,28 @@ window.bookReader = (function () {
                 <div class="title">宝可梦 TRPG 规则书</div>
                 <div class="desc">召集 2～6 名伙伴，准备好六面骰，开始冒险。</div>
                 <div class="start-links"><a class="go" href="#/00-introduction">从引言开始 ${icon('go')}</a></div>
+                <div class="book-downloads"></div>
             </div>
             <div class="label">跑团工具<a href="#/09-moves?id=招式列表">招式查询器 ›</a><a href="#/itemprice">道具查价 ›</a></div>
             <div class="tools">${tools.map(([path, glyph, title, sub]) =>
                 '<a href="' + (path === 'sheets.html' ? path : '#/' + path) + '"><i>' + icon(glyph) + '</i><span>' + title + '<small>' + sub + '</small></span></a>').join('')}</div>
             <div class="label">第一次跑团<span>阅读顺序</span></div>
             <div class="new"></div>`;
-        const edition = window.bookEdition;
-        if (edition) {
+        q('.scene', intro).append(offlineStatus);
+        for (const [format, edition, hint] of [
+            ['epub', window.bookEpub, '电子书 · 字号可调'],
+            ['pdf', window.bookEdition, '固定排版 · 适合打印']
+        ]) {
+            if (!edition) continue;
             const link = document.createElement('a');
-            link.className = 'pdf-download';
-            link.href = 'output/pdf/pokerole-zh.pdf?v=' + edition.sha256.slice(0, 16);
-            link.download = '宝可梦TRPG规则书-3.0-简体中文.pdf';
-            link.title = '下载已上线的正文章节，含图鉴、招式与特性';
-            link.innerHTML = icon('download') + '下载 PDF <small>' +
-                (edition.bytes / 1048576).toFixed(1) + ' MB</small>';
-            q('.start-links', intro).append(link);
+            link.className = format + '-download';
+            link.href = 'output/' + format + '/pokerole-zh.' + format + '?v=' + edition.sha256.slice(0, 16);
+            link.download = '宝可梦TRPG规则书-3.0-简体中文.' + format;
+            link.title = format === 'epub' ? '用手机或电脑上的 EPUB 阅读器打开，可调整字号、自动换行' :
+                '下载已上线的正文章节，含图鉴、招式与特性';
+            link.innerHTML = icon('download') + '下载 ' + format.toUpperCase() + ' <small>' +
+                (edition.bytes / 1048576).toFixed(1) + ' MB</small><small class="hint">' + hint + '</small>';
+            q('.book-downloads', intro).append(link);
         }
         chapters.forEach((chapter, i) => {
             const link = chapter.cloneNode(true);
@@ -353,7 +375,7 @@ window.bookReader = (function () {
         document.body.classList.toggle('book-items', path === 'itemprice');
         decorateNav();
         if (home && !q('.cover', root)) cover(root);
-        if (path === 'cooking') {
+        if (['cooking', 'garden', 'balls', 'fishing', 'mine', 'research', 'workshop', 'egg', 'camp', 'jobs', 'careers'].includes(path)) {
             for (const table of all('table', root)) {
                 const labels = Array.from(table.tHead.rows[0].cells, cell => cell.textContent.trim());
                 table.classList.add('cooking-table');
@@ -382,25 +404,34 @@ window.bookReader = (function () {
 
     function installOffline() {
         const sw = navigator.serviceWorker;
-        let hadController = !!sw.controller;
-        let updatePending = false;
         const notice = q('#bookNotice');
-        let timeout;
-        function announce(text, update) {
-            clearTimeout(timeout);
-            notice.textContent = text;
-            notice.hidden = false;
-            if (update) {
-                const refresh = document.createElement('button');
-                refresh.textContent = '刷新';
-                refresh.onclick = () => location.reload();
-                notice.append(refresh);
+        const initial = sw.controller;
+        let updatePending = false;
+        let tracked, poll, lastProgress, count, closeTimer;
+
+        function setText(target, text, action) {
+            target.replaceChildren(text);
+            if (action) {
+                const button = document.createElement('button');
+                button.type = 'button';
+                button.textContent = action;
+                button.onclick = () => location.reload();
+                target.append(button);
             }
+        }
+        function show(text, action = '', popup = false) {
+            setText(offlineStatus, text, action);
+            // 提示可以收起，首页仍可随时确认状态或重试。
+            if (!popup) return;
+            clearTimeout(closeTimer);
+            setText(notice, text, action);
+            notice.toggleAttribute('data-progress', tracked?.state === 'installing');
             const close = document.createElement('button');
             close.textContent = '关闭';
             close.onclick = () => { notice.hidden = true; };
             notice.append(close);
-            if (!update) timeout = setTimeout(close.onclick, 7000);
+            notice.hidden = false;
+            if (!action && !notice.hasAttribute('data-progress')) closeTimer = setTimeout(close.onclick, 7000);
         }
         // 新版本接管时，读者还没开始读（在顶部、没开弹窗、没在输入）就直接重载成新版，
         // 不需要手动清缓存；正在阅读时只提示，等翻到别的章节再自动切到新版。
@@ -415,51 +446,95 @@ window.bookReader = (function () {
             if (updatePending && path !== lastPath) location.reload();
             lastPath = path;
         });
-        sw.addEventListener('controllerchange', () => {
-            // controllerchange 可能早于 activate 完成，等清理旧缓存并接管页面后再提示。
-            const worker = sw.controller;
-            if (!worker) return;
-            function ready() {
-                if (worker.state === 'activated' && worker === sw.controller) {
-                    if (hadController) {
-                        updatePending = true;
-                        if (canReloadNow()) {
-                            location.reload();
-                            return;
-                        }
-                        announce('新版规则书已就绪', true);
-                    } else {
-                        announce('离线准备完成，规则和配图已保存');
-                    }
-                    hadController = true;
-                }
+        function stopTracking() {
+            clearInterval(poll);
+            tracked?.removeEventListener('statechange', stateChanged);
+            tracked = null;
+        }
+        function failed() {
+            stopTracking();
+            show(initial ? '离线更新未完成，仍可阅读旧版' : '离线更新未完成，联网后可续传', '刷新重试', true);
+        }
+        function ready(worker) {
+            stopTracking();
+            if (initial && worker !== initial) {
+                updatePending = true;
+                if (canReloadNow()) return location.reload();
+                show('新版规则书已就绪', '刷新', true);
+            } else {
+                show('离线准备完成，规则和配图已保存', '', !initial);
             }
-            if (worker.state === 'activated') ready();
-            else {
-                const onChange = () => {
-                    if (worker.state === 'activated') {
-                        worker.removeEventListener('statechange', onChange);
-                        ready();
-                    } else if (worker.state === 'redundant') {
-                        worker.removeEventListener('statechange', onChange);
-                    }
-                };
-                worker.addEventListener('statechange', onChange);
+        }
+        function displayProgress(start = false) {
+            let text = initial ? '正在更新离线规则书' : '正在下载离线规则书';
+            if (!navigator.onLine) text = '网络已断开，等待恢复';
+            else if (Date.now() - lastProgress > 20000) text = '暂时没有新进度，请检查网络';
+            text += count;
+            if (start) show(text, '', true);
+            else if (offlineStatus.textContent !== text) {
+                show(text);
+                if (!notice.hidden) notice.firstChild.textContent = text;
+            }
+        }
+        function checkProgress() {
+            if (tracked?.state !== 'installing') return;
+            tracked.postMessage('book-progress');
+            displayProgress();
+        }
+        sw.addEventListener('message', event => {
+            if (event.source !== tracked || tracked?.state !== 'installing' || event.data?.type !== 'book-progress') return;
+            const {completed, total} = event.data;
+            const next = ' · ' + completed + '/' + total;
+            if (count !== next) {
+                lastProgress = Date.now();
+                count = next;
+                displayProgress();
             }
         });
-        // updateViaCache: 'none' 让浏览器检查 sw.js 时不走 HTTP 缓存（GitHub Pages 有 10 分钟缓存）。
-        sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
-            function track() {
-                const worker = reg.installing;
-                if (!worker) return;
-                if (!hadController) announce('正在下载离线规则书，请保持联网');
-                worker.addEventListener('statechange', () => {
-                    if (worker.state === 'redundant') announce('离线更新未完成，联网后请刷新重试');
-                });
+        function stateChanged() {
+            if (tracked.state === 'installing') return;
+            clearInterval(poll);
+            if (tracked.state === 'redundant') return failed();
+            if (tracked.state === 'activated') {
+                if (tracked === sw.controller) return ready(tracked);
+                show('离线包已保存，刷新后启用', '刷新', true);
+            } else {
+                show('正在启用离线规则书');
+                if (!notice.hidden) notice.firstChild.textContent = offlineStatus.textContent;
             }
-            reg.addEventListener('updatefound', track);
-            track();
-        }).catch(() => announce('无法启用离线阅读'));
+        }
+        function track(worker) {
+            if (!worker) return;
+            if (tracked === worker) return stateChanged();
+            stopTracking();
+            tracked = worker;
+            worker.addEventListener('statechange', stateChanged);
+            if (worker.state !== 'installing') return stateChanged();
+            count = '';
+            lastProgress = Date.now();
+            displayProgress(true);
+            checkProgress();
+            poll = setInterval(checkProgress, 1000);
+        }
+        sw.addEventListener('controllerchange', () => {
+            if (sw.controller) track(sw.controller);
+        });
+        addEventListener('online', checkProgress);
+        addEventListener('offline', checkProgress);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) checkProgress();
+        });
+        // 先展示已接管页面的版本。已安装的浏览器再次访问时不会触发 updatefound。
+        if (initial) track(initial);
+        else show('正在检查网页离线缓存');
+        sw.register('sw.js', { updateViaCache: 'none' }).then(reg => {
+            reg.addEventListener('updatefound', () => track(reg.installing));
+            const worker = reg.installing || reg.waiting || reg.active;
+            if (worker) track(worker);
+            else failed();
+        }).catch(() => {
+            if (!sw.controller) show('无法启用离线阅读，请检查网络或站点权限', '刷新重试', true);
+        });
     }
     return { bind, render, installOffline, showPanel };
 })();

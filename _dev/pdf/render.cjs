@@ -1,22 +1,6 @@
-/* 从当前站点渲染已上线正文。只开放离线清单中的静态资源。 */
 const fs = require('node:fs');
-const http = require('node:http');
 const path = require('node:path');
-const { chromium } = require('../qa/node_modules/playwright-core');
-const root = path.resolve(__dirname, '../..');
-const read = name => fs.readFileSync(path.join(root, name));
-const [out, ...chapters] = process.argv.slice(2);
-const site = 'https://daikonarmororigin.github.io/pokerole-trpg-zh-cn/';
-const mime = {'.html':'text/html', '.js':'text/javascript', '.md':'text/markdown', '.webp':'image/webp',
-    '.css':'text/css', '.png':'image/png', '.svg':'image/svg+xml', '.webmanifest':'application/manifest+json'};
-
-const files = new Set(JSON.parse(fs.readFileSync(path.join(out, 'files.json'))));
-const server = http.createServer((req, res) => {
-    const file = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html';
-    if (!files.has(file)) return res.writeHead(404).end();
-    res.writeHead(200, {'Content-Type':mime[path.extname(file)]});
-    res.end(read(file));
-});
+const renderBook = require('../render_book.cjs');
 
 async function prepare(site) {
     const article = document.querySelector('.content .markdown-section');
@@ -67,52 +51,31 @@ async function prepare(site) {
         cards:article.querySelectorAll('.cat-m,.cat-d,.cat-a').length};
 }
 
-async function run() {
-    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
-    const base = 'http://127.0.0.1:' + server.address().port + '/';
-    const browser = await chromium.launch(process.env.CHROME_PATH ?
-        {executablePath:process.env.CHROME_PATH} : {channel:'chrome'});
-    try {
-        const ctx = await browser.newContext();
-        await ctx.addInitScript(() => localStorage.setItem('poketrpg.skin.v1', 'classic'));
-        if (!chapters.length) {
-            const page = await ctx.newPage();
-            const entries = JSON.parse(fs.readFileSync(path.join(out, 'contents.json')));
-            await page.setContent(fs.readFileSync(path.join(__dirname, 'cover.html'), 'utf8')
-                .replace('ARTWORK', read('assets/img/scene-town.webp').toString('base64')));
-            await page.evaluate(({entries, site}) => {
-                for (const [slug, title, number] of entries) {
-                    const link = document.createElement('a');
-                    link.href = site + '#/' + slug;
-                    const part = document.createElement('b');
-                    part.textContent = slug.slice(0, 2);
-                    const end = document.createElement('span');
-                    end.textContent = number;
-                    link.append(part, title, end);
-                    document.querySelector('nav').append(link);
-                }
-            }, {entries, site});
-            await page.pdf({path:path.join(out, 'cover.pdf'), printBackground:true, preferCSSPageSize:true});
-        }
-        for (const file of chapters) {
-            const page = await ctx.newPage();
-            const slug = file.slice(0, -3);
-            const errors = [];
-            page.on('pageerror', err => errors.push(err.stack));
-            await page.goto(base + '#/' + slug, {waitUntil:'domcontentloaded'});
-            await page.waitForSelector('.sidebar-nav a.active[href="#/' + slug + '"]', {timeout:60000});
-            await page.emulateMedia({media:'print'});
-            await page.addStyleTag({path:path.join(__dirname, 'book.css')});
-            const info = await page.evaluate(prepare, site);
-            if (errors.length) throw Error(errors.join('\n'));
-            const expected = read(file).toString().match(/data-entry="[dma]\d/g) || [];
-            if (info.cards !== expected.length) throw Error(slug + ' 正文卡片数不匹配');
-            fs.writeFileSync(path.join(out, slug + '.json'), JSON.stringify(info.headings));
-            const pdf = await page.pdf({path:path.join(out, slug + '.pdf'), printBackground:true,
-                preferCSSPageSize:true, tagged:true, outline:true, timeout:180000});
-            console.log(slug, info.title, info.cards, (pdf.length / 1048576).toFixed(1) + ' MB');
-            await page.close();
-        }
-    } finally { await browser.close(); }
+async function save(page, out, slug, info) {
+    fs.writeFileSync(path.join(out, slug + '.json'), JSON.stringify(info.headings));
+    const pdf = await page.pdf({path:path.join(out, slug + '.pdf'), printBackground:true,
+        preferCSSPageSize:true, tagged:true, outline:true, timeout:180000});
+    console.log(slug, info.title, info.cards, (pdf.length / 1048576).toFixed(1) + ' MB');
 }
-run().catch(e => {console.error(e); process.exitCode=1;}).finally(() => server.close());
+
+async function cover(page, out, site, read) {
+    const entries = JSON.parse(fs.readFileSync(path.join(out, 'contents.json')));
+    await page.setContent(fs.readFileSync(path.join(__dirname, 'cover.html'), 'utf8')
+        .replace('ARTWORK', read('assets/img/scene-town.webp').toString('base64')));
+    await page.evaluate(({entries, site}) => {
+        for (const [slug, title, number] of entries) {
+            const link = document.createElement('a');
+            link.href = site + '#/' + slug;
+            const part = document.createElement('b');
+            part.textContent = slug.slice(0, 2);
+            const end = document.createElement('span');
+            end.textContent = number;
+            link.append(part, title, end);
+            document.querySelector('nav').append(link);
+        }
+    }, {entries, site});
+    await page.pdf({path:path.join(out, 'cover.pdf'), printBackground:true, preferCSSPageSize:true});
+}
+
+renderBook(prepare, save, cover, path.join(__dirname, 'book.css'))
+    .catch(e => {console.error(e); process.exitCode=1;});

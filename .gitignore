@@ -7,6 +7,9 @@
 # 工具与备份（AI 助手的工作目录，体积大且与站点无关）
 .workbuddy-ai/
 .workbuddy/
+/_work/
+/.arts/
+/.security/
 
 # 编辑器 / 系统杂项
 .DS_Store
@@ -51,4 +54,11 @@ _dev/qa/node_modules/
 # OCR 校对工作稿与临时截图，仅留本机
 /OCR修复*/
 /_dev/ocr_fix*/
-/tmp/pdfs/
+/tmp/
+
+# ST 工具（Pokerole-ST）暂不随站点发布，只留本地
+/Pokerole-ST/
+
+# 旅途扩展草案（未并入站点的讨论稿）与备份压缩包，只留本机
+/_dev/旅途扩展草案/
+/_dev/旅途扩展草案.7z

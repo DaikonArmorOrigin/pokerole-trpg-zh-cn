@@ -1,6 +1,6 @@
 /* 规则书离线包。清单和内容版本由 _dev/cache_manifest.py 自动生成。 */
 // BEGIN GENERATED
-const RELEASE = '9fe9d0cd5595fb36';
+const RELEASE = 'd49fb1faabe3178c';
 const FILES = [
     ['assets/app.js', '6498b1e03d50e8f2'],
     ['assets/art-sizes.js', 'e24e4e1db8ac9f9b'],
@@ -12,7 +12,8 @@ const FILES = [
     ['assets/core.js', '7779d22443c431aa'],
     ['assets/dex-query.js', '2539dfdd5d497680'],
     ['assets/dice.js', '52b9331291ac5b76'],
-    ['assets/edition.js', '83012b1cba4426b9'],
+    ['assets/edition.js', '017a4cbe89cff163'],
+    ['assets/epub.js', '3a6d2ee6a15ad6f0'],
     ['assets/favicon.svg', '961f92a908615f99'],
     ['assets/icons.css', 'e0b6721bb81954a8'],
     ['assets/icons/icon-180.png', 'a398c91323800f1b'],
@@ -26,9 +27,9 @@ const FILES = [
     ['assets/paper.css', '73d7c032643560cc'],
     ['assets/paper.js', '1e25969db96080f9'],
     ['assets/print.css', '2b83b2cec3f43592'],
-    ['assets/reader.css', '983ab64f633a7c14'],
-    ['assets/reader.js', 'b69eebc9b5ffd0ff'],
-    ['assets/search.js', '6b011e757e89709b'],
+    ['assets/reader.css', '02dc9bbe1a12b410'],
+    ['assets/reader.js', 'b5d9ebc22ecfc9d3'],
+    ['assets/search.js', '2fc44a06a596e6fa'],
     ['assets/sheets.css', 'cfccd01ba53bd26b'],
     ['assets/sheets.js', 'cd3d6d87e4c60be9'],
     ['assets/skin-atlas.css', 'ee6fbaa7056e948a'],
@@ -37,32 +38,42 @@ const FILES = [
     ['assets/type-data.js', '77ec2f684c53a45a'],
     ['assets/types.js', '99935bdecfe70340'],
     ['assets/wild.js', '0b3217c4378f5351'],
-    ['index.html', '03467e9bdd9bbfe8'],
+    ['index.html', '45e5354e23fc9039'],
     ['manifest.webmanifest', '0c46001d99bf7846'],
     ['sheets.html', '325fee2ea09c391a'],
     ['vendor/docsify.min.js', '9123f808d3f6ad73'],
     ['vendor/vue.css', '99c6c5296806c5f3'],
-    ['_sidebar.md', 'ddc5b7c4402d2b57'],
-    ['README.md', 'ecaaea47f70a7f30'],
+    ['_sidebar.md', '68f7c3a91e7d1574'],
+    ['README.md', '84e0ad08359c35fb'],
     ['not-found.md', '54c6d37cdd32481d'],
     ['00-introduction.md', '8a40166a7323c1a2'],
     ['01-marvelous-world.md', '7b5526728c6ce698'],
     ['02-system-explained.md', '26c4f1e60da2850f'],
-    ['03-character-creation.md', '3b9f9685de4b989c'],
+    ['03-character-creation.md', '4732cff0c9e9569b'],
     ['04-pokemon-battles.md', '80f82cd966b9b99f'],
     ['05-catching.md', '2406c17a2586026b'],
-    ['06-training.md', '2fc3689765eca02f'],
-    ['07-items.md', 'a7b0ac200176cac0'],
+    ['06-training.md', '1e5717d126aaa25e'],
+    ['07-items.md', '447d673bfce4d78b'],
     ['08-pokedex.md', 'b0457fca460eea5b'],
     ['09-moves.md', '81346dedd6fc7724'],
     ['10-abilities.md', 'e4b42ef27f12020a'],
     ['11-game-master.md', 'ba280604900f5e66'],
     ['12-spirit.md', 'c894d8cb13f6815a'],
-    ['gm-screen.md', 'e6a99e2ff1070a47'],
-    ['dice.md', 'feea0339e8698ab4'],
+    ['gm-screen.md', '72feec96f387438e'],
+    ['dice.md', '8321034dfb1cdc4b'],
     ['typechart.md', '483928424b99d17b'],
-    ['itemprice.md', '94786ae4d29b096a'],
-    ['cooking.md', '47c2460026b92051'],
+    ['itemprice.md', '3f102b3215b0b712'],
+    ['cooking.md', '336169092c47ada2'],
+    ['garden.md', '99023a1b3337bdeb'],
+    ['balls.md', 'c5d775c42385fcd7'],
+    ['fishing.md', '161d8cbcaee44176'],
+    ['mine.md', 'e96d7fe0bc9f1c08'],
+    ['research.md', 'c18e355624266814'],
+    ['workshop.md', 'ed6982532d529b47'],
+    ['egg.md', 'a4db3af1f38d4d8d'],
+    ['camp.md', '7ea2d844ba47450c'],
+    ['jobs.md', '9579d7b12c48f444'],
+    ['careers.md', 'ad77795de51d3eb5'],
     ['icons.md', 'fa23b1878d7c5c9c'],
     ['appendix-glossary.md', '322c54c1fe0e253b'],
     ['assets/img/act-double.webp', 'c2bf95479d701755'],
@@ -1916,6 +1927,13 @@ const CONCURRENCY = 6;
 const ATTEMPTS = 3;
 const TIMEOUT = 30000;
 
+// 只统计本次清单里已经写入的文件。页面中途打开或从后台恢复也能取到当前值。
+let completed = null;
+self.addEventListener('message', event => {
+    if (event.data !== 'book-progress' || completed === null || !event.source) return;
+    event.source.postMessage({ type: 'book-progress', completed, total: entries.size });
+});
+
 async function cacheFile(cache, url) {
     let lastError;
     for (let attempt = 1; attempt <= ATTEMPTS; attempt++) {
@@ -1949,6 +1967,7 @@ async function installBook() {
     for (const versioned of entries.values()) {
         if (!present.has(versioned)) missing.push(versioned);
     }
+    completed = entries.size - missing.length;
     let cursor = 0;
     let failure;
     async function download() {
@@ -1957,6 +1976,7 @@ async function installBook() {
             try {
                 // 下载也带上摘要，避免把 CDN 里的旧响应存进新版本的缓存键。
                 await cacheFile(cache, versioned);
+                completed++;
             } catch (err) {
                 failure = err;
             }

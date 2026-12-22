@@ -1,0 +1,40 @@
+body { margin: 0 auto; padding: 0 3%; max-width: 40em; line-height: 1.65; overflow-wrap: anywhere; word-wrap: break-word; }
+h1, h2, h3, h4, .summary { line-height: 1.4; page-break-after: avoid; break-after: avoid; }
+h1 { font-size: 1.65em; margin: .65em 0; }
+h2 { font-size: 1.32em; margin: 1.6em 0 .7em; padding-bottom: .25em; border-bottom: .08em solid #629482; }
+h3 { font-size: 1.2em; margin: 1.25em 0 .6em; padding-left: .5em; border-left: .25em solid #ce6c42; }
+h4 { font-size: 1.08em; }
+p, dl, figure { margin: .65em 0; }
+blockquote, .rule-card, .tip-card { margin: 1em 0; padding: 0 .75em; border-left: .16em solid #81aa97; }
+ul, ol { padding-left: 1.55em; }
+a { color: #19644f; text-decoration: underline; }
+code { background: #ece8dc; padding: .05em .3em; border-radius: .25em; font-size: .9em; color: #8a4a2a; }
+@media (prefers-color-scheme: dark) { a { color: #82cebc; } }
+img { width: 1.45em; height: auto; max-width: 100%; vertical-align: middle; }
+figure, figcaption, .title { text-align: center; }
+figure img, .book-art, .title img { vertical-align: baseline; width: auto; max-width: 100%; }
+.cat-profile img.book-art { width: 8em; }
+.title img { width: 100%; }
+.title { margin-top: 10%; }
+.title h1 { font-size: 1.85em; }
+.title small { letter-spacing: .1em; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .95em; }
+td, th { border: 1px solid #90a99e; padding: .3em; vertical-align: top; text-align: left; }
+td, th, a { word-break: break-word; }
+tr, figure { page-break-inside: avoid; }
+.record, .learnset, .back { padding-top: .45em; border-top: 1px solid #92ab9f; margin-top: .9em; }
+.record p, .learnset p { margin: .25em 0; }
+.record p:first-child, .summary, dt { font-weight: bold; }
+.cat-band, .cat-stats, .cat-icons { margin: .55em 0; line-height: 1.9; }
+.cat-band, .cat-stats, .intro-range, .back, .index, figcaption { font-size: .9em; }
+.cat-stats span, .cat-band span, .cat-band b, .cat-band strong { margin-right: .35em; }
+.cat-stats b, .cat-symbol img { margin-right: .2em; }
+.cat-stats b { margin-left: .3em; }
+.cat-icons, .learnset { font-size: .94em; }
+dt { margin-top: .3em; }
+dd { margin: 0 0 .28em 1em; }
+.fields p { margin: .2em 0; }
+.index, .move-links { line-height: 2; }
+nav li { margin: .45em 0; }
+nav ol { list-style: none; padding-left: 0; }
+nav ol ol { padding-left: 1em; font-size: .9em; }

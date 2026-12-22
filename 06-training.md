@@ -268,8 +268,8 @@
 
 <div class="evolution-example">
 <figure><img src="assets/img/train-stages1.webp" alt="绿毛虫、小箭雀、圆陆鲨"><figcaption>同一天开始训练</figcaption></figure>
-<figure><img src="assets/img/train-stages2.webp" alt="铁甲蛹、小箭雀、圆陆鲨"><figcaption>各攒到 10 点</figcaption></figure>
-<figure><img src="assets/img/train-stages3.webp" alt="巴大蝶、火箭雀、圆陆鲨"><figcaption>各累计获得 30 点</figcaption></figure>
+<figure><img src="assets/img/train-stages2.webp" alt="铁甲蛹、小箭雀、圆陆鲨"><figcaption>各攒到10点</figcaption></figure>
+<figure><img src="assets/img/train-stages3.webp" alt="巴大蝶、火箭雀、圆陆鲨"><figcaption>各累计获得30点</figcaption></figure>
 </div>
 
 <figure class="rule-art"><img src="assets/img/train-evolve.webp" alt="巴大蝶飞过烈箭鹰身边，宝可梦被进化的光芒包围"></figure>
@@ -291,7 +291,7 @@
 
 | 图鉴编号 | 进化阶段 | 进化条件 |
 |:---:|:---|:---|
-| #025 皮卡丘 | 二阶 | 使用雷之石 |
+| #025皮卡丘 | 二阶 | 使用雷之石 |
 
 <figure class="rule-art art-step"><img src="assets/img/train-thunderstone.webp" alt="原书图鉴示例，皮丘、皮卡丘和雷丘的进化链"></figure>
 
@@ -509,6 +509,10 @@
 仅有时间与温暖不足以让蛋孵化，唯有爱与善意才能让幼年宝可梦破壳而出。等待或许会持续数周乃至数月，但当蛋壳裂开的那一刻，必定是满怀喜悦的幸福瞬间！
 
 幼年宝可梦需要悉心的照料与满满的爱，方能健康茁壮地成长。准备好换尿布、冲奶粉，迎接这位新家庭成员吧！
+
+> [!tip] 汉化组 DIY · 蛋壳里的回音
+>
+> 听到口哨，蛋壳轻轻晃了一下。换个人吹，它还会跟着拍子动吗？用<a href="#/egg">三段照料回忆</a>记录它从第一次回应到破壳的旅程。
 
 ## 本章回顾
 

@@ -194,6 +194,7 @@
     <script defer src="assets/search.js"></script>
     <script defer src="assets/dice.js"></script>
     <script defer src="assets/edition.js"></script>
+    <script defer src="assets/epub.js"></script>
     <script defer src="assets/reader.js"></script>
     <script defer src="assets/library.js"></script>
     <script defer src="assets/app.js"></script>
@@ -208,8 +209,7 @@
          ============================================================ -->
     <script>
         (function () {
-            if (!('serviceWorker' in navigator)) return;
-            if (location.protocol === 'file:') return;   // file:// 下没有 SW
+            if (!('serviceWorker' in navigator) || location.protocol === 'file:') return;
 
             var host = location.hostname;
             var isLocal = host === 'localhost' || host === '127.0.0.1' ||
@@ -230,7 +230,7 @@
                 return;
             }
 
-            window.addEventListener('load', function () {
+            document.addEventListener('DOMContentLoaded', function () {
                 window.bookReader.installOffline();
             });
         })();

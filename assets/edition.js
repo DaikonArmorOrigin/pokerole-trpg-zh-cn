@@ -1,1 +1,1 @@
-window.bookEdition = {"source": "2dd3e94f211e6011d559e69d1bf785c409a666db920e201ae8109eb5f63fa37f", "sha256": "d28864937fd9459aa137d4186cf32ca903f53ffe9c54b75ab786f99731c08ba8", "bytes": 56739350, "pages": 925};
+window.bookEdition = {"source": "fb5d7c6e353aee529da3e5e92a52b79d2f14abb925adfc10958cbe0e791cb9ec", "sha256": "8e1c0da7eaad67711a73ab668e2dba819d857920460e83e7d7810356dab1fb1e", "bytes": 56772971, "pages": 925};
